@@ -24,6 +24,10 @@
 - [[theim]] — Juramentado del [[../sistemas/silmaritas|Silmarita de la Sangre]]. Hoz de hueso. Mata a Haris y a Eris.
 - [[maelor]] — Campeón humano del coliseo de Nurn. *El Kretus*. Marcado por un Kretus en la Invasión Oscura. Espejo incómodo de Eris.
 
+## Fuera de Coria
+
+- [[girastar]] — *El sin lengua*. Inhumano guardaespaldas del rey de [[../lugares/fireon|Fireon]]. Espejo de Theim. Material antiguo de Drive sin validar.
+
 ## Resistencia y epílogo
 
 - [[nyree]] — Líder rebelde de [[../lugares/ygoran|Ygoran]]. Valagost. POV del epílogo.

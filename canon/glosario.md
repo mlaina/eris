@@ -58,7 +58,7 @@ Términos propios del mundo. Orden alfabético. Para cada entrada, referencia al
 
 - **Garu** — ciudad de Aret construida en un gigantesco árbol gris milenario. Metrópolis neutral del norte. Hogar de Taux.
 - **Geoda** — reino enano. Régimen: el rey es siempre el Silmarita de la Piedra (actualmente **Koan**). Aliado de Coria. Hogar de Krod. Muralla **Línea Esmeralda**. Ver `canon/lugares/geoda.md`.
-- **Girastar** — inmortal "sin lengua", guardaespaldas del rey de Fireon. Inhumano juramentado.
+- **Girastar** — inmortal "sin lengua", guardaespaldas del rey de Fireon. Inhumano juramentado. Ver `canon/personajes/girastar.md`.
 - **Glóbulos** — cápsulas que se usan dentro de las Arterias para llevar equipo.
 - **GoEtsu** — Naggar que lideró un movimiento de resistencia popular en Itsu. **Asesinado recientemente por su propio hijo** — la organización rebelde quedó partida en dos.
 - **Gortaj** — Berej Tulgur capaz de controlar a los Orcos mejor que cualquier Do-üler. Unifica tribus Tulgur por primera vez en la historia. Plan desconocido.

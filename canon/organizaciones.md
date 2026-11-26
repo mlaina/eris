@@ -104,7 +104,7 @@ Estructuras que cruzan fronteras nacionales. Fichas breves para consulta.
 ### Inhumanos conocidos
 
 - **Theim**: el legendario asesino. Juramentado al rey de Coria. Hoz de hueso. Ver `canon/personajes/theim.md`.
-- **Girastar**: "sin lengua", guardaespaldas del rey de Fireon. Ver `canon/lugares/fireon.md`.
+- **Girastar**: "sin lengua", guardaespaldas del rey de Fireon. Ver `canon/personajes/girastar.md`.
 
 ### Función narrativa
 

@@ -74,7 +74,7 @@ Si la muerte es **involuntaria**, además del trasvase de poder se genera una **
 
 - **Guerreros inmortales** ligados a Silmaritas mediante **pacto de sangre**.
 - **Theim** es el paradigma — juramentado del Silmarita de la Sangre (Tyrus).
-- Otros mencionados: **Girastar** ("sin lengua", guardaespaldas del rey de Fireon).
+- Otros mencionados: **Girastar** ("sin lengua", guardaespaldas del rey de Fireon). Ver [[../personajes/girastar]].
 - No envejecen o lo hacen muy lentamente.
 - Pueden perder el pacto (consecuencias no definidas).
 

@@ -16,7 +16,7 @@
 
 ## Inhumano
 
-- **Girastar**: inmortal "sin lengua", guardaespaldas del rey de Fireon. Otro Inhumano juramentado, paralelo a Theim en Coria. Ver `canon/sistemas/silmaritas.md`.
+- **Girastar**: inmortal "sin lengua", guardaespaldas del rey de Fireon. Otro Inhumano juramentado, paralelo a Theim en Coria. Ver [[../personajes/girastar]] y `canon/sistemas/silmaritas.md`.
 
 ## Geopolítica actual
 
