@@ -16,3 +16,7 @@ Notas:
 - El símbolo de Sountor es rojo en la wiki; el SVG es de un solo color.
 - Los de Thuay y Zenit vienen de bancos de logos y tenían marca de agua; el SVG ya no la lleva, pero el dibujo sigue siendo de origen ajeno.
 - Kelios era de dos tonos de gris y queda en uno. Klivian, un anillo de pincel, queda algo más grueso que el original.
+
+## Símbolo de Aniradnam
+
+`svg/aniradnam.svg`: el símbolo del mundo, un remolino de nueve aspas curvas alrededor de una estrella central. Confirmado por Marcos el 2026-12-01 y sacado del emblema de la web vaugar (2022, `src/components/Anira.jsx`). No está en `simbolos.svg` porque no es de ninguna región.

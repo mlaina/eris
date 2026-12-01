@@ -11,3 +11,7 @@ desktop.ini
 
 # Build artifacts (docx, mapa.png intermedio)
 build/
+
+# Claves y secretos locales (nunca al repo)
+.env
+.env.*

@@ -21,6 +21,8 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(RAIZ, 'ilustraciones', 'simbolos-regiones'))
 import vectorizar as V  # marching squares y simplificación
+sys.path.insert(0, AQUI)
+import terreno as T
 
 W, H = 860, 1250
 UP = 2                     # sobremuestreo para la costa
@@ -145,10 +147,19 @@ def arterias():
     return lineas
 
 
+def costa_vector():
+    """La costa vectorial de mapa.svg (capa «dibujo»), en coordenadas del recorte 860x1250."""
+    s = open(os.path.join(RAIZ, 'mapa.svg')).read()
+    seg = s[s.find('inkscape:label="dibujo"'):s.find('inkscape:label="politico"')]
+    d = max(re.findall(r'\sd="([^"]*)"', seg), key=len)
+    d = re.sub(r'\s+', ' ', d)
+    return re.sub(r'-?\d+\.\d+', lambda m: f'{float(m.group(0)):.1f}'.rstrip('0').rstrip('.'), d)
+
+
 def color_region(a, x, y):
     r = a[max(0, min(H - 1, int(y))), max(0, min(W - 1, int(x)))]
     papel = np.array([0xef, 0xe3, 0xc6])
-    c = (0.42 * r + 0.58 * papel).astype(int)
+    c = (0.26 * r + 0.74 * papel).astype(int)
     return '#%02x%02x%02x' % tuple(c)
 
 
@@ -159,6 +170,15 @@ def main():
     d_blanco = costa(blanco)
     bati = batimetria(mask)
     regs, labs = regiones()
+    tam = {n: max(13, min(44, math.sqrt(area) * 0.24)) for n, d, area in regs}
+    excl = []
+    for n, d, area in regs:
+        x, y = labs[n]
+        ancho = len(n) * (7.6 if area > 9000 else 6.2)
+        excl.append((x - ancho / 2, y + 2, x + ancho / 2, y + 15))
+        excl.append((x - tam[n] / 2, y - tam[n] - 3, x + tam[n] / 2, y - 3))
+    t_defs, t_capa, t_costas, t_ze = T.generar({n: d for n, d, _ in regs}, labs, mask, excl)
+    d_vec = costa_vector()
     sprite = open(os.path.join(RAIZ, 'ilustraciones/simbolos-regiones/simbolos.svg')).read()
     sprite = sprite.replace('<svg xmlns="http://www.w3.org/2000/svg" style="display:none">', '').replace('</svg>', '')
     sim_ids = set(re.findall(r'id="sim-([^"]+)"', sprite))
@@ -172,13 +192,14 @@ def main():
     <feComposite in="g" in2="SourceGraphic" operator="in" result="gg"/>
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge>
   </filter>
-  <path id="costa" d="{d_costa}"/>
+  <path id="costa" d="{d_vec}" transform="matrix(.25 0 0 .25 -140 -120)" fill-rule="nonzero" clip-rule="nonzero"/>
+  {t_defs}
   <path id="lagos" d="{d_lagos}"/>
   <path id="lago-blanco" d="{d_blanco}"/>
   <radialGradient id="leche" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fbfaf5"/><stop offset=".7" stop-color="#eeece3"/><stop offset="1" stop-color="#ddd9cc"/></radialGradient>
   {''.join(f'<path id="bati-{c}" d="{d}"/>' for c, _, d in bati)}
   {''.join(f'<path id="r-{slug(n)}" d="{d}"/>' for n, d, _ in regs)}
-  <clipPath id="clipTierra"><use href="#costa" clip-rule="evenodd"/></clipPath>
+  <clipPath id="clipTierra"><use href="#costa"/></clipPath>
   <pattern id="rayado" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
     <line x1="0" y1="0" x2="0" y2="6" stroke="{TINTA}" stroke-opacity=".16" stroke-width="1"/>
   </pattern>
@@ -195,7 +216,7 @@ def main():
         o.append(f'<use href="#bati-{cota}"/>')
     o.append('</g></g>')
     # 2. Tierra
-    o.append(f'<g id="capa-tierra" filter="url(#papel)" fill-rule="evenodd"><use href="#costa" fill="{PAPEL}"/>'
+    o.append(f'<g id="capa-tierra" filter="url(#papel)"><use href="#costa" fill="{PAPEL}"/>'
              f'<use href="#costa" fill="url(#rayado)"/></g>')
     # 3. Color de cada región (recortado a la costa)
     o.append('<g id="capa-color" clip-path="url(#clipTierra)" filter="url(#papel)">')
@@ -204,14 +225,17 @@ def main():
         o.append(f'<use href="#r-{slug(n)}" fill="{color_region(png, x, y)}"/>')
     o.append('</g>')
     # 4. Fronteras y costa
-    o.append(f'<g id="capa-fronteras" clip-path="url(#clipTierra)" fill="none" stroke="{TINTA}" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="3 2">')
+    o.append(f'<g id="capa-fronteras" clip-path="url(#clipTierra)" fill="none" stroke="{TINTA}" stroke-opacity=".32" stroke-width=".6" stroke-dasharray="2.5 2">')
     for n, d, _ in regs:
         o.append(f'<use href="#r-{slug(n)}"/>')
     o.append('</g>')
     o.append(f'<g id="capa-costa" stroke="{TINTA}" stroke-linejoin="round" fill-rule="evenodd">'
              f'<use href="#lagos" fill="{MAR_COLORES[1]}" stroke-width=".9"/>'
              f'<use href="#lago-blanco" fill="url(#leche)" stroke-width=".9"/>'
-             f'<use href="#costa" fill="none" stroke-width="1.3"/></g>')
+             f'<use href="#costa" fill="none" stroke-width="5"/></g>')
+    o.append(t_costas)
+    o.append(t_capa)
+    o.append(t_ze)
     # 5. Arterias
     o.append('<g id="capa-arterias" fill="none" stroke-linecap="round">')
     for (x0, y0), (x1, y1) in arterias():
@@ -221,10 +245,8 @@ def main():
     o.append('</g>')
     # 6. Símbolos
     o.append(f'<g id="capa-simbolos" color="{TINTA}">')
-    tam = {}
     for n, d, area in regs:
-        s = max(13, min(44, math.sqrt(area) * 0.24))
-        tam[n] = s
+        s = tam[n]
         sid = alias.get(slug(n), slug(n))
         if sid not in sim_ids:
             continue
@@ -245,6 +267,7 @@ def main():
     estilo = f'''<style>
   .lab{{font-family:"Spectral SC",Georgia,serif;font-weight:600;font-size:11px;fill:{TINTA};stroke:{PAPEL};stroke-width:3px;paint-order:stroke;text-anchor:middle;dominant-baseline:middle;letter-spacing:.04em}}
   .lab.big{{font-size:14px}}
+  .ze-lab{{font-family:"Spectral",Georgia,serif;font-style:italic;font-size:6px;fill:#5b2a78;stroke:{PAPEL};stroke-width:2px;paint-order:stroke;text-anchor:middle}}
 </style>'''
     marco = f'<rect x="4" y="4" width="{W - 8}" height="{H - 8}" fill="none" stroke="{TINTA}" stroke-width="1.5"/><rect x="9" y="9" width="{W - 18}" height="{H - 18}" fill="none" stroke="{TINTA}" stroke-width=".6"/>'
     open(os.path.join(AQUI, 'atlas.svg'), 'w').write(

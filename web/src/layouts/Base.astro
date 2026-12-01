@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+interface Props { titulo: string; descripcion?: string; ancho?: boolean }
+const { titulo, descripcion = 'Biblia del mundo de Anira (Aniradnam), privada.', ancho = false } = Astro.props;
+const secciones = [
+  ['/mapa', 'Mapa'], ['/silmaritas', 'Silmaritas'], ['/regiones', 'Regiones'], ['/razas', 'Razas'], ['/personajes', 'Personajes'], ['/sistemas', 'Sistemas'],
+];
+const ruta = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content={descripcion} />
+  <title>{titulo === 'Aniradnam' ? 'Aniradnam' : `${titulo} · Aniradnam`}</title>
+  <link rel="icon" href="/simbolos/aniradnam.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" />
+</head>
+<body>
+  <header class="cabecera">
+    <div class="envoltura barra">
+      <a class="marca" href="/" aria-label="Aniradnam, inicio">
+        <img src="/simbolos/aniradnam.svg" alt="" width="26" height="26" />
+        <span>Aniradnam</span>
+      </a>
+      <nav aria-label="Secciones">
+        {secciones.map(([href, nombre]) => (
+          <a href={href} aria-current={ruta.startsWith(href) ? 'page' : undefined}>{nombre}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+  <main class:list={['envoltura', { ancho }]}>
+    <slot />
+  </main>
+  <footer class="envoltura pie">
+    <p class="nota">Biblia privada del mundo de <i>Eris</i>. El contenido sale de <code>canon/</code>; lo que viene de la wiki o de vaugar (2022) está marcado como no validado.</p>
+  </footer>
+</body>
+</html>
+<style>
+  .cabecera { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--papel) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linea); }
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--grafito); font-family: var(--display); font-size: 20px; letter-spacing: .18em; }
+  .marca img { opacity: .85; }
+  nav { display: flex; gap: 4px 18px; flex-wrap: wrap; font-family: var(--display); font-size: 16px; letter-spacing: .08em; }
+  nav a { color: var(--grafito); text-decoration: none; padding: 2px 0; border-bottom: 1px solid transparent; }
+  nav a:hover, nav a[aria-current="page"] { color: var(--rojo); border-bottom-color: var(--rojo); }
+  main { padding-top: 40px; }
+  .pie { border-top: 1px solid var(--linea); padding-top: 18px; }
+</style>

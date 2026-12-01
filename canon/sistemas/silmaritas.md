@@ -67,8 +67,8 @@ Si la muerte es **involuntaria**, además del trasvase de poder se genera una **
 | **Silmarita de la Caza** (Elkorn) | Caza, cazadores | Túnderor | Amenaza Deengar (los Yll). |
 | **Silmarita del Bosque** (Irithin/Deorn) | Bosque, Yll | Deengar | Hogar de Velerian. Contrapunto natural. |
 | **Silmarita del Agua** (Hel) | Agua | Kelios | Mención. |
-| **Silmarita del Viento** (Turia, élite) | Viento | Templo flotante | Mención. |
-| **Silmarita de la Muerte** (Zear) | Muerte, lugares extasiados | — | Conexión posible con tritón. |
+| **Valarox — Silmarita del Viento** (Marcos, 2026-12-01) | Viento | Templo flotante | Mención. Turia es élite de su poder. Retrato de referencia: `draft/referencias-marcos/vaugar/silmaritas/valarox.jpg`. |
+| **Silmarita de la Muerte** (Zear) | Muerte, lugares extasiados | — | Conexión posible con tritón. **Ojo**: en la prosa antigua «Jauría», la Silmarita de la Muerte se llamaba *Eris* y *Zear* era el rey de Zenit. **Descartado** (Marcos, 2026-12-01): el Silmarita de la Muerte es Zear, Eris es solo la protagonista y Zenit lo gobierna Iren Numari. Su retrato de referencia es de esa época: `draft/referencias-marcos/vaugar/silmaritas/zear.jpg`. |
 
 ## Inhumanos juramentados
 

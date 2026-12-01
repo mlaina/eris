@@ -1,0 +1,241 @@
+---
+import Base from '../layouts/Base.astro';
+import capasRaw from '../../../ilustraciones/mapa-atlas/lapiz-capas.svg?raw';
+import regiones from '../../../ilustraciones/mapa-atlas/regiones.json';
+import { fichas, slug, simboloDe, vaugarDe, imagenWiki } from '../lib/datos';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// Las capas a lápiz salen de ilustraciones/mapa-atlas/lapiz.py. Los nombres y símbolos van
+// por encima del velo de selección, así que se separan del resto.
+let capas = capasRaw.replace(/\.lab\{[^}]*\}|\.lab\.big\{[^}]*\}|\.ze-lab\{[^}]*\}/g, '');
+let encima = '';
+for (const id of ['capa-simbolos', 'etiquetas']) {
+  const m = capas.match(new RegExp(`<g id="${id}"[\\s\\S]*?</g>`));
+  if (m) { encima += m[0]; capas = capas.replace(m[0], ''); }
+}
+const regs = regiones as Record<string, string>;
+const hits = Object.entries(regs).map(([n, d]) => `<path class="reg" data-nombre="${n}" d="${d}"></path>`).join('');
+const datos = Object.fromEntries(fichas.map((f) => [f.nombre, {
+  lead: f.lead, aviso: f.aviso, pos: f.pos, vecinos: f.vecinos, slug: slug(f.nombre), simbolo: simboloDe(f),
+  terreno: [...new Set(f.terreno.map((t) => t.tipo))], extasiadas: f.extasiadas.map((z) => z.nombre),
+  vaugar: existsSync(resolve('public', vaugarDe(f).slice(1))) ? vaugarDe(f) : null,
+  imagenes: f.imagenes.map(([r]) => imagenWiki(r)),
+}]));
+const capasUI = [
+  ['capa-profundidad', 'Profundidad del mar', true], ['capa-terreno', 'Terreno', true], ['capa-rios', 'Ríos', true],
+  ['capa-extasiadas', 'Zonas Extasiadas', true], ['capa-color', 'Color de regiones', true], ['capa-fronteras', 'Fronteras', true],
+  ['capa-simbolos', 'Símbolos', true], ['etiquetas', 'Nombres', true], ['capa-adornos', 'Rosa y cartucho', true], ['capa-arterias', 'Arterias de luz', false],
+] as const;
+---
+<Base titulo="Mapa" ancho>
+  <div class="mapa-pagina">
+    <div class="lienzo">
+      <div class="barra">
+        <label for="elegir">Región</label>
+        <select id="elegir"><option value="">—</option>{fichas.map((f) => <option value={f.nombre}>{f.nombre}</option>)}</select>
+        <button id="todo" type="button">Ver todo</button>
+      </div>
+      <div class="mapa" id="mapa">
+        <svg id="svg" viewBox="0 0 860 1250" role="img" aria-label="Mapa de Anira dibujado a lápiz. Elige una región para ver su ficha.">
+          <defs><mask id="hueco"><rect x="-2000" y="-2000" width="5000" height="5000" fill="white" /><path id="huecoPath" d="" fill="black" /></mask></defs>
+          <Fragment set:html={capas} />
+          <rect id="velo" class="velo" x="-2000" y="-2000" width="5000" height="5000" mask="url(#hueco)" hidden />
+          <path id="selPath" class="sel" d="" />
+          <Fragment set:html={encima} />
+          <g id="regiones"><Fragment set:html={hits} /></g>
+        </svg>
+      </div>
+      <details class="capas">
+        <summary>Capas</summary>
+        <div>
+          {capasUI.map(([id, nombre, on]) => (
+            <label for={`c-${id}`}><input id={`c-${id}`} type="checkbox" data-capa={id} checked={on} /> {nombre}</label>
+          ))}
+        </div>
+      </details>
+      <p class="nota">Rueda para acercar, arrastra para moverte. La profundidad del mar, el terreno y el trazado de los ríos son propuestas, no canon.</p>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite">
+      <p class="eyebrow">Anira</p>
+      <h1 class="titulo">El continente</h1>
+      <p class="lead">Toca una región del mapa para ver de qué se trata.</p>
+    </aside>
+  </div>
+  <dialog id="visor" aria-label="Imagen de la región">
+    <img id="visorImg" alt="" />
+    <div class="visor-barra">
+      <button type="button" id="ant" aria-label="Imagen anterior">←</button>
+      <span id="visorCuenta"></span>
+      <button type="button" id="sig" aria-label="Imagen siguiente">→</button>
+      <button type="button" id="cerrar">Cerrar</button>
+    </div>
+  </dialog>
+  <script type="application/json" id="datos" set:html={JSON.stringify(datos)} />
+</Base>
+
+<script>
+  const DATA = JSON.parse(document.getElementById('datos')!.textContent!);
+  const W = 860, H = 1250;
+  const svg = document.getElementById('svg') as unknown as SVGSVGElement;
+  const mapa = document.getElementById('mapa')!;
+  const panel = document.getElementById('panel')!;
+  const elegir = document.getElementById('elegir') as HTMLSelectElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
+  const NOMBRE: Record<string, string> = { montana: 'montañas', volcan: 'volcanes', bosque: 'bosque', pinar: 'pinar', selva: 'selva', colinas: 'colinas', rocoso: 'roca', desierto: 'desierto', pradera: 'pradera', estepa: 'estepa', pantano: 'pantano', hielo: 'hielo', pozos: 'pozos', ruinas: 'ruinas' };
+
+  const paths: Record<string, SVGPathElement> = {}, labels: Record<string, Element> = {};
+  let movido = false;
+  document.querySelectorAll<SVGPathElement>('#regiones path').forEach((p) => {
+    const n = p.dataset.nombre!;
+    paths[n] = p;
+    p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', n);
+    p.addEventListener('click', () => { if (!movido) elegirRegion(n); });
+    p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegirRegion(n); } });
+  });
+  document.querySelectorAll('#etiquetas text').forEach((t) => { labels[t.textContent!.trim().toLowerCase()] = t; });
+  const porSlug: Record<string, string> = {};
+  Object.keys(DATA).forEach((n) => (porSlug[DATA[n].slug] = n));
+  elegir.addEventListener('change', () => elegir.value && elegirRegion(elegir.value));
+
+  // vista
+  let vb = { x: 0, y: 0, w: W, h: H }, anim = 0;
+  const aplicar = (v: typeof vb) => { vb = v; svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`); svg.style.setProperty('--k', (v.w / W).toFixed(3)); };
+  const limitar = (v: typeof vb) => { const w = Math.min(W, Math.max(45, v.w)), h = w * H / W; return { w, h, x: Math.min(W - w, Math.max(0, v.x)), y: Math.min(H - h, Math.max(0, v.y)) }; };
+  function irA(dest: typeof vb) {
+    dest = limitar(dest); cancelAnimationFrame(anim);
+    if (reduce) return aplicar(dest);
+    const ini = { ...vb }, t0 = performance.now();
+    const paso = (t: number) => {
+      const k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3);
+      aplicar({ x: ini.x + (dest.x - ini.x) * e, y: ini.y + (dest.y - ini.y) * e, w: ini.w + (dest.w - ini.w) * e, h: ini.h + (dest.h - ini.h) * e });
+      if (k < 1) anim = requestAnimationFrame(paso);
+    };
+    anim = requestAnimationFrame(paso);
+  }
+  function encuadrar(n: string) {
+    const b = paths[n].getBBox();
+    const w = Math.max(b.width * 1.9, b.height * 1.9 * W / H, 240), h = w * H / W;
+    irA({ x: b.x + b.width / 2 - w / 2, y: b.y + b.height / 2 - h / 2, w, h });
+  }
+  document.getElementById('todo')!.addEventListener('click', () => irA({ x: 0, y: 0, w: W, h: H }));
+  mapa.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    const f = e.deltaY > 0 ? 1.15 : 1 / 1.15, w = vb.w * f, h = vb.h * f;
+    cancelAnimationFrame(anim);
+    aplicar(limitar({ x: vb.x + (vb.w - w) * fx, y: vb.y + (vb.h - h) * fy, w, h }));
+  }, { passive: false });
+  let arrastre: null | { x: number; y: number; vb: typeof vb } = null;
+  mapa.addEventListener('pointerdown', (e) => { arrastre = { x: e.clientX, y: e.clientY, vb: { ...vb } }; movido = false; });
+  addEventListener('pointermove', (e) => {
+    if (!arrastre) return;
+    const dx = e.clientX - arrastre.x, dy = e.clientY - arrastre.y;
+    if (!movido && Math.hypot(dx, dy) < 5) return;
+    movido = true; mapa.classList.add('arrastrando');
+    const s = arrastre.vb.w / svg.getBoundingClientRect().width;
+    cancelAnimationFrame(anim);
+    aplicar(limitar({ x: arrastre.vb.x - dx * s, y: arrastre.vb.y - dy * s, w: arrastre.vb.w, h: arrastre.vb.h }));
+  });
+  addEventListener('pointerup', () => { arrastre = null; mapa.classList.remove('arrastrando'); setTimeout(() => (movido = false), 0); });
+
+  // selección
+  function elegirRegion(n: string, zoom = true) {
+    const d = DATA[n]; if (!d) return;
+    const dp = paths[n].getAttribute('d')!;
+    document.getElementById('huecoPath')!.setAttribute('d', dp);
+    document.getElementById('selPath')!.setAttribute('d', dp);
+    document.getElementById('velo')!.removeAttribute('hidden');
+    Object.entries(labels).forEach(([k, t]) => t.classList.toggle('foco', k === n.toLowerCase()));
+    elegir.value = n;
+    const ter = d.terreno.map((t: string) => NOMBRE[t] ?? t).join(', ');
+    panel.innerHTML = `
+      <p class="eyebrow">${esc(d.pos)}</p>
+      <div class="cab"><img src="${d.simbolo}" alt="" width="64" height="64" onerror="this.remove()"><h1 class="titulo">${esc(n)}</h1></div>
+      <p class="lead">${esc(d.lead)}</p>
+      ${d.aviso ? `<p class="aviso">${esc(d.aviso)}</p>` : ''}
+      ${ter ? `<p><b>Terreno:</b> ${esc(ter)}.</p>` : ''}
+      ${d.extasiadas.length ? `<p><b>Zonas Extasiadas:</b> ${d.extasiadas.map(esc).join(', ')}.</p>` : ''}
+      <ul class="chips">${d.vecinos.map((v: string) => DATA[v] ? `<li><button type="button" data-ir="${esc(v)}">${esc(v)}</button></li>` : '').join('')}</ul>
+      ${d.vaugar ? `<figure class="hero"><button type="button" data-img="0"><img src="${d.vaugar}" alt="Imagen de referencia de ${esc(n)}"></button><figcaption class="nota">Referencia de vaugar (2022)</figcaption></figure>` : ''}
+      ${d.imagenes.length ? `<p class="eyebrow">Imágenes de la wiki</p><div class="galeria">${d.imagenes.map((src: string, i: number) => `<button type="button" data-img="${i + (d.vaugar ? 1 : 0)}"><img src="${src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+      <p><a class="ir" href="/regiones/${d.slug}">Ficha completa de ${esc(n)} →</a></p>`;
+    galeria = [...(d.vaugar ? [d.vaugar] : []), ...d.imagenes];
+    panel.querySelectorAll<HTMLButtonElement>('[data-img]').forEach((b) => b.addEventListener('click', () => abrir(+b.dataset.img!)));
+    panel.querySelectorAll<HTMLButtonElement>('[data-ir]').forEach((b) => b.addEventListener('click', () => elegirRegion(b.dataset.ir!)));
+    if (zoom) encuadrar(n);
+    try { history.replaceState(null, '', '#' + d.slug); } catch {}
+  }
+
+  // visor de imágenes
+  let galeria: string[] = [], idx = 0;
+  const visor = document.getElementById('visor') as HTMLDialogElement;
+  function mostrar(i: number) {
+    idx = (i + galeria.length) % galeria.length;
+    (document.getElementById('visorImg') as HTMLImageElement).src = galeria[idx];
+    document.getElementById('visorCuenta')!.textContent = `${idx + 1} / ${galeria.length}`;
+  }
+  function abrir(i: number) { mostrar(i); if (!visor.open) visor.showModal(); }
+  document.getElementById('ant')!.addEventListener('click', () => mostrar(idx - 1));
+  document.getElementById('sig')!.addEventListener('click', () => mostrar(idx + 1));
+  document.getElementById('cerrar')!.addEventListener('click', () => visor.close());
+  visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') mostrar(idx - 1); if (e.key === 'ArrowRight') mostrar(idx + 1); });
+
+  // capas
+  document.querySelectorAll<HTMLInputElement>('[data-capa]').forEach((c) => {
+    const g = document.getElementById(c.dataset.capa!);
+    const ap = () => g && g.setAttribute('display', c.checked ? 'inline' : 'none');
+    c.addEventListener('change', ap); ap();
+  });
+
+  const inicial = porSlug[location.hash.slice(1)];
+  if (inicial) elegirRegion(inicial);
+</script>
+
+<style>
+  .mapa-pagina { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .mapa-pagina { grid-template-columns: 1fr; } }
+  .lienzo { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .barra { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-family: var(--display); }
+  .barra select, .barra button, .capas summary { font: 16px var(--display); color: var(--grafito); background: var(--papel); border: 1px solid var(--linea); border-radius: 3px; padding: 4px 10px; cursor: pointer; }
+  .barra button:hover, .barra select:hover { border-color: var(--grafito); }
+  .mapa { border: 1px solid var(--linea); overflow: hidden; touch-action: none; background: var(--papel); cursor: grab; }
+  .mapa.arrastrando { cursor: grabbing; }
+  .mapa svg { display: block; width: 100%; height: auto; --k: 1; }
+  .capas summary { display: inline-block; list-style: none; }
+  .capas div { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 16px; }
+  .capas label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .panel { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 4px; }
+  .panel :global(.titulo) { font-size: clamp(34px, 4vw, 52px); }
+  .panel :global(.cab) { display: flex; align-items: center; gap: 14px; }
+  .panel :global(.cab img) { opacity: .85; }
+  .panel :global(.chips button) { font: 15px var(--display); background: none; border: 1px solid var(--linea); border-radius: 999px; padding: 2px 12px; cursor: pointer; color: var(--grafito); }
+  .panel :global(.chips button:hover) { border-color: var(--rojo); color: var(--rojo); }
+  .panel :global(p) { margin: .4em 0; }
+  .mapa :global(.reg) { fill: transparent; cursor: pointer; transition: fill .15s; }
+  .mapa :global(.reg:hover) { fill: rgba(140, 47, 34, .06); }
+  .mapa :global(.reg:focus) { outline: none; }
+  .mapa :global(.reg:focus-visible) { fill: rgba(47, 79, 99, .12); }
+  .mapa :global(.velo) { fill: rgba(253, 252, 249, .55); pointer-events: none; }
+  .mapa :global(.sel) { fill: none; stroke: var(--rojo); stroke-width: calc(1.4px * var(--k)); pointer-events: none; }
+  .mapa :global(.lab) { font-family: var(--display); font-size: calc(11px * var(--k)); fill: var(--rojo); stroke: var(--papel); stroke-width: calc(3px * var(--k)); paint-order: stroke; text-anchor: middle; dominant-baseline: middle; pointer-events: none; letter-spacing: .06em; }
+  .mapa :global(.lab.big) { font-size: calc(14px * var(--k)); letter-spacing: .3em; }
+  .mapa :global(.lab.foco) { font-size: calc(17px * var(--k)); fill: #5e1d14; }
+  .mapa :global(.ze-lab) { font-family: var(--cursiva); font-style: italic; font-size: calc(9px * var(--k)); fill: var(--violeta); stroke: var(--papel); stroke-width: calc(2.4px * var(--k)); paint-order: stroke; text-anchor: middle; }
+  .mapa :global(.sim) { pointer-events: none; }
+  .panel { max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 6px; }
+  .panel :global(button[data-img]) { padding: 0; border: 1px solid var(--linea); background: var(--papel); cursor: zoom-in; display: block; width: 100%; border-radius: 3px; overflow: hidden; }
+  .panel :global(button[data-img]:hover) { border-color: var(--grafito); }
+  .panel :global(.hero) { margin: 10px 0 4px; }
+  .panel :global(.hero img) { width: 100%; height: auto; display: block; filter: grayscale(.2); }
+  .panel :global(.galeria) { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; margin-bottom: 8px; }
+  .panel :global(.galeria img) { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  dialog { border: none; padding: 0; background: transparent; max-width: min(94vw, 1100px); }
+  dialog::backdrop { background: rgba(253, 252, 249, .94); }
+  dialog img { max-width: 100%; max-height: 84vh; display: block; margin: 0 auto; border-radius: 3px; box-shadow: 0 8px 30px rgba(61, 58, 53, .25); }
+  .visor-barra { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 10px; font-family: var(--display); }
+  .visor-barra button { font: 16px var(--display); background: var(--papel); border: 1px solid var(--linea); border-radius: 3px; padding: 4px 12px; cursor: pointer; color: var(--grafito); }
+  @media (prefers-reduced-motion: reduce) { .mapa :global(.reg) { transition: none; } }
+</style>

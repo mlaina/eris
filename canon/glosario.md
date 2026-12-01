@@ -9,7 +9,7 @@ Términos propios del mundo. Orden alfabético. Para cada entrada, referencia al
 - **Amaroth** / **Armentum Proelio** — organización de mediadores y observadores con sede en la Liga Kovax. Élite: guerreros Kretus. Ver `canon/organizaciones.md`.
 - **Ana** — princesa heredera de Fireon, 22 años. Posible matrimonio con Preonis.
 - **Anfiros** — territorio de la Liga Kovax bajo presión Ssilvaris.
-- **Aniradnam** — nombre completo del mundo ("mundo conocido"). Forma corta: **Anira**. Ver `canon/lugares/anira-geografia.md`.
+- **Aniradnam** — nombre completo del mundo ("mundo conocido"). Forma corta: **Anira**. Ver `canon/lugares/anira-geografia.md`. **Símbolo** (Marcos, 2026-12-01): un remolino de nueve aspas curvas alrededor de una estrella central; está en `ilustraciones/simbolos-regiones/svg/aniradnam.svg`.
 - **Anvur** — raza de cuatro brazos, soldados famosos. Origen en Trei. Ver `canon/razas/anvur.md`.
 - **Aret** — estado del norte, amenazado por Ochoas; Silmarita del Hielo moviliza ejército aquí. Ver `canon/lugares/aret.md`.
 - **Arterias de Luz** — sistema de transporte continental por canales de energía azulada, controlado y mantenido por los Naggar (cobran peaje). Ver `canon/sistemas/arterias-de-luz.md`.
@@ -109,7 +109,7 @@ Términos propios del mundo. Orden alfabético. Para cada entrada, referencia al
 - **Kovax (Liga)** — federación multirracial (Amaroth, Anfiros, Loroa, Eco). Ver `canon/lugares/liga-kovax.md`.
 - **Kyle y Kurt** — gemelos Anvur, protectores de Nat'nei en el equipo Kretus de Amaroth.
 - **Loroa** — ciudad de la Liga Kovax, nodo de Arteria. Su canal interior desemboca en el **lago blanco**: agua lechosa por un disolvente que sueltan las raíces de los árboles cercanos. Aire cálido, luz difusa sobre la superficie. Punto intermedio habitual entre la Arteria Thuay–Kovax y la Arteria de Jomla (Kovax↔Coria).
-- **Kretus** — lobos criatura; también élite multirracial de Amaroth.
+- **Kretus** — el **lobo negro**: depredador de las sombras, sin pelo, con seis ojos púrpura, púas venenosas y una púa blanca con la que lee y consume la mente de su presa. No es nativo de este mundo. La élite multirracial de **Amaroth** toma de él su nombre. Ver `canon/razas/otras-razas.md`.
 - **Krod** — hijo de Koan, figura de Geoda.
 
 ## L
@@ -225,7 +225,7 @@ Términos propios del mundo. Orden alfabético. Para cada entrada, referencia al
 - **Tulgur** — raza orcoide con tres subtipos (Orcos, Do-üler, Berej). Habitan Soúntor. Culto al Silmarita de la Sangre. Unificación reciente bajo Gortaj. Ver `canon/razas/otras-razas.md`.
 - **Tum tum** — motivo perceptivo de Eris vinculado al tritón bajo Kiral Ree. Resonancia corporal, presión y llamada; no se explica como sistema técnico cerrado. Ver `canon/sistemas/triton.md`.
 - **Túnderor** — territorio Düregar del norte, dominio del Silmarita de la Caza Elkorn.
-- **Turia** — Quintar de Theris que perdió a su tirador en la Invasión Oscura. Encontró un templo del Silmarita del Viento y se convirtió en su élite. Forma a sus propios jinetes.
+- **Turia** — Quintar de Theris que perdió a su tirador en la Invasión Oscura. Encontró un templo del Silmarita del Viento (Valarox) y se convirtió en su élite. Forma a sus propios jinetes.
 - **Turtei Numari** — hermano mediano del rey Faree. Rey de Neidimia. Reside en Gistar (ciudad de las dos caras: una en sombra, una iluminada). La parte oscura es hervidero de mafias que intenta combatir.
 
 ## U
@@ -238,6 +238,7 @@ Términos propios del mundo. Orden alfabético. Para cada entrada, referencia al
 ## V
 
 - **Vail** — sabio Yll exiliado, estudia planos oníricos.
+- **Valarox** — **Silmarita del Viento** (Marcos, 2026-12-01). Casi no se manifiesta en política. Turia se formó como élite en un templo perdido suyo. Ver `canon/sistemas/silmaritas.md`.
 - **Valagost** — raza de piel azul, semi-acuáticos. Habitan los Igies. Tres comunidades grandes: **Kelios**, **Ygoran**, **Taorun**. Ver `canon/razas/valagost.md`.
 - **Valdara** — ciudad costera bajo Coria, antes Targo. Ver `canon/lugares/valdara.md`.
 - **Valdara (caída/salvación de)** — evento histórico, Coria "salva" Targo de la Invasión Oscura y la controla.
@@ -253,7 +254,7 @@ Términos propios del mundo. Orden alfabético. Para cada entrada, referencia al
 ## Z
 
 - **Zarios** — comerciantes del noroeste de Aret (Haisil). Mezcla de Ochoas y Valagost asentados hace generaciones.
-- **Zear** — Silmarita de la Muerte. Antiguo amigo del hermano menor de la familia Numari (relación tensa tras su transformación en Silmarita).
+- **Zear** — Silmarita de la Muerte. Antiguo amigo del hermano menor de la familia Numari (relación tensa tras su transformación en Silmarita). En la prosa antigua «Jauría» los nombres estaban cruzados (Eris como Silmarita de la Muerte, Zear como rey de Zenit); descartado por Marcos el 2026-12-01.
 - **Zenit** — **reino Numari independiente** desde la Invasión Oscura. Isla flotante (Zona Extasiada por muerte de Silmarita) a cientos de metros sobre el mar. Cruce de **tres Arterias**. Sede de **La Jauría**. Llena de circos con peleas de gladiadores y bestias. Gobierna **Iren Numari**, hermano menor de Faree.
 - **Zolmec** — pastores del zoocante de las tribus Úrenor (marcas blancas). Sustituye el antiguo "Laeknir" de la wiki.
 - **Zoocantes** — leviatanes gigantes similares a rinocerontes. Monturas/hogares de los Úrenor. Tribus de ~70 personas encima.

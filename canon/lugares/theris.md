@@ -22,7 +22,7 @@ Fueron héroes legendarios de la **Invasión Oscura** — siete Quintar inclinar
 
 - Quintar de Theris que perdió a su tirador en la Invasión Oscura.
 - Abandonó la escuela asqueada de la decadencia institucional.
-- Viajó hasta un **templo perdido del Silmarita del Viento**, donde se convirtió en élite de ese poder.
+- Viajó hasta un **templo perdido del Silmarita del Viento** (Valarox), donde se convirtió en élite de ese poder.
 - Forma a sus propios jinetes en disciplina más exigente.
 
 ## Función narrativa

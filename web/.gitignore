@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+# copiado desde el resto del repo por scripts/sync.mjs
+public/simbolos/
+public/vaugar/
+public/wiki/

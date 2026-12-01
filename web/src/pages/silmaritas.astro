@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+import { silmaritas, sinIdentificar } from '../lib/silmaritas';
+import { fichaPorSlug } from '../lib/datos';
+const doc = await getEntry('sistemas', 'silmaritas');
+const { Content } = doc ? await render(doc) : { Content: null };
+---
+<Base titulo="Silmaritas">
+  <p class="eyebrow">Gods of Aniradnam</p>
+  <h1>Silmaritas</h1>
+  <p class="lead">Dioses encarnados que caminan entre los mortales. Son poder activo: cuando uno se mueve, el continente se desequilibra.</p>
+
+  <section class="lista">
+    {silmaritas.map((s) => (
+      <article class="silm" id={s.retrato ?? s.nombre.toLowerCase()}>
+        {s.retrato
+          ? <img src={`/vaugar/silmaritas/${s.retrato}.jpg`} alt={`Retrato de ${s.nombre}`} width="512" height="768" loading="lazy" />
+          : <div class="sin-retrato" aria-hidden="true"><img src="/simbolos/aniradnam.svg" alt="" /></div>}
+        <div class="cuerpo">
+          <p class="eyebrow">{s.titulo}</p>
+          <h2>{s.nombre}</h2>
+          <p>{s.texto}</p>
+          <dl>
+            <dt>Ámbito</dt><dd>{s.ambito}</dd>
+            {s.ligados && (<><dt>Ligados</dt><dd>{s.ligados}</dd></>)}
+            {s.region && fichaPorSlug[s.region] && (<><dt>Región</dt><dd><a href={`/regiones/${s.region}`}>{fichaPorSlug[s.region].nombre}</a></dd></>)}
+          </dl>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  {sinIdentificar.length > 0 && <section>
+    <h2>Retratos sin identificar</h2>
+    <p class="nota">Vienen de la web vaugar (2022) y no corresponden a ningún Silmarita del canon.</p>
+    <div class="sueltos">
+      {sinIdentificar.map((r) => (
+        <figure><img src={`/vaugar/silmaritas/${r.clave}.jpg`} alt={`Retrato «${r.clave}»`} width="512" height="768" loading="lazy" /><figcaption><b>{r.clave}</b>. {r.nota}</figcaption></figure>
+      ))}
+    </div>
+  </section>}
+
+  <div class="filete" aria-hidden="true">◆</div>
+  <section class="prosa canon">
+    <p class="eyebrow">canon/sistemas/silmaritas.md</p>
+    {Content && <Content />}
+  </section>
+  <p class="nota">Los retratos son imágenes de referencia de vaugar (2022), no ilustraciones canónicas.</p>
+</Base>
+<style>
+  .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 28px; margin-top: 30px; }
+  .silm { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: start; scroll-margin-top: 90px; }
+  .silm > img, .sin-retrato { width: 170px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; }
+  .sin-retrato { border: 1px dashed var(--linea); display: grid; place-items: center; }
+  .sin-retrato img { width: 56px; opacity: .25; }
+  .silm h2 { margin: 2px 0 6px; }
+  .silm p { margin: 0 0 10px; font-size: 17px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 16px; }
+  dt { font-family: var(--display); color: var(--grafito-suave); letter-spacing: .06em; }
+  dd { margin: 0; }
+  .sueltos { display: flex; gap: 20px; flex-wrap: wrap; }
+  .sueltos figure { margin: 0; width: 170px; }
+  .sueltos img { width: 170px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; }
+  .sueltos figcaption { font-size: 14px; color: var(--grafito-suave); }
+  .canon > :global(h1) { display: none; }
+  @media (max-width: 520px) { .silm { grid-template-columns: 1fr; } }
+</style>

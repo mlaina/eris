@@ -1,0 +1,49 @@
+/* Un atlas trazado a lápiz: papel blanco, grafito y tinta roja para los nombres. */
+:root {
+  --papel: #fdfcf9;
+  --papel-2: #f4f1ea;
+  --grafito: #3d3a35;
+  --grafito-suave: #6f6a62;
+  --linea: #d9d4ca;
+  --rojo: #8c2f22;
+  --agua: #2f4f63;
+  --violeta: #5b2a78;
+  --display: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  --cursiva: "IM Fell English", Georgia, serif;
+  --texto: "EB Garamond", Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--papel); color: var(--grafito); }
+body { font-family: var(--texto); font-size: 19px; line-height: 1.6; }
+a { color: var(--rojo); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #5e1d14; }
+:focus-visible { outline: 2px solid var(--agua); outline-offset: 2px; }
+img { max-width: 100%; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--rojo); letter-spacing: .06em; text-wrap: balance; line-height: 1.15; }
+h1 { font-size: clamp(36px, 6vw, 64px); margin: 0; letter-spacing: .14em; }
+h2 { font-size: 28px; margin: 1.6em 0 .4em; }
+h3 { font-size: 21px; margin: 1.3em 0 .3em; color: var(--grafito); }
+.envoltura { max-width: 1180px; margin: 0 auto; padding-block: 0 80px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.prosa { max-width: 68ch; }
+.prosa table { border-collapse: collapse; font-size: 16px; display: block; overflow-x: auto; }
+.prosa th, .prosa td { border-bottom: 1px solid var(--linea); padding: 6px 10px; text-align: left; vertical-align: top; }
+.prosa th { font-family: var(--display); font-weight: 400; color: var(--rojo); }
+.prosa blockquote { margin: 1em 0; padding-left: 16px; border-left: 2px solid var(--linea); color: var(--grafito-suave); }
+.prosa code { font-size: .85em; background: var(--papel-2); padding: 1px 5px; border-radius: 3px; }
+.prosa hr { border: 0; border-top: 1px solid var(--linea); margin: 2em 0; }
+.eyebrow { font-family: var(--display); font-size: 14px; letter-spacing: .24em; text-transform: uppercase; color: var(--grafito-suave); }
+.lead { font-family: var(--cursiva); font-style: italic; font-size: 23px; line-height: 1.45; max-width: 52ch; }
+.nota { font-size: 15px; color: var(--grafito-suave); }
+.aviso { font-size: 16px; border-left: 2px solid var(--rojo); padding-left: 12px; color: var(--grafito); }
+.filete { display: flex; align-items: center; gap: 12px; color: var(--rojo); }
+.filete::before, .filete::after { content: ""; height: 1px; background: var(--grafito); opacity: .5; flex: 1; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; }
+.tarjeta { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--grafito); border: 1px solid var(--linea); background: var(--papel); padding: 16px 18px; border-radius: 3px; transition: border-color .15s, transform .15s; min-width: 0; }
+.tarjeta:hover { border-color: var(--grafito); transform: translateY(-2px); color: var(--grafito); }
+.tarjeta b { font-family: var(--display); font-weight: 400; font-size: 21px; color: var(--rojo); letter-spacing: .05em; }
+.tarjeta span { font-size: 16px; line-height: 1.45; color: var(--grafito-suave); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.chips a, .chips span { font-family: var(--display); font-size: 15px; letter-spacing: .04em; border: 1px solid var(--linea); border-radius: 999px; padding: 2px 12px; text-decoration: none; color: var(--grafito); }
+.chips a:hover { border-color: var(--rojo); color: var(--rojo); }
+@media (prefers-reduced-motion: reduce) { .tarjeta { transition: none; } .tarjeta:hover { transform: none; } }

@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { fichas, slug, simboloDe } from '../../lib/datos';
+---
+<Base titulo="Regiones">
+  <h1>Regiones</h1>
+  <p class="lead">Las {fichas.length} regiones de <code>mapa.svg</code>, cada una con su símbolo, lo que dice el canon y sus imágenes.</p>
+  <p><a href="/mapa">Verlas en el mapa →</a></p>
+  <div class="rejilla regiones">
+    {fichas.map((f) => (
+      <a class="tarjeta region" href={`/regiones/${slug(f.nombre)}`}>
+        <img src={simboloDe(f)} alt="" width="44" height="44" loading="lazy" />
+        <b>{f.nombre}</b>
+        <span>{f.lead}</span>
+      </a>
+    ))}
+  </div>
+</Base>
+<style>
+  .region img { width: 44px; height: 44px; opacity: .8; }
+</style>

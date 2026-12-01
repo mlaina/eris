@@ -126,6 +126,8 @@ Pendiente de Marcos: decidir si manda el mapa o la wiki en cada contradicción. 
 
 ## Pendiente de confirmar
 
+- La web antigua **vaugar (2022)** trae «Geoda menor», Moruntyr y Heleryan como regiones, y llama Atalaya a la capital de Theris. Ver `draft/referencias-marcos/vaugar-2022.md` (fuente sin validar).
+
 - Ubicación exacta de **Valdara** en el mapa. Costera (dominio Naggar), probablemente al este o sur de Coria.
 - Ubicación de **Lorin**, **Norel**, **Orio**, **Kiral Ree**: todos dentro de Elis.
 - Ubicación de **La Grieta** en el mapa (cascadas en la fractura del planeta — borde occidental u oriental dependiendo del mapa). Ubicación de **Taorun** (archipiélago cerca de la Grieta).

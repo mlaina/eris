@@ -1,0 +1,2028 @@
+{
+ "Deengar": {
+  "nombre": "Deengar",
+  "pos": "Centro-sur interior",
+  "color": "Verde bosque",
+  "vecinos": [
+   "Liga Kovax",
+   "Fireon",
+   "Klivian",
+   "Dúrdurein",
+   "Olok-Tei",
+   "Sacrio",
+   "Caedras"
+  ],
+  "lead": "El bosque de Irithin. Hogar de los Yll del sur y de los Deorn, y la única tierra de Anira con un peso mítico comparable al tritón de Elis.",
+  "puntos": [
+   "Irithin, Silmarita del Bosque: un Deorn más grande de lo normal, con vetas azules en la piel. Vive en una esfera de ramas y raíces sobre un lago y siente todo lo que pasa en el bosque.",
+   "Monarquía Yll. Rey Prian; heredera Nat'nei. El trono está en el Kereth, el árbol central, con una lámina del Kereth anterior detrás.",
+   "Los Deorn son delgados, de piel oscura y rodillas invertidas. Hablan por gestos y casi no hacen ruido.",
+   "Dos dragones que segregan veneno y se mimetizan con el follaje.",
+   "Irithin ha creado una aleación que, mezclada con la biología de un Deorn, produce una explosión de energía.",
+   "Elkorn, Silmarita de la Caza, recluta Úrenor en Túnderor para atacar el bosque."
+  ],
+  "archivo": "canon/lugares/deengar.md",
+  "aviso": "La wiki agrupa Deengar en el este; en el mapa está en el centro-sur.",
+  "simbolo": "img/deengar/simbolo.png",
+  "imagenes": [
+   [
+    "img/deengar/01.jpg",
+    445,
+    774
+   ],
+   [
+    "img/deengar/02.jpg",
+    408,
+    619
+   ],
+   [
+    "img/deengar/03.jpg",
+    440,
+    617
+   ],
+   [
+    "img/deengar/04.jpg",
+    408,
+    238
+   ],
+   [
+    "img/deengar/05.jpg",
+    434,
+    531
+   ],
+   [
+    "img/deengar/06.jpg",
+    413,
+    387
+   ],
+   [
+    "img/deengar/07.jpg",
+    564,
+    313
+   ],
+   [
+    "img/deengar/08.jpg",
+    412,
+    484
+   ],
+   [
+    "img/deengar/09.jpg",
+    446,
+    637
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Deengar",
+    "tipo": "bosque",
+    "zona": "todo",
+    "densidad": 1.0,
+    "fuente": "canon: el bosque de Irithin"
+   }
+  ],
+  "costa": null,
+  "extasiadas": []
+ },
+ "Imperio Nurn": {
+  "nombre": "Imperio Nurn",
+  "pos": "Centro-este, la mayor región",
+  "color": "Rojo",
+  "vecinos": [
+   "Coria",
+   "Liga Kovax",
+   "Fireon",
+   "Siphias"
+  ],
+  "lead": "Imperio humano en decadencia, lo opuesto a Elis: mezcla, ruido, olor y comercio.",
+  "puntos": [
+   "La capital es Nerath, ciudad amurallada con coliseo, consulado Naggar y barrios de mercados y tintoreros.",
+   "El Orio está fuera de las murallas, en la llanura ante las puertas.",
+   "Tyrus, Silmarita de la Sangre, lleva en coma en el salón del trono."
+  ],
+  "archivo": "canon/lugares/nurn.md",
+  "aviso": null,
+  "simbolo": "img/imperio-nurn/simbolo.png",
+  "imagenes": [],
+  "terreno": [
+   {
+    "region": "Imperio Nurn",
+    "tipo": "pradera",
+    "zona": "todo",
+    "densidad": 0.35,
+    "fuente": "propuesta"
+   },
+   {
+    "region": "Imperio Nurn",
+    "tipo": "colinas",
+    "zona": "este",
+    "densidad": 0.3,
+    "fuente": "propuesta"
+   }
+  ],
+  "costa": "playa",
+  "extasiadas": [
+   {
+    "nombre": "Duelo de Oscuridad y Agua",
+    "region": "Imperio Nurn",
+    "punto": [
+     0.4,
+     0.45
+    ],
+    "fuente": "wiki: enorme zona extasiada en territorio imperial"
+   }
+  ]
+ },
+ "Coria": {
+  "nombre": "Coria",
+  "pos": "Noreste",
+  "color": "Verde grisáceo",
+  "vecinos": [
+   "Geoda",
+   "Liga Kovax",
+   "Imperio Nurn",
+   "Theris",
+   "Túnderor"
+  ],
+  "lead": "El reino de los Naggar, refinado por fuera y monstruoso por dentro. No se ve a sí mismo como malvado, sino como necesario.",
+  "puntos": [
+   "Rey Faree Numari. Solo los Naggar tienen pleno derecho a vivir en Coria.",
+   "Capital: Elis, de mármol blanco, sobre una meseta alta a ambos lados del río Koak, entre cascadas y gargantas.",
+   "Los Eldara son la élite militar venerada por el pueblo."
+  ],
+  "archivo": "canon/lugares/coria-elis.md",
+  "aviso": null,
+  "simbolo": "img/coria/simbolo.png",
+  "imagenes": [
+   [
+    "img/coria/01.jpg",
+    407,
+    430
+   ],
+   [
+    "img/coria/02.jpg",
+    424,
+    619
+   ],
+   [
+    "img/coria/03.jpg",
+    1100,
+    550
+   ],
+   [
+    "img/coria/04.jpg",
+    1100,
+    550
+   ],
+   [
+    "img/coria/05.jpg",
+    550,
+    1100
+   ],
+   [
+    "img/coria/06.jpg",
+    436,
+    625
+   ],
+   [
+    "img/coria/07.jpg",
+    563,
+    380
+   ],
+   [
+    "img/coria/08.jpg",
+    426,
+    644
+   ],
+   [
+    "img/coria/09.jpg",
+    437,
+    767
+   ],
+   [
+    "img/coria/10.jpg",
+    370,
+    325
+   ],
+   [
+    "img/coria/11.jpg",
+    369,
+    544
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Coria",
+    "tipo": "montana",
+    "zona": "todo",
+    "densidad": 0.35,
+    "fuente": "wiki: la región es montañosa; Elis en la montaña"
+   },
+   {
+    "region": "Coria",
+    "tipo": "ruinas",
+    "zona": "todo",
+    "densidad": 0.15,
+    "fuente": "wiki: numerosas zonas extasiadas y ruinas"
+   }
+  ],
+  "costa": "acantilado",
+  "extasiadas": [
+   {
+    "nombre": "Zonas de Coria",
+    "region": "Coria",
+    "punto": [
+     0.3,
+     0.72
+    ],
+    "fuente": "wiki: numerosas zonas extasiadas y ruinas"
+   }
+  ]
+ },
+ "Liga Kovax": {
+  "nombre": "Liga Kovax",
+  "pos": "Centro, con el lago blanco al este",
+  "color": "Cian",
+  "vecinos": [
+   "Coria",
+   "Geoda",
+   "Imperio Nurn",
+   "Fireon",
+   "Deengar",
+   "Dúrdurein",
+   "Sacrio",
+   "Caedras"
+  ],
+  "lead": "Federación de territorios autogobernados, la más mestiza del continente. Su poder es diplomático más que militar.",
+  "puntos": [
+   "Loroa, nodo de Arteria, con su lago blanco de agua lechosa.",
+   "Anfiros, bajo presión Ssilvaris, defendida por Yll y Fireon.",
+   "Sede de Amaroth y de los guerreros Kretus."
+  ],
+  "archivo": "canon/lugares/liga-kovax.md",
+  "aviso": "La wiki la sitúa en el sur o suroeste; en el mapa ocupa el centro.",
+  "simbolo": "img/liga-kovax/simbolo.png",
+  "imagenes": [
+   [
+    "img/liga-kovax/01.jpg",
+    379,
+    640
+   ],
+   [
+    "img/liga-kovax/02.jpg",
+    335,
+    509
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Liga Kovax",
+    "tipo": "pradera",
+    "zona": "todo",
+    "densidad": 0.35,
+    "fuente": "propuesta"
+   },
+   {
+    "region": "Liga Kovax",
+    "tipo": "bosque",
+    "zona": [
+     0.45,
+     0.35,
+     0.9,
+     0.9
+    ],
+    "densidad": 0.45,
+    "fuente": "canon: árboles cerca del lago blanco (Loroa)"
+   }
+  ],
+  "costa": null,
+  "extasiadas": []
+ },
+ "Geoda": {
+  "nombre": "Geoda",
+  "pos": "Franja ancha del centro-norte, de la costa oeste a Coria, más una pieza separada al suroeste",
+  "color": "Verde claro",
+  "vecinos": [
+   "Theris",
+   "Trei",
+   "Coria",
+   "Liga Kovax",
+   "Dúrdurein",
+   "Thuay",
+   "Kelios",
+   "Neidimia",
+   "Kaurün",
+   "Sountor"
+  ],
+  "lead": "La dinastía más antigua del continente: un reino enano gobernado siempre por el Silmarita de la Piedra. Aliado de Coria por conveniencia.",
+  "puntos": [
+   "Silmarita actual: Koan; su hijo, Krod.",
+   "La Línea Esmeralda, una muralla de piedra esmeralda con doce torres, rodea el 80 % del reino.",
+   "La pieza del suroeste podría ser la «Baja Geoda» de la wiki. Pendiente de confirmar."
+  ],
+  "archivo": "canon/lugares/geoda.md",
+  "aviso": null,
+  "simbolo": "img/geoda/simbolo.png",
+  "imagenes": [
+   [
+    "img/geoda/01.jpg",
+    440,
+    566
+   ],
+   [
+    "img/geoda/02.jpg",
+    443,
+    669
+   ],
+   [
+    "img/geoda/03.jpg",
+    265,
+    301
+   ],
+   [
+    "img/geoda/04.jpg",
+    434,
+    569
+   ],
+   [
+    "img/geoda/05.jpg",
+    439,
+    534
+   ],
+   [
+    "img/geoda/06.jpg",
+    442,
+    668
+   ],
+   [
+    "img/geoda/07.jpg",
+    437,
+    668
+   ],
+   [
+    "img/geoda/08.jpg",
+    564,
+    346
+   ],
+   [
+    "img/geoda/09.jpg",
+    423,
+    478
+   ],
+   [
+    "img/geoda/10.jpg",
+    377,
+    570
+   ],
+   [
+    "img/geoda/11.jpg",
+    351,
+    197
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Geoda",
+    "tipo": "montana",
+    "zona": [
+     0,
+     0,
+     0.7,
+     0.35
+    ],
+    "densidad": 0.6,
+    "fuente": "propuesta: frontera montañosa con Theris y Trei"
+   },
+   {
+    "region": "Geoda",
+    "tipo": "colinas",
+    "zona": "todo",
+    "densidad": 0.35,
+    "fuente": "propuesta"
+   },
+   {
+    "region": "Geoda",
+    "tipo": "rocoso",
+    "zona": "este",
+    "densidad": 0.8,
+    "fuente": "wiki: al este, rocas que parecen torres naturales"
+   }
+  ],
+  "costa": "playa",
+  "extasiadas": [
+   {
+    "nombre": "Galerías de Geoda",
+    "region": "Geoda",
+    "punto": [
+     0.45,
+     0.45
+    ],
+    "fuente": "wiki: dentro de la Línea Esmeralda"
+   }
+  ]
+ },
+ "Theris": {
+  "nombre": "Theris",
+  "pos": "Noroeste, bajo Aret",
+  "color": "Marrón claro",
+  "vecinos": [
+   "Aret",
+   "Túnderor",
+   "Coria",
+   "Geoda",
+   "Trei"
+  ],
+  "lead": "Monarquía humana del jinete alado, famosa por sus Quintar y por la decadencia de esa institución.",
+  "puntos": [
+   "Capital: El Nido, ciudad blanca con una torre central para los Mears.",
+   "Los Quintar, héroes de la Invasión Oscura, son hoy estrellas de un espectáculo deportivo.",
+   "La península de Tarsos está amenazada por un puente de hielo que Theris desconoce."
+  ],
+  "archivo": "canon/lugares/theris.md",
+  "aviso": null,
+  "simbolo": "img/theris/simbolo.png",
+  "imagenes": [
+   [
+    "img/theris/01.jpg",
+    500,
+    712
+   ],
+   [
+    "img/theris/02.jpg",
+    453,
+    673
+   ],
+   [
+    "img/theris/03.jpg",
+    414,
+    353
+   ],
+   [
+    "img/theris/04.jpg",
+    373,
+    393
+   ],
+   [
+    "img/theris/05.jpg",
+    436,
+    630
+   ],
+   [
+    "img/theris/06.jpg",
+    350,
+    545
+   ],
+   [
+    "img/theris/07.jpg",
+    564,
+    425
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Theris",
+    "tipo": "estepa",
+    "zona": "todo",
+    "densidad": 0.35,
+    "fuente": "wiki: estepa del norte, grandes llanuras"
+   },
+   {
+    "region": "Theris",
+    "tipo": "montana",
+    "zona": "noroeste",
+    "densidad": 0.42,
+    "fuente": "wiki: montañas al noroeste de Theris"
+   },
+   {
+    "region": "Theris",
+    "tipo": "rocoso",
+    "zona": "suroeste",
+    "densidad": 0.8,
+    "fuente": "wiki: región árida con cañones y valles al suroeste (Qua)"
+   },
+   {
+    "region": "Theris",
+    "tipo": "montana",
+    "zona": [
+     0.35,
+     0.65,
+     0.75,
+     1
+    ],
+    "densidad": 0.42,
+    "fuente": "wiki: huir al sur, a las montañas (hacia Trei)"
+   }
+  ],
+  "costa": "acantilado",
+  "extasiadas": []
+ },
+ "Itsu": {
+  "nombre": "Itsu",
+  "pos": "Sur, gran región que linda con la tierra blanca austral",
+  "color": "Naranja",
+  "vecinos": [
+   "Sountor",
+   "Daarigath",
+   "Siphias"
+  ],
+  "lead": "Tierra natal de Eris. Desértica y fronteriza, marcada por el conflicto.",
+  "puntos": [
+   "Ciudad de 18 barrios con muralla rojiza y una red de túneles y mercados subterráneos.",
+   "GoEtsu, el Señor del Desierto, fue asesinado por su propio hijo.",
+   "Una manada de ripsos entra de noche por el muro sur hasta la plaza de los carniceros desde hace cinco generaciones."
+  ],
+  "archivo": "canon/lugares/itsu.md",
+  "aviso": "La wiki habla de un desierto interior; en el mapa es la gran región del sur.",
+  "simbolo": "img/itsu/simbolo.png",
+  "imagenes": [
+   [
+    "img/itsu/01.jpg",
+    417,
+    223
+   ],
+   [
+    "img/itsu/02.jpg",
+    357,
+    285
+   ],
+   [
+    "img/itsu/03.jpg",
+    564,
+    375
+   ],
+   [
+    "img/itsu/04.jpg",
+    563,
+    359
+   ],
+   [
+    "img/itsu/05.jpg",
+    470,
+    234
+   ],
+   [
+    "img/itsu/06.jpg",
+    441,
+    631
+   ],
+   [
+    "img/itsu/07.jpg",
+    437,
+    512
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Itsu",
+    "tipo": "desierto",
+    "zona": "todo",
+    "densidad": 1,
+    "fuente": "wiki: el desierto de Itsu, arenoso y letal"
+   },
+   {
+    "region": "Itsu",
+    "tipo": "rocoso",
+    "zona": "todo",
+    "densidad": 0.35,
+    "fuente": "wiki: zonas rocosas desgastadas por el viento"
+   },
+   {
+    "region": "Itsu",
+    "tipo": "montana",
+    "zona": [
+     0.35,
+     0.2,
+     0.6,
+     0.5
+    ],
+    "densidad": 0.35,
+    "fuente": "wiki: al norte de la ciudad, una pequeña pero alta montaña"
+   }
+  ],
+  "costa": "playa",
+  "extasiadas": []
+ },
+ "Siphias": {
+  "nombre": "Siphias",
+  "pos": "Sureste",
+  "color": "Verde agua",
+  "vecinos": [
+   "Itsu",
+   "Imperio Nurn",
+   "Fireon"
+  ],
+  "lead": "Potencia Ssilvaris agresiva. Moviliza una invasión hacia el sur de Fireon y Anfiros.",
+  "puntos": [
+   "Gobierna Sesset, Silmarita Ssilvaris, hembra alfa. Su estirpe tiende a ser más fuerte que el resto."
+  ],
+  "archivo": null,
+  "aviso": null,
+  "simbolo": "img/siphias/simbolo.png",
+  "imagenes": [
+   [
+    "img/siphias/01.jpg",
+    563,
+    478
+   ],
+   [
+    "img/siphias/02.jpg",
+    564,
+    346
+   ],
+   [
+    "img/siphias/03.jpg",
+    540,
+    243
+   ],
+   [
+    "img/siphias/04.jpg",
+    441,
+    587
+   ],
+   [
+    "img/siphias/05.jpg",
+    441,
+    628
+   ],
+   [
+    "img/siphias/06.jpg",
+    446,
+    651
+   ],
+   [
+    "img/siphias/07.jpg",
+    417,
+    465
+   ],
+   [
+    "img/siphias/08.jpg",
+    496,
+    225
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Siphias",
+    "tipo": "selva",
+    "zona": "todo",
+    "densidad": 0.55,
+    "fuente": "wiki: selvas pantanosas"
+   },
+   {
+    "region": "Siphias",
+    "tipo": "pradera",
+    "zona": "este",
+    "densidad": 0.4,
+    "fuente": "wiki: grandes llanuras"
+   },
+   {
+    "region": "Siphias",
+    "tipo": "pantano",
+    "zona": "oeste",
+    "densidad": 0.8,
+    "fuente": "wiki: al oeste, la gran ciénaga"
+   }
+  ],
+  "costa": "playa",
+  "extasiadas": [
+   {
+    "nombre": "Ciénaga de la sangre",
+    "region": "Siphias",
+    "punto": [
+     0.22,
+     0.5
+    ],
+    "fuente": "wiki: al oeste de Siphias"
+   }
+  ]
+ },
+ "Aret": {
+  "nombre": "Aret",
+  "pos": "Punta norte",
+  "color": "Verde azulado oscuro",
+  "vecinos": [
+   "Theris",
+   "Túnderor"
+  ],
+  "lead": "El norte sin ley: estepa fría y fragmentada en tribus, sin Arterias.",
+  "puntos": [
+   "Garu, ciudad neutral construida en un gigantesco árbol gris, con uno de los grandes coliseos del norte.",
+   "El Silmarita del Hielo mueve sus huestes hacia el sur.",
+   "No se visita en la novela."
+  ],
+  "archivo": "canon/lugares/aret.md",
+  "aviso": null,
+  "simbolo": "img/aret/simbolo.png",
+  "imagenes": [
+   [
+    "img/aret/01.jpg",
+    506,
+    551
+   ],
+   [
+    "img/aret/02.jpg",
+    525,
+    330
+   ],
+   [
+    "img/aret/03.jpg",
+    523,
+    291
+   ],
+   [
+    "img/aret/04.jpg",
+    496,
+    437
+   ],
+   [
+    "img/aret/05.jpg",
+    453,
+    192
+   ],
+   [
+    "img/aret/06.jpg",
+    500,
+    734
+   ],
+   [
+    "img/aret/07.jpg",
+    564,
+    815
+   ],
+   [
+    "img/aret/08.jpg",
+    525,
+    518
+   ],
+   [
+    "img/aret/09.jpg",
+    595,
+    960
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Aret",
+    "tipo": "estepa",
+    "zona": "todo",
+    "densidad": 0.5,
+    "fuente": "wiki: norte sin ley, estepa fría"
+   },
+   {
+    "region": "Aret",
+    "tipo": "montana",
+    "zona": "sureste",
+    "densidad": 0.5,
+    "fuente": "wiki: ríos de las montañas del sureste"
+   },
+   {
+    "region": "Aret",
+    "tipo": "rocoso",
+    "zona": [
+     0.2,
+     0.4,
+     0.8,
+     0.9
+    ],
+    "densidad": 0.5,
+    "fuente": "wiki: numerosos cañones"
+   },
+   {
+    "region": "Aret",
+    "tipo": "hielo",
+    "zona": "noroeste",
+    "densidad": 0.9,
+    "fuente": "wiki: Haisil, red de tierra y hielo con canales, en el noroeste"
+   }
+  ],
+  "costa": "acantilado",
+  "extasiadas": [
+   {
+    "nombre": "Hielo de Aret",
+    "region": "Aret",
+    "punto": [
+     0.68,
+     0.4
+    ],
+    "fuente": "wiki: zona que moldea el hielo con formas antinaturales"
+   }
+  ]
+ },
+ "Fireon": {
+  "nombre": "Fireon",
+  "pos": "Centro-sur, entre Kovax, Nurn y Siphias",
+  "color": "Morado",
+  "vecinos": [
+   "Deengar",
+   "Liga Kovax",
+   "Imperio Nurn",
+   "Siphias",
+   "Olok-Tei"
+  ],
+  "lead": "Antigua provincia del Imperio Nurn, hoy independiente. Estado herrero y orgulloso.",
+  "puntos": [
+   "Capital: la Ciudad de las Espadas.",
+   "Protegida por el Guardián del Filo; el actual, Preonis, no tiene el respeto de todos.",
+   "Girastar, el Inhumano sin lengua, guarda al rey."
+  ],
+  "archivo": "canon/lugares/fireon.md",
+  "aviso": null,
+  "simbolo": "img/fireon/simbolo.png",
+  "imagenes": [
+   [
+    "img/fireon/01.jpg",
+    564,
+    317
+   ],
+   [
+    "img/fireon/02.jpg",
+    563,
+    669
+   ],
+   [
+    "img/fireon/03.jpg",
+    564,
+    350
+   ],
+   [
+    "img/fireon/04.jpg",
+    564,
+    381
+   ],
+   [
+    "img/fireon/05.jpg",
+    369,
+    508
+   ],
+   [
+    "img/fireon/06.jpg",
+    418,
+    661
+   ],
+   [
+    "img/fireon/07.jpg",
+    404,
+    522
+   ],
+   [
+    "img/fireon/08.jpg",
+    358,
+    625
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Fireon",
+    "tipo": "pradera",
+    "zona": "todo",
+    "densidad": 0.6,
+    "fuente": "wiki: grandes y verdes praderas"
+   },
+   {
+    "region": "Fireon",
+    "tipo": "rocoso",
+    "zona": "todo",
+    "densidad": 0.4,
+    "fuente": "wiki: zonas rocosas que se elevan en las llanuras"
+   }
+  ],
+  "costa": null,
+  "extasiadas": []
+ },
+ "Dúrdurein": {
+  "nombre": "Dúrdurein",
+  "pos": "Centro-oeste, franja norte-sur entre Geoda y Deengar",
+  "color": "Burdeos",
+  "vecinos": [
+   "Thuay",
+   "Geoda",
+   "Liga Kovax",
+   "Deengar",
+   "Sacrio",
+   "Ygoran",
+   "Caedras"
+  ],
+  "lead": "Territorio principal de los Düregar activos y tierra de los Úrenor, nómadas de los zoocantes.",
+  "puntos": [
+   "Los Úrenor tienen tres castas (Zolmec, Valder, Drakkar) y una magia de muerte compartida."
+  ],
+  "archivo": null,
+  "aviso": "La wiki lo agrupa en el este; en el mapa está en el centro-oeste.",
+  "simbolo": "img/durdurein/simbolo.png",
+  "imagenes": [
+   [
+    "img/durdurein/01.jpg",
+    382,
+    398
+   ],
+   [
+    "img/durdurein/02.jpg",
+    217,
+    229
+   ],
+   [
+    "img/durdurein/03.jpg",
+    356,
+    633
+   ],
+   [
+    "img/durdurein/04.jpg",
+    424,
+    561
+   ],
+   [
+    "img/durdurein/05.jpg",
+    421,
+    726
+   ],
+   [
+    "img/durdurein/06.jpg",
+    375,
+    452
+   ],
+   [
+    "img/durdurein/07.jpg",
+    332,
+    421
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Dúrdurein",
+    "tipo": "estepa",
+    "zona": "todo",
+    "densidad": 0.55,
+    "fuente": "wiki: estepas"
+   },
+   {
+    "region": "Dúrdurein",
+    "tipo": "rocoso",
+    "zona": "centro",
+    "densidad": 0.5,
+    "fuente": "wiki: valle de Kalla con una elevación rocosa en el centro"
+   }
+  ],
+  "costa": null,
+  "extasiadas": [
+   {
+    "nombre": "Ciudad Úrenor",
+    "region": "Dúrdurein",
+    "punto": [
+     0.5,
+     0.5
+    ],
+    "fuente": "wiki/canon: valle de Kalla; las plantas crecen en minutos una vez al año"
+   }
+  ]
+ },
+ "Sountor": {
+  "nombre": "Sountor",
+  "pos": "Suroeste",
+  "color": "Rojo teja",
+  "vecinos": [
+   "Neidimia",
+   "Geoda",
+   "Kaurün",
+   "Itsu",
+   "Daarigath",
+   "Caedras"
+  ],
+  "lead": "Aparece en el mapa, pero el canon todavía no dice nada de Sountor.",
+  "puntos": [],
+  "archivo": null,
+  "aviso": null,
+  "simbolo": "img/sountor/simbolo.png",
+  "imagenes": [
+   [
+    "img/sountor/01.jpg",
+    562,
+    210
+   ],
+   [
+    "img/sountor/02.jpg",
+    418,
+    525
+   ],
+   [
+    "img/sountor/03.jpg",
+    300,
+    259
+   ],
+   [
+    "img/sountor/04.jpg",
+    416,
+    484
+   ],
+   [
+    "img/sountor/05.jpg",
+    381,
+    318
+   ],
+   [
+    "img/sountor/06.jpg",
+    562,
+    316
+   ],
+   [
+    "img/sountor/07.jpg",
+    564,
+    752
+   ],
+   [
+    "img/sountor/08.jpg",
+    444,
+    386
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Sountor",
+    "tipo": "volcan",
+    "zona": "todo",
+    "densidad": 0.45,
+    "fuente": "wiki: Montes de Koros, la mayor actividad volcánica del continente"
+   },
+   {
+    "region": "Sountor",
+    "tipo": "montana",
+    "zona": "todo",
+    "densidad": 0.45,
+    "fuente": "wiki: Montes de Koros"
+   },
+   {
+    "region": "Sountor",
+    "tipo": "pantano",
+    "zona": "sur",
+    "densidad": 0.25,
+    "fuente": "wiki: ciénagas de azufre"
+   }
+  ],
+  "costa": "acantilado",
+  "extasiadas": []
+ },
+ "Caedras": {
+  "nombre": "Caedras",
+  "pos": "Suroeste interior",
+  "color": "Gris oliva",
+  "vecinos": [
+   "Dúrdurein",
+   "Deengar",
+   "Liga Kovax",
+   "Olok-Tei",
+   "Asnare",
+   "Ygoran",
+   "Sacrio",
+   "Neidimia",
+   "Kaurün",
+   "Sountor"
+  ],
+  "lead": "Enormes llanuras de jinetes con monturas de seis patas. No hay gobierno central: cada ciudad va por su cuenta.",
+  "puntos": [
+   "Los zoocantes Úrenor pasan a menudo por la zona y conviven en paz.",
+   "Canon previo: la raza de los Maos, con monturas Dereks y Vulks."
+  ],
+  "archivo": null,
+  "aviso": "La wiki pone Caedras al norte de Dúrdurein; en el mapa está al sur.",
+  "simbolo": "img/caedras/simbolo.png",
+  "imagenes": [
+   [
+    "img/caedras/01.jpg",
+    352,
+    273
+   ],
+   [
+    "img/caedras/02.jpg",
+    550,
+    380
+   ],
+   [
+    "img/caedras/03.jpg",
+    432,
+    481
+   ],
+   [
+    "img/caedras/04.jpg",
+    401,
+    515
+   ],
+   [
+    "img/caedras/05.jpg",
+    405,
+    555
+   ],
+   [
+    "img/caedras/06.jpg",
+    564,
+    283
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Caedras",
+    "tipo": "pradera",
+    "zona": "todo",
+    "densidad": 0.6,
+    "fuente": "wiki: las grandes llanuras"
+   },
+   {
+    "region": "Caedras",
+    "tipo": "colinas",
+    "zona": "todo",
+    "densidad": 0.35,
+    "fuente": "wiki: pequeños montes"
+   },
+   {
+    "region": "Caedras",
+    "tipo": "ruinas",
+    "zona": "todo",
+    "densidad": 0.25,
+    "fuente": "wiki: repleto de ruinas"
+   }
+  ],
+  "costa": null,
+  "extasiadas": [
+   {
+    "nombre": "El Cordón",
+    "region": "Caedras",
+    "punto": [
+     0.4,
+     0.4
+    ],
+    "fuente": "wiki: zona extasiada de Caedras"
+   },
+   {
+    "nombre": "Templo del aire",
+    "region": "Caedras",
+    "punto": [
+     0.72,
+     0.88
+    ],
+    "fuente": "wiki: donde Turia formó su escuela Qüintar"
+   }
+  ]
+ },
+ "Neidimia": {
+  "nombre": "Neidimia",
+  "pos": "Costa suroeste, con islas",
+  "color": "Azul medio",
+  "vecinos": [
+   "Kelios",
+   "Geoda",
+   "Kaurün",
+   "Sountor",
+   "Asnare",
+   "Caedras"
+  ],
+  "lead": "Reino vecino de Coria, independiente pero unido por sangre a los Numari.",
+  "puntos": [
+   "Lo gobierna Turtei Numari, hermano mediano del rey Faree.",
+   "Su ciudad, Gistar, tiene dos caras: una en sombra, hervidero de mafias, y otra iluminada."
+  ],
+  "archivo": null,
+  "aviso": null,
+  "simbolo": "img/neidimia/simbolo.png",
+  "imagenes": [
+   [
+    "img/neidimia/01.jpg",
+    402,
+    465
+   ],
+   [
+    "img/neidimia/02.jpg",
+    1100,
+    694
+   ],
+   [
+    "img/neidimia/03.jpg",
+    427,
+    566
+   ],
+   [
+    "img/neidimia/04.jpg",
+    417,
+    574
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Neidimia",
+    "tipo": "rocoso",
+    "zona": "todo",
+    "densidad": 0.35,
+    "fuente": "wiki: la ciudad costera, sobre una zona rocosa"
+   }
+  ],
+  "costa": "acantilado",
+  "extasiadas": []
+ },
+ "Kelios": {
+  "nombre": "Kelios",
+  "pos": "Costa oeste, archipiélago",
+  "color": "Azul intenso",
+  "vecinos": [
+   "Thuay",
+   "Saébal",
+   "Neidimia",
+   "Geoda"
+  ],
+  "lead": "Tierra Valagost. Su capital es Indra, la perla negra.",
+  "puntos": [
+   "Escenario de la Misión 133 en el capítulo 1.",
+   "Allí vive Hel, Silmarita del Agua, que respira bajo el agua y no se mete en el gobierno."
+  ],
+  "archivo": "canon/lugares/indra.md",
+  "aviso": null,
+  "simbolo": "img/kelios/simbolo.png",
+  "imagenes": [
+   [
+    "img/kelios/01.jpg",
+    564,
+    846
+   ],
+   [
+    "img/kelios/02.jpg",
+    563,
+    363
+   ],
+   [
+    "img/kelios/03.jpg",
+    564,
+    905
+   ],
+   [
+    "img/kelios/04.jpg",
+    563,
+    361
+   ],
+   [
+    "img/kelios/05.jpg",
+    436,
+    547
+   ],
+   [
+    "img/kelios/06.jpg",
+    564,
+    328
+   ],
+   [
+    "img/kelios/07.jpg",
+    380,
+    700
+   ],
+   [
+    "img/kelios/08.jpg",
+    285,
+    291
+   ],
+   [
+    "img/kelios/09.jpg",
+    500,
+    750
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Kelios",
+    "tipo": "pradera",
+    "zona": "todo",
+    "densidad": 0.3,
+    "fuente": "propuesta"
+   },
+   {
+    "region": "Kelios",
+    "tipo": "pantano",
+    "zona": "centro",
+    "densidad": 0.35,
+    "fuente": "wiki: llena de ríos, lagos y canales"
+   }
+  ],
+  "costa": "playa",
+  "extasiadas": [
+   {
+    "nombre": "Templos del agua",
+    "region": "Kelios",
+    "punto": [
+     0.5,
+     0.55
+    ],
+    "fuente": "wiki: tres templos entre los lagos y ríos"
+   }
+  ]
+ },
+ "Kaurün": {
+  "nombre": "Kaurün",
+  "pos": "Suroeste",
+  "color": "Verde pizarra",
+  "vecinos": [
+   "Neidimia",
+   "Geoda",
+   "Sountor",
+   "Caedras"
+  ],
+  "lead": "Ciudad de renegados construida dentro del esqueleto de un zoocante muerto en una cordillera.",
+  "puntos": [
+   "Se entra por la cabeza del zoocante, vigilada por los Elerias desde las cuencas de los ojos.",
+   "Quien paga el tributo recibe un cuchillo, para que recuerde dónde está.",
+   "No se visita en la novela."
+  ],
+  "archivo": "canon/lugares/kaurun.md",
+  "aviso": "La wiki lo agrupa en el este; en el mapa está en el suroeste.",
+  "simbolo": "img/kaurun/simbolo.png",
+  "imagenes": [
+   [
+    "img/kaurun/01.jpg",
+    395,
+    582
+   ],
+   [
+    "img/kaurun/02.jpg",
+    417,
+    579
+   ],
+   [
+    "img/kaurun/03.jpg",
+    564,
+    449
+   ],
+   [
+    "img/kaurun/04.jpg",
+    1100,
+    375
+   ],
+   [
+    "img/kaurun/05.jpg",
+    393,
+    357
+   ],
+   [
+    "img/kaurun/06.jpg",
+    435,
+    361
+   ],
+   [
+    "img/kaurun/07.jpg",
+    437,
+    491
+   ],
+   [
+    "img/kaurun/08.jpg",
+    398,
+    354
+   ],
+   [
+    "img/kaurun/09.jpg",
+    398,
+    230
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Kaurün",
+    "tipo": "montana",
+    "zona": "todo",
+    "densidad": 0.7,
+    "fuente": "wiki: cordillera de Koros"
+   }
+  ],
+  "costa": "acantilado",
+  "extasiadas": []
+ },
+ "Thuay": {
+  "nombre": "Thuay",
+  "pos": "Costa oeste, junto a Kelios",
+  "color": "Malva",
+  "vecinos": [
+   "Kelios",
+   "Geoda",
+   "Dúrdurein",
+   "Sacrio"
+  ],
+  "lead": "Costa Yll del norte, con capital en Dar-O. Su bosque es luminoso y menos denso que el de Deengar.",
+  "puntos": [
+   "Hogar de los gemelos Yll sin marcas: Ilnadir y Velerian, el líder de La Jauría.",
+   "Desde aquí sale la Arteria Thuay–Kovax que Eris usa en el prólogo."
+  ],
+  "archivo": null,
+  "aviso": null,
+  "simbolo": "img/thuay/simbolo.png",
+  "imagenes": [
+   [
+    "img/thuay/01.jpg",
+    564,
+    317
+   ],
+   [
+    "img/thuay/02.jpg",
+    564,
+    754
+   ],
+   [
+    "img/thuay/03.jpg",
+    564,
+    791
+   ],
+   [
+    "img/thuay/04.jpg",
+    564,
+    316
+   ],
+   [
+    "img/thuay/05.jpg",
+    564,
+    846
+   ],
+   [
+    "img/thuay/06.jpg",
+    564,
+    917
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Thuay",
+    "tipo": "bosque",
+    "zona": "todo",
+    "densidad": 1,
+    "fuente": "wiki: el bosque entre las montañas y el mar, árboles enormes (Liu)"
+   },
+   {
+    "region": "Thuay",
+    "tipo": "montana",
+    "zona": "este",
+    "densidad": 0.5,
+    "fuente": "wiki: entre las montañas y el mar"
+   }
+  ],
+  "costa": "playa",
+  "extasiadas": []
+ },
+ "Túnderor": {
+  "nombre": "Túnderor",
+  "pos": "Norte, entre Aret, Theris y Coria",
+  "color": "Granate oscuro",
+  "vecinos": [
+   "Coria",
+   "Theris",
+   "Aret"
+  ],
+  "lead": "Territorio Düregar del norte, dominio de Elkorn, el Silmarita de la Caza.",
+  "puntos": [
+   "Elkorn, Düregar blanco, recluta Úrenor para atacar Deengar."
+  ],
+  "archivo": null,
+  "aviso": "La wiki la agrupa en el este; en el mapa está en el norte.",
+  "simbolo": "img/tunderor/simbolo.png",
+  "imagenes": [
+   [
+    "img/tunderor/01.jpg",
+    430,
+    561
+   ],
+   [
+    "img/tunderor/02.jpg",
+    370,
+    189
+   ],
+   [
+    "img/tunderor/03.jpg",
+    435,
+    606
+   ],
+   [
+    "img/tunderor/04.jpg",
+    393,
+    542
+   ],
+   [
+    "img/tunderor/05.jpg",
+    433,
+    480
+   ],
+   [
+    "img/tunderor/06.jpg",
+    442,
+    625
+   ],
+   [
+    "img/tunderor/07.jpg",
+    437,
+    605
+   ],
+   [
+    "img/tunderor/08.jpg",
+    427,
+    607
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Túnderor",
+    "tipo": "rocoso",
+    "zona": "todo",
+    "densidad": 0.8,
+    "fuente": "wiki: fuertes desniveles y zonas rocosas"
+   },
+   {
+    "region": "Túnderor",
+    "tipo": "montana",
+    "zona": "centro",
+    "densidad": 0.5,
+    "fuente": "propuesta"
+   }
+  ],
+  "costa": "acantilado",
+  "extasiadas": []
+ },
+ "Olok-Tei": {
+  "nombre": "Olok-Tei",
+  "pos": "Sur interior, entre Deengar, Caedras y Fireon",
+  "color": "Gris oscuro",
+  "vecinos": [
+   "Deengar",
+   "Fireon",
+   "Caedras"
+  ],
+  "lead": "Tierra de los enanos renegados que construyeron el portal de la Invasión Oscura.",
+  "puntos": [
+   "Desviaron la energía de una Arteria, la única hazaña conocida de ese tipo.",
+   "Arrastran el estigma hasta hoy, aunque muchos se oponían a la operación."
+  ],
+  "archivo": null,
+  "aviso": null,
+  "simbolo": "img/olok-tei/simbolo.png",
+  "imagenes": [
+   [
+    "img/olok-tei/01.jpg",
+    290,
+    640
+   ],
+   [
+    "img/olok-tei/02.jpg",
+    441,
+    722
+   ],
+   [
+    "img/olok-tei/03.jpg",
+    564,
+    289
+   ],
+   [
+    "img/olok-tei/04.jpg",
+    440,
+    735
+   ],
+   [
+    "img/olok-tei/05.jpg",
+    411,
+    349
+   ],
+   [
+    "img/olok-tei/06.jpg",
+    564,
+    423
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Olok-Tei",
+    "tipo": "rocoso",
+    "zona": "todo",
+    "densidad": 0.5,
+    "fuente": "propuesta"
+   }
+  ],
+  "costa": null,
+  "extasiadas": []
+ },
+ "Asnare": {
+  "nombre": "Asnare",
+  "pos": "Costa suroeste",
+  "color": "Violeta",
+  "vecinos": [
+   "Neidimia",
+   "Ygoran",
+   "Caedras"
+  ],
+  "lead": "Sede de la Gran Academia, donde se enseñan todas las ciencias conocidas.",
+  "puntos": [
+   "La gobierna el Triángulo.",
+   "Los Vyries suelen ser los más brillantes, pero viven unos 40 años y casi nunca llegan a los puestos altos."
+  ],
+  "archivo": "canon/lugares/asnare.md",
+  "aviso": null,
+  "simbolo": "img/asnare/simbolo.png",
+  "imagenes": [
+   [
+    "img/asnare/01.jpg",
+    404,
+    360
+   ],
+   [
+    "img/asnare/02.jpg",
+    407,
+    447
+   ],
+   [
+    "img/asnare/03.jpg",
+    399,
+    453
+   ],
+   [
+    "img/asnare/04.jpg",
+    407,
+    561
+   ],
+   [
+    "img/asnare/05.jpg",
+    385,
+    550
+   ],
+   [
+    "img/asnare/06.jpg",
+    435,
+    608
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Asnare",
+    "tipo": "pradera",
+    "zona": "todo",
+    "densidad": 0.4,
+    "fuente": "propuesta"
+   }
+  ],
+  "costa": "playa",
+  "extasiadas": []
+ },
+ "Sacrio": {
+  "nombre": "Sacrio",
+  "pos": "Costa oeste, bajo Thuay",
+  "color": "Melocotón",
+  "vecinos": [
+   "Thuay",
+   "Dúrdurein",
+   "Liga Kovax",
+   "Ygoran",
+   "Deengar",
+   "Caedras"
+  ],
+  "lead": "Las Serasin, Ssilvaris civilizadas. La región más pobre de su costa, pero crece deprisa.",
+  "puntos": [
+   "Escamas más rojizas que en Siphias; usan armaduras y ropa.",
+   "Piratería y redes criminales compartidas con Ygoran. Se llevan mal con Thuay."
+  ],
+  "archivo": "canon/lugares/sacrio.md",
+  "aviso": null,
+  "simbolo": "img/sacrio/simbolo.png",
+  "imagenes": [
+   [
+    "img/sacrio/01.jpg",
+    430,
+    511
+   ],
+   [
+    "img/sacrio/02.jpg",
+    388,
+    504
+   ],
+   [
+    "img/sacrio/03.jpg",
+    405,
+    665
+   ],
+   [
+    "img/sacrio/04.jpg",
+    433,
+    382
+   ],
+   [
+    "img/sacrio/05.jpg",
+    409,
+    250
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Sacrio",
+    "tipo": "pradera",
+    "zona": "todo",
+    "densidad": 0.3,
+    "fuente": "propuesta"
+   }
+  ],
+  "costa": "playa",
+  "extasiadas": []
+ },
+ "Daarigath": {
+  "nombre": "Daarigath",
+  "pos": "Sur-suroeste, pequeña",
+  "color": "Rosa viejo",
+  "vecinos": [
+   "Sountor",
+   "Itsu"
+  ],
+  "lead": "Región Düregar para los que se retiran de la vida guerrera.",
+  "puntos": [],
+  "archivo": null,
+  "aviso": null,
+  "simbolo": null,
+  "imagenes": [
+   [
+    "img/daarigath/01.jpg",
+    434,
+    506
+   ],
+   [
+    "img/daarigath/02.jpg",
+    375,
+    648
+   ],
+   [
+    "img/daarigath/03.jpg",
+    376,
+    411
+   ],
+   [
+    "img/daarigath/04.jpg",
+    438,
+    493
+   ],
+   [
+    "img/daarigath/05.jpg",
+    344,
+    330
+   ],
+   [
+    "img/daarigath/06.jpg",
+    357,
+    239
+   ],
+   [
+    "img/daarigath/07.jpg",
+    416,
+    629
+   ],
+   [
+    "img/daarigath/08.jpg",
+    422,
+    533
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Daarigath",
+    "tipo": "pozos",
+    "zona": "todo",
+    "densidad": 0.7,
+    "fuente": "wiki: anchos y profundos pozos con bioesferas tropicales"
+   },
+   {
+    "region": "Daarigath",
+    "tipo": "montana",
+    "zona": "oeste",
+    "densidad": 0.45,
+    "fuente": "wiki: entre las montañas de Koros"
+   }
+  ],
+  "costa": "playa",
+  "extasiadas": []
+ },
+ "Trei": {
+  "nombre": "Trei",
+  "pos": "Norte, enclave entre Theris y Geoda",
+  "color": "Morado oscuro",
+  "vecinos": [
+   "Geoda",
+   "Theris"
+  ],
+  "lead": "La comunidad Anvur principal, en las montañas al sur de Theris.",
+  "puntos": [
+   "La gobierna el Trior, un consejo de tres elegidos por el pueblo.",
+   "Los Anvur nunca mienten, no comen carne y duermen a la intemperie.",
+   "Quedan muy pocos: la Invasión Oscura les costó la mayoría."
+  ],
+  "archivo": "canon/lugares/trei.md",
+  "aviso": null,
+  "simbolo": "img/trei/simbolo.png",
+  "imagenes": [
+   [
+    "img/trei/01.jpg",
+    442,
+    505
+   ],
+   [
+    "img/trei/02.jpg",
+    406,
+    505
+   ],
+   [
+    "img/trei/03.jpg",
+    407,
+    411
+   ],
+   [
+    "img/trei/04.jpg",
+    445,
+    504
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Trei",
+    "tipo": "montana",
+    "zona": "todo",
+    "densidad": 0.8,
+    "fuente": "wiki: en las montañas del sur de Theris"
+   }
+  ],
+  "costa": null,
+  "extasiadas": [
+   {
+    "nombre": "Tótem de Trei",
+    "region": "Trei",
+    "punto": [
+     0.85,
+     0.3
+    ],
+    "fuente": "wiki: tótem de piedra transparente cerca de la ciudad"
+   }
+  ]
+ },
+ "Ygoran": {
+  "nombre": "Ygoran",
+  "pos": "Costa centro-oeste, franja estrecha",
+  "color": "Morado muy oscuro",
+  "vecinos": [
+   "Dúrdurein",
+   "Asnare",
+   "Sacrio",
+   "Caedras"
+  ],
+  "lead": "Ciudad portuaria caótica y mestiza, fuera del control Naggar. Base rebelde y escenario del clímax.",
+  "puntos": [
+   "Aquí está la resistencia de Nyree.",
+   "Entrada del contrabando, Haiz incluido.",
+   "Acto IV y V: Eris y Haris llegan huyendo de Coria."
+  ],
+  "archivo": "canon/lugares/ygoran.md",
+  "aviso": null,
+  "simbolo": "img/ygoran/simbolo.png",
+  "imagenes": [
+   [
+    "img/ygoran/01.jpg",
+    1100,
+    319
+   ],
+   [
+    "img/ygoran/02.jpg",
+    411,
+    779
+   ],
+   [
+    "img/ygoran/03.jpg",
+    407,
+    428
+   ],
+   [
+    "img/ygoran/04.jpg",
+    405,
+    564
+   ],
+   [
+    "img/ygoran/05.jpg",
+    441,
+    546
+   ],
+   [
+    "img/ygoran/06.jpg",
+    436,
+    606
+   ],
+   [
+    "img/ygoran/07.jpg",
+    467,
+    810
+   ],
+   [
+    "img/ygoran/08.jpg",
+    408,
+    354
+   ],
+   [
+    "img/ygoran/09.jpg",
+    596,
+    739
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Ygoran",
+    "tipo": "pradera",
+    "zona": "todo",
+    "densidad": 0.3,
+    "fuente": "propuesta"
+   }
+  ],
+  "costa": "playa",
+  "extasiadas": []
+ },
+ "Saébal": {
+  "nombre": "Saébal",
+  "pos": "Costa oeste, frente a Kelios",
+  "color": "Gris verdoso",
+  "vecinos": [
+   "Kelios"
+  ],
+  "lead": "Pequeña región costera humana, rica y tranquila. Hasta la clase baja vive bien.",
+  "puntos": [
+   "La nobleza juega a la Liga Lau, un juego de estrategia con ranking.",
+   "En cavernas que dan al mar se reúne la secta Seiun.",
+   "De aquí es Mae, ex número 1 de la Liga Lau, hoy Kretus."
+  ],
+  "archivo": "canon/lugares/saebal.md",
+  "aviso": "La wiki la pone en el sur; en el mapa está en la costa oeste.",
+  "simbolo": "img/saebal/simbolo.png",
+  "imagenes": [
+   [
+    "img/saebal/01.jpg",
+    401,
+    512
+   ],
+   [
+    "img/saebal/02.jpg",
+    360,
+    705
+   ],
+   [
+    "img/saebal/03.jpg",
+    564,
+    376
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Saébal",
+    "tipo": "pradera",
+    "zona": "todo",
+    "densidad": 0.35,
+    "fuente": "propuesta"
+   }
+  ],
+  "costa": "acantilado",
+  "extasiadas": []
+ },
+ "Klivian": {
+  "nombre": "Klivian",
+  "pos": "Dentro de Deengar, como un lago",
+  "color": "Azul oscuro",
+  "vecinos": [
+   "Deengar"
+  ],
+  "lead": "Región de los Moruntyr, raza pacífica de piel gris y gruesa.",
+  "puntos": [
+   "Cultura del azul y sanaciones extraordinarias.",
+   "Allí crece el Tyr, una enredadera azul alucinógena."
+  ],
+  "archivo": null,
+  "aviso": null,
+  "simbolo": "img/klivian/simbolo.png",
+  "imagenes": [
+   [
+    "img/klivian/01.jpg",
+    564,
+    817
+   ],
+   [
+    "img/klivian/02.jpg",
+    564,
+    564
+   ],
+   [
+    "img/klivian/03.jpg",
+    564,
+    317
+   ],
+   [
+    "img/klivian/04.jpg",
+    564,
+    790
+   ],
+   [
+    "img/klivian/05.jpg",
+    564,
+    751
+   ]
+  ],
+  "terreno": [
+   {
+    "region": "Klivian",
+    "tipo": "rocoso",
+    "zona": "todo",
+    "densidad": 1,
+    "fuente": "wiki: las rocosas, roca caliza, cuevas"
+   }
+  ],
+  "costa": null,
+  "extasiadas": []
+ }
+}

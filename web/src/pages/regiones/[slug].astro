@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import Documento from '../../components/Documento.astro';
+import { getEntry } from 'astro:content';
+import { fichas, slug, simboloDe, vaugarDe, imagenWiki, TERRENO, type Ficha } from '../../lib/datos';
+import { silmaritas } from '../../lib/silmaritas';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+export function getStaticPaths() {
+  return fichas.map((f) => ({ params: { slug: slug(f.nombre) }, props: { f } }));
+}
+const { f } = Astro.props as { f: Ficha };
+const s = slug(f.nombre);
+const idCanon = f.archivo?.replace(/^canon\/lugares\//, '').replace(/\.md$/, '');
+const canon = idCanon ? await getEntry('lugares', idCanon) : undefined;
+const tieneSimbolo = existsSync(resolve('public', simboloDe(f).slice(1)));
+const vaugar = vaugarDe(f);
+const tieneVaugar = existsSync(resolve('public', vaugar.slice(1)));
+const silm = silmaritas.filter((x) => x.region === s);
+---
+<Base titulo={f.nombre}>
+  <p class="eyebrow"><a href="/regiones">Regiones</a> · {f.pos}</p>
+  <div class="cab">
+    {tieneSimbolo && <img class="simbolo" src={simboloDe(f)} alt={`Símbolo de ${f.nombre}`} width="96" height="96" />}
+    <h1>{f.nombre}</h1>
+  </div>
+  <p class="lead">{f.lead}</p>
+  {f.aviso && <p class="aviso">{f.aviso} Pendiente de decidir cuál manda.</p>}
+  <p><a href={`/mapa#${s}`}>Ver en el mapa →</a></p>
+
+  <div class="dos">
+    <div class="prosa">
+      {f.puntos.length > 0 && (<><h2>Lo esencial</h2><ul>{f.puntos.map((p) => <li>{p}</li>)}</ul></>)}
+      {silm.length > 0 && (
+        <><h2>Silmarita</h2>{silm.map((x) => <p><a href={`/silmaritas#${x.retrato ?? x.nombre.toLowerCase()}`}><b>{x.nombre}</b></a>, {x.titulo.toLowerCase()}. {x.texto}</p>)}</>
+      )}
+      {(f.terreno.length > 0 || f.extasiadas.length > 0) && (
+        <>
+          <h2>Terreno</h2>
+          <ul class="terreno">
+            {f.terreno.map((t) => <li><b>{TERRENO[t.tipo] ?? t.tipo}</b>. {t.fuente}</li>)}
+            {f.extasiadas.map((z) => <li><b class="ze">Zona Extasiada: {z.nombre}</b>. {z.fuente}</li>)}
+          </ul>
+          <p class="nota">Propuesta sacada de la wiki y el canon (<code>ilustraciones/mapa-atlas/terreno.json</code>).</p>
+        </>
+      )}
+      <h2>Vecinos</h2>
+      <ul class="chips">{f.vecinos.map((v) => <li><a href={`/regiones/${slug(v)}`}>{v}</a></li>)}</ul>
+    </div>
+    {tieneVaugar && (
+      <figure class="vaugar">
+        <img src={vaugar} alt={`Imagen de referencia de ${f.nombre}`} loading="lazy" />
+        <figcaption class="nota">Referencia de vaugar (2022), no canon.</figcaption>
+      </figure>
+    )}
+  </div>
+
+  {f.imagenes.length > 0 && (
+    <section>
+      <h2>Imágenes de la wiki</h2>
+      <div class="galeria">
+        {f.imagenes.map(([ruta, w, h]) => (
+          <a href={imagenWiki(ruta)} target="_blank" rel="noopener"><img src={imagenWiki(ruta)} width={w} height={h} loading="lazy" alt="" /></a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {canon && (
+    <section>
+      <div class="filete" aria-hidden="true">◆</div>
+      <Documento entrada={canon} ruta={f.archivo!} />
+    </section>
+  )}
+</Base>
+<style>
+  .cab { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .simbolo { width: 96px; height: 96px; opacity: .85; }
+  .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 40px; align-items: start; }
+  @media (max-width: 860px) { .dos { grid-template-columns: 1fr; } }
+  .vaugar { margin: 28px 0 0; }
+  .vaugar img { width: 100%; border-radius: 3px; filter: grayscale(.25); }
+  .terreno { padding-left: 1.1em; }
+  .ze { color: var(--violeta); font-weight: 500; }
+  .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; display: block; }
+</style>

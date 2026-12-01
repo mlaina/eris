@@ -1,0 +1,613 @@
+{
+ "_leeme": [
+  "PROPUESTA de terreno (2026-12-01), sacada de la «Wiki Estados Anira» y de canon/. Marcos la corrige.",
+  "Cada entrada de 'terreno' rellena una región, o parte de ella, con iconos de un tipo.",
+  "zona: todo | norte | sur | este | oeste | centro | noreste | noroeste | sureste | suroeste, o [x0,y0,x1,y1] en fracciones (0-1) del rectángulo que ocupa la región.",
+  "densidad: de 0 a 1.",
+  "tipos: bosque, pinar, selva, montana, volcan, colinas, rocoso, desierto, pradera, estepa, pantano, hielo, pozos, ruinas.",
+  "'costa' marca la costa de cada región como acantilado o playa.",
+  "'extasiadas' son las Zonas Extasiadas: región + punto [x,y] en fracciones del rectángulo de la región, y la fuente."
+ ],
+ "terreno": [
+  {
+   "region": "Aret",
+   "tipo": "estepa",
+   "zona": "todo",
+   "densidad": 0.5,
+   "fuente": "wiki: norte sin ley, estepa fría"
+  },
+  {
+   "region": "Aret",
+   "tipo": "montana",
+   "zona": "sureste",
+   "densidad": 0.5,
+   "fuente": "wiki: ríos de las montañas del sureste"
+  },
+  {
+   "region": "Aret",
+   "tipo": "rocoso",
+   "zona": [
+    0.2,
+    0.4,
+    0.8,
+    0.9
+   ],
+   "densidad": 0.5,
+   "fuente": "wiki: numerosos cañones"
+  },
+  {
+   "region": "Aret",
+   "tipo": "hielo",
+   "zona": "noroeste",
+   "densidad": 0.9,
+   "fuente": "wiki: Haisil, red de tierra y hielo con canales, en el noroeste"
+  },
+  {
+   "region": "Theris",
+   "tipo": "estepa",
+   "zona": "todo",
+   "densidad": 0.35,
+   "fuente": "wiki: estepa del norte, grandes llanuras"
+  },
+  {
+   "region": "Theris",
+   "tipo": "montana",
+   "zona": "noroeste",
+   "densidad": 0.42,
+   "fuente": "wiki: montañas al noroeste de Theris"
+  },
+  {
+   "region": "Theris",
+   "tipo": "rocoso",
+   "zona": "suroeste",
+   "densidad": 0.8,
+   "fuente": "wiki: región árida con cañones y valles al suroeste (Qua)"
+  },
+  {
+   "region": "Theris",
+   "tipo": "montana",
+   "zona": [
+    0.35,
+    0.65,
+    0.75,
+    1
+   ],
+   "densidad": 0.42,
+   "fuente": "wiki: huir al sur, a las montañas (hacia Trei)"
+  },
+  {
+   "region": "Trei",
+   "tipo": "montana",
+   "zona": "todo",
+   "densidad": 0.8,
+   "fuente": "wiki: en las montañas del sur de Theris"
+  },
+  {
+   "region": "Túnderor",
+   "tipo": "rocoso",
+   "zona": "todo",
+   "densidad": 0.8,
+   "fuente": "wiki: fuertes desniveles y zonas rocosas"
+  },
+  {
+   "region": "Túnderor",
+   "tipo": "montana",
+   "zona": "centro",
+   "densidad": 0.5,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Coria",
+   "tipo": "montana",
+   "zona": "todo",
+   "densidad": 0.35,
+   "fuente": "wiki: la región es montañosa; Elis en la montaña"
+  },
+  {
+   "region": "Coria",
+   "tipo": "ruinas",
+   "zona": "todo",
+   "densidad": 0.15,
+   "fuente": "wiki: numerosas zonas extasiadas y ruinas"
+  },
+  {
+   "region": "Geoda",
+   "tipo": "montana",
+   "zona": [
+    0,
+    0,
+    0.7,
+    0.35
+   ],
+   "densidad": 0.6,
+   "fuente": "propuesta: frontera montañosa con Theris y Trei"
+  },
+  {
+   "region": "Geoda",
+   "tipo": "colinas",
+   "zona": "todo",
+   "densidad": 0.35,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Geoda",
+   "tipo": "rocoso",
+   "zona": "este",
+   "densidad": 0.8,
+   "fuente": "wiki: al este, rocas que parecen torres naturales"
+  },
+  {
+   "region": "Kelios",
+   "tipo": "pradera",
+   "zona": "todo",
+   "densidad": 0.3,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Kelios",
+   "tipo": "pantano",
+   "zona": "centro",
+   "densidad": 0.35,
+   "fuente": "wiki: llena de ríos, lagos y canales"
+  },
+  {
+   "region": "Thuay",
+   "tipo": "bosque",
+   "zona": "todo",
+   "densidad": 1,
+   "fuente": "wiki: el bosque entre las montañas y el mar, árboles enormes (Liu)"
+  },
+  {
+   "region": "Thuay",
+   "tipo": "montana",
+   "zona": "este",
+   "densidad": 0.5,
+   "fuente": "wiki: entre las montañas y el mar"
+  },
+  {
+   "region": "Saébal",
+   "tipo": "pradera",
+   "zona": "todo",
+   "densidad": 0.35,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Sacrio",
+   "tipo": "pradera",
+   "zona": "todo",
+   "densidad": 0.3,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Ygoran",
+   "tipo": "pradera",
+   "zona": "todo",
+   "densidad": 0.3,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Asnare",
+   "tipo": "pradera",
+   "zona": "todo",
+   "densidad": 0.4,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Dúrdurein",
+   "tipo": "estepa",
+   "zona": "todo",
+   "densidad": 0.55,
+   "fuente": "wiki: estepas"
+  },
+  {
+   "region": "Dúrdurein",
+   "tipo": "rocoso",
+   "zona": "centro",
+   "densidad": 0.5,
+   "fuente": "wiki: valle de Kalla con una elevación rocosa en el centro"
+  },
+  {
+   "region": "Liga Kovax",
+   "tipo": "pradera",
+   "zona": "todo",
+   "densidad": 0.35,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Liga Kovax",
+   "tipo": "bosque",
+   "zona": [
+    0.45,
+    0.35,
+    0.9,
+    0.9
+   ],
+   "densidad": 0.45,
+   "fuente": "canon: árboles cerca del lago blanco (Loroa)"
+  },
+  {
+   "region": "Imperio Nurn",
+   "tipo": "pradera",
+   "zona": "todo",
+   "densidad": 0.35,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Imperio Nurn",
+   "tipo": "colinas",
+   "zona": "este",
+   "densidad": 0.3,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Fireon",
+   "tipo": "pradera",
+   "zona": "todo",
+   "densidad": 0.6,
+   "fuente": "wiki: grandes y verdes praderas"
+  },
+  {
+   "region": "Fireon",
+   "tipo": "rocoso",
+   "zona": "todo",
+   "densidad": 0.4,
+   "fuente": "wiki: zonas rocosas que se elevan en las llanuras"
+  },
+  {
+   "region": "Siphias",
+   "tipo": "selva",
+   "zona": "todo",
+   "densidad": 0.55,
+   "fuente": "wiki: selvas pantanosas"
+  },
+  {
+   "region": "Siphias",
+   "tipo": "pradera",
+   "zona": "este",
+   "densidad": 0.4,
+   "fuente": "wiki: grandes llanuras"
+  },
+  {
+   "region": "Siphias",
+   "tipo": "pantano",
+   "zona": "oeste",
+   "densidad": 0.8,
+   "fuente": "wiki: al oeste, la gran ciénaga"
+  },
+  {
+   "region": "Itsu",
+   "tipo": "desierto",
+   "zona": "todo",
+   "densidad": 1,
+   "fuente": "wiki: el desierto de Itsu, arenoso y letal"
+  },
+  {
+   "region": "Itsu",
+   "tipo": "rocoso",
+   "zona": "todo",
+   "densidad": 0.35,
+   "fuente": "wiki: zonas rocosas desgastadas por el viento"
+  },
+  {
+   "region": "Itsu",
+   "tipo": "montana",
+   "zona": [
+    0.35,
+    0.2,
+    0.6,
+    0.5
+   ],
+   "densidad": 0.35,
+   "fuente": "wiki: al norte de la ciudad, una pequeña pero alta montaña"
+  },
+  {
+   "region": "Sountor",
+   "tipo": "volcan",
+   "zona": "todo",
+   "densidad": 0.45,
+   "fuente": "wiki: Montes de Koros, la mayor actividad volcánica del continente"
+  },
+  {
+   "region": "Sountor",
+   "tipo": "montana",
+   "zona": "todo",
+   "densidad": 0.45,
+   "fuente": "wiki: Montes de Koros"
+  },
+  {
+   "region": "Sountor",
+   "tipo": "pantano",
+   "zona": "sur",
+   "densidad": 0.25,
+   "fuente": "wiki: ciénagas de azufre"
+  },
+  {
+   "region": "Kaurün",
+   "tipo": "montana",
+   "zona": "todo",
+   "densidad": 0.7,
+   "fuente": "wiki: cordillera de Koros"
+  },
+  {
+   "region": "Daarigath",
+   "tipo": "pozos",
+   "zona": "todo",
+   "densidad": 0.7,
+   "fuente": "wiki: anchos y profundos pozos con bioesferas tropicales"
+  },
+  {
+   "region": "Daarigath",
+   "tipo": "montana",
+   "zona": "oeste",
+   "densidad": 0.45,
+   "fuente": "wiki: entre las montañas de Koros"
+  },
+  {
+   "region": "Neidimia",
+   "tipo": "rocoso",
+   "zona": "todo",
+   "densidad": 0.35,
+   "fuente": "wiki: la ciudad costera, sobre una zona rocosa"
+  },
+  {
+   "region": "Deengar",
+   "tipo": "bosque",
+   "zona": "todo",
+   "densidad": 1.0,
+   "fuente": "canon: el bosque de Irithin"
+  },
+  {
+   "region": "Klivian",
+   "tipo": "rocoso",
+   "zona": "todo",
+   "densidad": 1,
+   "fuente": "wiki: las rocosas, roca caliza, cuevas"
+  },
+  {
+   "region": "Olok-Tei",
+   "tipo": "rocoso",
+   "zona": "todo",
+   "densidad": 0.5,
+   "fuente": "propuesta"
+  },
+  {
+   "region": "Caedras",
+   "tipo": "pradera",
+   "zona": "todo",
+   "densidad": 0.6,
+   "fuente": "wiki: las grandes llanuras"
+  },
+  {
+   "region": "Caedras",
+   "tipo": "colinas",
+   "zona": "todo",
+   "densidad": 0.35,
+   "fuente": "wiki: pequeños montes"
+  },
+  {
+   "region": "Caedras",
+   "tipo": "ruinas",
+   "zona": "todo",
+   "densidad": 0.25,
+   "fuente": "wiki: repleto de ruinas"
+  }
+ ],
+ "costa": {
+  "Aret": "acantilado",
+  "Theris": "acantilado",
+  "Coria": "acantilado",
+  "Túnderor": "acantilado",
+  "Saébal": "acantilado",
+  "Neidimia": "acantilado",
+  "Sountor": "acantilado",
+  "Kaurün": "acantilado",
+  "Thuay": "playa",
+  "Sacrio": "playa",
+  "Ygoran": "playa",
+  "Asnare": "playa",
+  "Kelios": "playa",
+  "Imperio Nurn": "playa",
+  "Siphias": "playa",
+  "Itsu": "playa",
+  "Daarigath": "playa",
+  "Geoda": "playa"
+ },
+ "extasiadas": [
+  {
+   "nombre": "Hielo de Aret",
+   "region": "Aret",
+   "punto": [
+    0.68,
+    0.4
+   ],
+   "fuente": "wiki: zona que moldea el hielo con formas antinaturales"
+  },
+  {
+   "nombre": "Tótem de Trei",
+   "region": "Trei",
+   "punto": [
+    0.85,
+    0.3
+   ],
+   "fuente": "wiki: tótem de piedra transparente cerca de la ciudad"
+  },
+  {
+   "nombre": "Galerías de Geoda",
+   "region": "Geoda",
+   "punto": [
+    0.45,
+    0.45
+   ],
+   "fuente": "wiki: dentro de la Línea Esmeralda"
+  },
+  {
+   "nombre": "Templos del agua",
+   "region": "Kelios",
+   "punto": [
+    0.5,
+    0.55
+   ],
+   "fuente": "wiki: tres templos entre los lagos y ríos"
+  },
+  {
+   "nombre": "Zonas de Coria",
+   "region": "Coria",
+   "punto": [
+    0.3,
+    0.72
+   ],
+   "fuente": "wiki: numerosas zonas extasiadas y ruinas"
+  },
+  {
+   "nombre": "Ciudad Úrenor",
+   "region": "Dúrdurein",
+   "punto": [
+    0.5,
+    0.5
+   ],
+   "fuente": "wiki/canon: valle de Kalla; las plantas crecen en minutos una vez al año"
+  },
+  {
+   "nombre": "Duelo de Oscuridad y Agua",
+   "region": "Imperio Nurn",
+   "punto": [
+    0.4,
+    0.45
+   ],
+   "fuente": "wiki: enorme zona extasiada en territorio imperial"
+  },
+  {
+   "nombre": "Ciénaga de la sangre",
+   "region": "Siphias",
+   "punto": [
+    0.22,
+    0.5
+   ],
+   "fuente": "wiki: al oeste de Siphias"
+  },
+  {
+   "nombre": "El Cordón",
+   "region": "Caedras",
+   "punto": [
+    0.4,
+    0.4
+   ],
+   "fuente": "wiki: zona extasiada de Caedras"
+  },
+  {
+   "nombre": "Templo del aire",
+   "region": "Caedras",
+   "punto": [
+    0.72,
+    0.88
+   ],
+   "fuente": "wiki: donde Turia formó su escuela Qüintar"
+  }
+ ],
+ "sin_ubicar": [
+  "Zenit (isla flotante; no está en mapa.svg)",
+  "Sauce Llorón (junto a la Grieta, frente a Táos)",
+  "Pantano de la agonía",
+  "Teatro del susurro"
+ ],
+ "rios": [
+  {
+   "nombre": "Ardure",
+   "puntos": [
+    [
+     452,
+     138
+    ],
+    [
+     420,
+     128
+    ],
+    [
+     392,
+     112
+    ],
+    [
+     360,
+     104
+    ],
+    [
+     330,
+     90
+    ],
+    [
+     300,
+     74
+    ],
+    [
+     275,
+     60
+    ]
+   ],
+   "fuente": "wiki: pasa cerca de Garu y recorre el norte hasta el mar del oeste, en el polo. Trazado: propuesta"
+  },
+  {
+   "nombre": "Koak",
+   "puntos": [
+    [
+     592,
+     318
+    ],
+    [
+     612,
+     300
+    ],
+    [
+     636,
+     282
+    ],
+    [
+     662,
+     262
+    ],
+    [
+     688,
+     238
+    ],
+    [
+     710,
+     214
+    ]
+   ],
+   "fuente": "canon: atraviesa Elis entre cascadas y gargantas. Trazado: propuesta"
+  },
+  {
+   "nombre": "Lukan",
+   "puntos": [
+    [
+     318,
+     592
+    ],
+    [
+     336,
+     606
+    ],
+    [
+     356,
+     612
+    ],
+    [
+     374,
+     602
+    ],
+    [
+     388,
+     584
+    ],
+    [
+     398,
+     566
+    ],
+    [
+     406,
+     556
+    ]
+   ],
+   "fuente": "wiki: atraviesa todo el bosque de Irithin y pasa junto al Kereth. Trazado y desembocadura en el lago blanco: propuesta"
+  }
+ ]
+}

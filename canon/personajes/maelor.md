@@ -48,7 +48,7 @@ Eris lo vio desde lejos durante la Invasión Oscura. Posiblemente lucharon en el
 - Voz muy parca cuando hable. Una o dos frases, denso.
 - Sensorialmente: sudor, polvo del coliseo, sangre seca, rastas blancas pesadas.
 - No romantizar la marca del Kretus — es cicatriz, no don. Él vive con ella.
-- **El Kretus (criatura)**: lobo negro gigante (ver glosario). Caza mental + física. Siniestros y crueles. No confundir con la élite multirracial de Amaroth, que también se llama Kretus (homonimia cultural).
+- **El Kretus (criatura)**: lobo negro gigante (ver glosario). Caza mental + física. Siniestros y crueles. La élite multirracial de Amaroth se llama Kretus en referencia a estas criaturas. Maelor es uno de los dos únicos supervivientes conocidos de una «consumición» (el otro, un joven Úrenor rescatado por La Jauría en el texto antiguo).
 
 ## Conexiones
 

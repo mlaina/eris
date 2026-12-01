@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import { cabecera } from '../lib/datos';
+interface Props { coleccion: 'personajes' | 'razas' | 'sistemas' | 'lugares'; base: string }
+const { coleccion, base } = Astro.props;
+const entradas = (await getCollection(coleccion))
+  .map((e) => ({ id: e.id, ...cabecera(e.body) }))
+  .sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
+---
+<div class="rejilla">
+  {entradas.map((e) => (<a class="tarjeta" href={`${base}/${e.id}`}><b>{e.titulo || e.id}</b><span>{e.lead}</span></a>))}
+</div>

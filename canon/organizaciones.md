@@ -16,6 +16,8 @@ Estructuras que cruzan fronteras nacionales. Fichas breves para consulta.
 
 ### Élite — guerreros Kretus
 
+- El nombre viene del **Kretus, el lobo negro** (ver `canon/razas/otras-razas.md`): la élite de Amaroth se llama así en referencia a esas criaturas (Marcos, 2026-12-01).
+
 - Considerados los mejores combatientes del mundo.
 - Suelen actuar **en parejas**.
 - Cuando un Kretus se planta en un conflicto, se le escucha — casi siempre.

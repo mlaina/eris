@@ -34,7 +34,7 @@ r("Coria", "Noreste", "Verde grisáceo",
    "Los Eldara son la élite militar venerada por el pueblo."],
   "canon/lugares/coria-elis.md")
 
-r("Liga Kovax", "Centro, con un mar interior al este", "Cian",
+r("Liga Kovax", "Centro, con el lago blanco al este", "Cian",
   ["Coria", "Geoda", "Imperio Nurn", "Fireon", "Deengar", "Dúrdurein", "Sacrio", "Caedras"],
   "Federación de territorios autogobernados, la más mestiza del continente. Su poder es diplomático más que militar.",
   ["Loroa, nodo de Arteria, con su lago blanco de agua lechosa.",

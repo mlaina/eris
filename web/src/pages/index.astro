@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { silmaritas } from '../lib/silmaritas';
+import { fichas } from '../lib/datos';
+const retratos = silmaritas.filter((s) => s.retrato);
+const secciones = [
+  ['/mapa', 'Mapa', 'El atlas a lápiz por capas: terreno, ríos, Zonas Extasiadas, Arterias y la ficha de cada región.'],
+  ['/silmaritas', 'Silmaritas', 'Dioses encarnados que caminan entre los mortales, con sus retratos.'],
+  ['/regiones', 'Regiones', `Las ${fichas.length} regiones del mapa con su símbolo, su canon y sus imágenes.`],
+  ['/razas', 'Razas', 'Naggar, Yll y Deorn, Anvur, Valagost, Ssilvaris y las demás.'],
+  ['/personajes', 'Personajes', 'Eris, Theim, Lyris, Haris, Nyree y el resto del reparto.'],
+  ['/sistemas', 'Sistemas', 'Nexalita, Arterias de luz, Mirisar, el tritón.'],
+];
+---
+<Base titulo="Aniradnam">
+  <section class="portada">
+    <img class="emblema" src="/simbolos/aniradnam.svg" alt="Símbolo de Aniradnam: nueve aspas curvas alrededor de una estrella" width="120" height="123" />
+    <p class="eyebrow">El mundo conocido</p>
+    <h1>Aniradnam</h1>
+    <p class="lead">El continente de Anira: sus reinos, sus dioses encarnados y la gente que vive entre ellos. Todo lo que hay aquí sale del canon de <i>Eris</i>.</p>
+  </section>
+
+  <div class="filete" aria-hidden="true">◆</div>
+
+  <section class="rejilla secciones">
+    {secciones.map(([href, t, d]) => (<a class="tarjeta" href={href}><b>{t}</b><span>{d}</span></a>))}
+  </section>
+
+  <section>
+    <h2>Silmaritas</h2>
+    <div class="retratos">
+      {retratos.map((s) => (
+        <a href={`/silmaritas#${s.retrato}`}>
+          <img src={`/vaugar/silmaritas/${s.retrato}.jpg`} alt={`${s.nombre}, ${s.titulo}`} width="512" height="768" loading="lazy" />
+          <span>{s.nombre}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .portada { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-block: 24px 36px; }
+  .emblema { width: 120px; height: auto; opacity: .9; }
+  .portada .lead { margin: 6px auto 0; }
+  .secciones { margin-top: 36px; }
+  .retratos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+  .retratos a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; font-family: var(--display); letter-spacing: .08em; color: var(--rojo); text-align: center; }
+  .retratos img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; filter: grayscale(.35) contrast(1.02); transition: filter .2s; }
+  .retratos a:hover img { filter: none; }
+</style>

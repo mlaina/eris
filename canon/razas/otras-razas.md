@@ -87,6 +87,20 @@ Razas menos protagonistas en la novela de Eris, pero presentes en el tejido del 
 - Habitan **Caedras**.
 - Referencia menor.
 
+## Kretus (criatura)
+
+**El lobo negro.** Depredador de las sombras. Fuente: «Tercera parte · Jauría» (prosa antigua, `draft/referencias-marcos/jauria/`); Marcos confirmó el 2026-12-01 que los Kretus son lobos negros.
+
+- **Cuerpo**: lobo negro gigante. Piel **negra y sin pelo**, que le deja sentir los cambios sutiles del aire. **Garras de una aleación metálica**, afiladas como cuchillas.
+- **Ojos**: un par de ojos **púrpura** que brillan en la oscuridad, y **otros cuatro** a los lados que se abren al cazar. Algunos tienen una cresta púrpura.
+- **Veneno**: **seis púas moradas** en el vientre. Un músculo del abdomen inyecta con ellas un veneno que paraliza al instante; la piel de la víctima se va volviendo negra.
+- **La púa blanca**: más larga, en el tórax, conectada al sistema nervioso y al cerebro. La clava en la nuca de la presa y **lee su mente**: ve a quién teme y a quién protege, y dónde está todo. Después **consume su plano onírico**, y le da placer hacerlo. Esto es la **«consumición»**. Sobrevivir a ella es casi imposible: solo se conocen dos casos (uno, [[../personajes/maelor]]).
+- **Conducta**: suelen ser **solitarios**. Una manada de tres, con la hembra como líder, es una anomalía que solo se da ante una presa enorme, como un zoocante con su tribu. La **hembra es la más grande**. Cazan de noche, pacientes, y atacan todos por el mismo sitio. Su aullido es agudo y brutal, no de lobo.
+- **Debilidad**: son vulnerables mientras cazan dentro de la mente de su presa. La Jauría de [[../personajes/velerian]] los captura así, con redes gruesas y lanzas untadas de paralizante.
+- **Origen**: «No es nativo de este mundo». Las demás bestias lo notan.
+- **Valor**: en los coliseos de Zenit, un Kretus vivo es una pieza rarísima; con uno, la violencia está asegurada.
+- **Nombre**: la élite de Amaroth se llama Kretus **en referencia a estas criaturas** (ver `canon/organizaciones.md`).
+
 ## Uxos
 
 - **Alienígenas** de la **luna negra**. **Energívoros**, liderados por **Urz**.

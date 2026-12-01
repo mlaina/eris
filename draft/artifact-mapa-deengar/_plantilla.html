@@ -1,7 +1,7 @@
 <title>Deengar en el mapa de Anira</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&family=Spectral:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&family=Spectral:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
 <style>
 /* Un solo mundo oscuro, el del propio mapa: mapa grande a la izquierda, ficha de la región elegida a la derecha; en móvil, una columna. */
 :root{
@@ -27,7 +27,7 @@ figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
 .barra button:hover,.barra select:hover{border-color:var(--muted)}
 .barra label{display:flex;gap:6px;align-items:center;cursor:pointer}
 :focus-visible{outline:2px solid var(--foco);outline-offset:2px}
-.mapa{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#2f2f2f;touch-action:none}
+.mapa{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fdfcf9;touch-action:none}
 .mapa svg{display:block;width:100%;height:auto;max-width:100%;--k:1}
 .mapa.arrastrando{cursor:grabbing}
 .reg{fill:transparent;stroke:none;cursor:pointer;transition:fill .15s}
@@ -35,12 +35,18 @@ figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
 .reg:focus{outline:none}
 .reg:focus-visible{fill:rgba(127,214,255,.18)}
 .velo{fill:rgba(28,24,18,.34);pointer-events:none}
-.sel{fill:rgba(127,214,255,.10);stroke:var(--foco);stroke-width:calc(2.2px * var(--k));filter:url(#brillo);pointer-events:none}
+.sel{fill:rgba(42,93,120,.06);stroke:#2a5d78;stroke-width:calc(1.6px * var(--k));pointer-events:none}
 .vec{fill:none;stroke:rgba(127,214,255,.45);stroke-width:calc(1px * var(--k));stroke-dasharray:calc(3px * var(--k)) calc(3px * var(--k));pointer-events:none}
-.lab{font-family:var(--display);font-weight:600;font-size:calc(11px * var(--k));fill:#3b2f24;stroke:#efe3c6;stroke-width:calc(3px * var(--k));paint-order:stroke;text-anchor:middle;dominant-baseline:middle;pointer-events:none;letter-spacing:.04em}
-.lab.big{font-size:calc(14px * var(--k))}
-.lab.foco{font-size:calc(18px * var(--k));fill:#0f4c68;stroke-width:calc(4px * var(--k))}
+.lab{font-family:"IM Fell English SC","IM Fell English",Georgia,serif;font-size:calc(11px * var(--k));fill:#8c2f22;stroke:#fdfcf9;stroke-width:calc(3px * var(--k));paint-order:stroke;text-anchor:middle;dominant-baseline:middle;pointer-events:none;letter-spacing:.06em}
+.lab.big{font-size:calc(14px * var(--k));letter-spacing:.3em}
+.lab.foco{font-size:calc(17px * var(--k));fill:#5e1d14;stroke-width:calc(4px * var(--k))}
 .sim{pointer-events:none}
+.ze-lab{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:calc(9px * var(--k));fill:#5b2a78;stroke:#fdfcf9;stroke-width:calc(2.4px * var(--k));paint-order:stroke;text-anchor:middle}
+
+.terreno{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;font-size:16px}
+.terreno li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+.terreno .tipo{font-family:var(--ui);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.terreno .fuente{color:var(--muted);font-size:15px}
 .capas{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--ui);font-size:13px;color:var(--muted)}
 .capas label{display:flex;gap:6px;align-items:center;cursor:pointer}
 .capas b{font-weight:600;color:var(--ink)}
@@ -97,10 +103,14 @@ dialog img{max-width:100%;max-height:82vh;display:block;border-radius:4px}
       <div class="capas" id="capas" role="group" aria-label="Capas del mapa">
         <b>Capas</b>
         <label for="c-profundidad"><input id="c-profundidad" type="checkbox" data-capa="capa-profundidad" checked> Profundidad del mar</label>
+        <label for="c-terreno"><input id="c-terreno" type="checkbox" data-capa="capa-terreno" checked> Terreno</label>
+        <label for="c-rios"><input id="c-rios" type="checkbox" data-capa="capa-rios" checked> Ríos</label>
+        <label for="c-extasiadas"><input id="c-extasiadas" type="checkbox" data-capa="capa-extasiadas" checked> Zonas Extasiadas</label>
         <label for="c-color"><input id="c-color" type="checkbox" data-capa="capa-color" checked> Color de regiones</label>
         <label for="c-fronteras"><input id="c-fronteras" type="checkbox" data-capa="capa-fronteras" checked> Fronteras</label>
         <label for="c-simbolos"><input id="c-simbolos" type="checkbox" data-capa="capa-simbolos" checked> Símbolos</label>
         <label for="c-nombres"><input id="c-nombres" type="checkbox" data-capa="etiquetas" checked> Nombres</label>
+        <label for="c-adornos"><input id="c-adornos" type="checkbox" data-capa="capa-adornos" checked> Rosa y cartucho</label>
         <label for="c-arterias"><input id="c-arterias" type="checkbox" data-capa="capa-arterias"> Arterias de luz</label>
       </div>
       <div class="mapa" id="mapa">
@@ -123,7 +133,7 @@ dialog img{max-width:100%;max-height:82vh;display:block;border-radius:4px}
           <g id="regiones">@@PATHS@@</g>
         </svg>
       </div>
-      <figcaption>Toca una región para ver su ficha. Con el mapa acercado, arrastra para moverte y usa la rueda para acercar o alejar. Límites y nombres salen del propio <code>mapa.svg</code>; las Arterias, de su capa de arterias. La profundidad del mar no es canon: se calcula por distancia a la costa. El lago de la Liga Kovax es el lago blanco.</figcaption>
+      <figcaption>Toca una región para ver su ficha. Con el mapa acercado, arrastra para moverte y usa la rueda para acercar o alejar. Límites, costa y nombres salen del propio <code>mapa.svg</code>; las Arterias, de su capa de arterias. El terreno y el trazado de los ríos, dibujados a lápiz, son una propuesta sacada de la wiki. La profundidad del mar no es canon: se calcula por distancia a la costa. El lago de la Liga Kovax es el lago blanco.</figcaption>
     </figure>
 
     <div class="ficha" id="ficha" aria-live="polite"></div>
@@ -158,7 +168,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 // Indexar paths y etiquetas por nombre
 const paths = {}, labels = {};
 document.querySelectorAll('#regiones path').forEach(p => {
-  const n = p.querySelector('title').textContent;
+  const n = p.dataset.nombre;
   paths[n] = p;
   p.setAttribute('tabindex', '0');
   p.setAttribute('role', 'button');
@@ -182,7 +192,7 @@ function aplicar(v){
   svg.style.setProperty('--k', (v.w / W).toFixed(3));
 }
 function limitar(v){
-  const w = Math.min(W, Math.max(180, v.w)), h = w * H / W;
+  const w = Math.min(W, Math.max(45, v.w)), h = w * H / W;
   return {w, h, x: Math.min(W - w, Math.max(0, v.x)), y: Math.min(H - h, Math.max(0, v.y))};
 }
 function irA(dest){
@@ -263,6 +273,10 @@ function elegirRegion(n, {zoom = acercar.checked, hash = true} = {}){
 function pintarFicha(d){
   const puntos = d.puntos.length ? `<section><h2>Lo que dice el canon</h2><ul>${d.puntos.map(p => `<li>${esc(p)}</li>`).join('')}</ul></section>` : '';
   const aviso = d.aviso ? `<p class="aviso">${esc(d.aviso)} Pendiente de decidir cuál manda.</p>` : '';
+  const NOMBRE = {montana:'montañas', volcan:'volcanes', bosque:'bosque', pinar:'pinar', selva:'selva', colinas:'colinas', rocoso:'rocoso', desierto:'desierto', pradera:'pradera', estepa:'estepa', pantano:'pantano', hielo:'hielo', pozos:'pozos', ruinas:'ruinas'};
+  const ter = (d.terreno || []).map(t => `<li><span class="tipo">${esc(NOMBRE[t.tipo] || t.tipo)}</span><span class="fuente">${esc(t.fuente)}</span></li>`).join('')
+    + (d.extasiadas || []).map(z => `<li><span class="tipo" style="color:#b48ad0">Z. Extasiada</span><span class="fuente"><b>${esc(z.nombre)}</b>. ${esc(z.fuente)}</span></li>`).join('');
+  const terreno = ter ? `<section><h2>Terreno</h2><ul class="terreno">${ter}</ul><p class="nota">Propuesta sacada de la wiki y el canon; se corrige en <code>ilustraciones/mapa-atlas/terreno.json</code>.</p></section>` : '';
   const imgs = d.imagenes || [];
   const galeria = imgs.length ? `<section><h2>Imágenes de la wiki</h2><div class="galeria">${imgs.map((im, i) => `<button type="button" data-img="${i}" aria-label="Ver imagen ${i+1} de ${imgs.length}"><img src="${im[0]}" width="${im[1]}" height="${im[2]}" loading="lazy" alt=""></button>`).join('')}</div><p class="nota">Las ${imgs.length} imágenes de esta región en el documento «Wiki Estados Anira».${d.simbolo ? '' : ' La wiki no trae símbolo para esta región.'}</p></section>` : `<section><h2>Imágenes de la wiki</h2><p class="nota">${d.simbolo ? 'La wiki solo trae el símbolo de esta región.' : 'La wiki no tiene imágenes de esta región.'}</p></section>`;
   const fuente = d.archivo ? `Ficha completa en <code>${esc(d.archivo)}</code>.` : 'Sin ficha propia: lo de arriba sale de <code>canon/glosario.md</code>.';
@@ -277,6 +291,7 @@ function pintarFicha(d){
       </dl>
     </section>
     ${puntos}
+    ${terreno}
     ${galeria}
     <section>
       <h2>Vecinos</h2>

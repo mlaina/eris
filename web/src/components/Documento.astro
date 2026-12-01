@@ -1,0 +1,13 @@
+---
+import { render } from 'astro:content';
+interface Props { entrada: any; ruta: string }
+const { entrada, ruta } = Astro.props;
+const { Content } = await render(entrada);
+---
+<article class="prosa doc">
+  <Content />
+  <p class="nota">Fuente: <code>{ruta}</code></p>
+</article>
+<style>
+  .doc > :global(h1:first-child) { margin-bottom: .3em; }
+</style>

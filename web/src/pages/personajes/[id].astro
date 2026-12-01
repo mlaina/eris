@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Documento from '../../components/Documento.astro';
+import { getCollection } from 'astro:content';
+import { cabecera } from '../../lib/datos';
+export async function getStaticPaths() {
+  return (await getCollection('personajes')).map((entrada) => ({ params: { id: entrada.id }, props: { entrada } }));
+}
+const { entrada } = Astro.props;
+const { titulo } = cabecera(entrada.body);
+---
+<Base titulo={titulo || entrada.id}>
+  <p class="eyebrow"><a href="/personajes">Personajes</a></p>
+  <Documento entrada={entrada} ruta={`canon/personajes/${entrada.id}.md`} />
+</Base>
