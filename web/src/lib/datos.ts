@@ -11,7 +11,10 @@ export type Ficha = {
 export const slug = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export const fichas = Object.values(fichasJson as Record<string, Ficha>).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+export const fichas = Object.values(fichasJson as Record<string, Ficha>)
+  .map((f) => ({ ...f, lead: sinTrama(f.lead), puntos: f.puntos.map(sinTrama).filter(Boolean), aviso: f.aviso,
+                 terreno: f.terreno.map((t) => ({ ...t, fuente: sinTrama(t.fuente) })), extasiadas: f.extasiadas.map((z) => ({ ...z, fuente: sinTrama(z.fuente) })) }))
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 export const fichaPorSlug = Object.fromEntries(fichas.map((f) => [slug(f.nombre), f]));
 
 // rutas de imágenes ya copiadas a public/ por scripts/sync.mjs
@@ -31,10 +34,11 @@ export const TERRENO: Record<string, string> = {
 };
 
 // Título y entradilla de un .md del canon: el primer "# " y el primer párrafo en negrita.
+import { sinTrama } from './spoilers.mjs';
 export function cabecera(body: string | undefined) {
   const lineas = (body ?? '').split('\n');
   const titulo = lineas.find((l) => l.startsWith('# '))?.slice(2).trim() ?? '';
-  const lead = lineas.find((l) => /^\*\*[^*]+\*\*/.test(l.trim()))?.replace(/\*\*/g, '').trim() ?? '';
+  const lead = sinTrama(lineas.find((l) => /^\*\*[^*]+\*\*/.test(l.trim()))?.replace(/\*\*/g, '').trim() ?? '');
   return { titulo, lead };
 }
 
@@ -45,7 +49,8 @@ const REGION_ANIRADLE: Record<string, string> = {
   Kaurun: 'Kaurün', Saebal: 'Saébal',
 };
 export const figuras = (aniradleJson as Figura[]).map((x) => ({ ...x, region: REGION_ANIRADLE[x.p] ?? x.p }));
-export const figurasDe = (f: Ficha) => figuras.filter((x) => x.region === f.nombre);
+// la Eris de Aniradle es la versión antigua (otra persona): no se muestra como figura
+export const figurasDe = (f: Ficha) => figuras.filter((x) => x.region === f.nombre && x.slug !== 'eris');
 export const retratoFigura = (x: { slug: string }) => `/figuras/${x.slug}.jpg`;
 // fichas de canon/personajes con retrato en Aniradle (Velerian aparece allí como «Veelirean»)
 export const FIGURA_DE_PERSONAJE: Record<string, string> = { theim: 'theim', maelor: 'maelor', girastar: 'girastar', velerian: 'veelirean' };

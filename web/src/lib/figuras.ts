@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { figuras } from './datos';
+import { sinTrama } from './spoilers.mjs';
 
 const SIN_NOMBRE = new Set([
   'vyrie', 'jefa-caedras', 'rey-duregar', 'campeon-valagost', 'chaman', 'jefe-moruntyr', 'mafioso-oscuro',
@@ -40,8 +41,8 @@ export const conNombre = figuras
   .filter((x) => !SIN_NOMBRE.has(x.slug))
   .map((x) => ({
     ...x,
-    canon: glosario[norm(EN_GLOSARIO[x.slug] ?? x.n)] ?? null,
-    otras: OTRAS[x.slug] ?? null,
+    canon: sinTrama(glosario[norm(EN_GLOSARIO[x.slug] ?? x.n)] ?? '') || null,
+    otras: sinTrama(OTRAS[x.slug] ?? '') || null,
     ficha: FICHA_CANON[x.slug] ?? null,
   }))
   .sort((a, b) => a.n.localeCompare(b.n, 'es'));

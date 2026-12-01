@@ -9,7 +9,8 @@ export type Silmarita = {
 export const retratoSilmarita = (s: Silmarita) => s.generado ? `/retratos-silmaritas/${s.generado}.jpg` : s.retrato ? `/vaugar/silmaritas/${s.retrato}.jpg` : s.figura ? `/figuras/${s.figura}.jpg` : null;
 export const anclaSilmarita = (s: Silmarita) => s.nombre.toLowerCase();
 
-export const silmaritas: Silmarita[] = [
+import { sinTrama } from './spoilers.mjs';
+const crudos: Silmarita[] = [
   { nombre: 'Tyrus', titulo: 'Silmarita de la Sangre', ambito: 'Sangre, violencia ritual', region: 'imperio-nurn', retrato: 'tyrus',
     texto: 'Era un general humano de Nurn. Absorbió parte del poder del Agua y de la Oscuridad cuando sus Silmaritas se mataron en duelo. Fundó los Inhumanos. Desde la Invasión Oscura yace en coma en el salón del trono de Nerath. Su culto se marca con una espiral doble roja en el cuello.',
     ligados: 'Theim, su juramentado' },
@@ -33,6 +34,8 @@ export const silmaritas: Silmarita[] = [
   { nombre: 'Zear', titulo: 'Silmarita de la Muerte', ambito: 'Muerte, lugares extasiados', retrato: 'zear', generado: 'zear',
     texto: 'Posible conexión con el tritón. Sin desarrollar. Su retrato parte del antiguo de vaugar, de cuando la Silmarita de la Muerte se llamaba Eris.' },
 ];
+
+export const silmaritas: Silmarita[] = crudos.map((x) => ({ ...x, texto: sinTrama(x.texto), ligados: x.ligados && sinTrama(x.ligados) }));
 
 // Todos los retratos de vaugar ya tienen dueño (el antiguo «eris» es Zear).
 export const sinIdentificar: { clave: string; nota: string }[] = [];
