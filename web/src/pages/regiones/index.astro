@@ -5,7 +5,7 @@ import { fichas, slug, simboloDe } from '../../lib/datos';
 <Base titulo="Regiones">
   <h1>Regiones</h1>
   <p class="lead">Las {fichas.length} regiones de <code>mapa.svg</code>, cada una con su símbolo, lo que dice el canon y sus imágenes.</p>
-  <p><a href="/mapa">Verlas en el mapa →</a></p>
+  <p><a href="/">Verlas en el mapa →</a></p>
   <div class="rejilla regiones">
     {fichas.map((f) => (
       <a class="tarjeta region" href={`/regiones/${slug(f.nombre)}`}>

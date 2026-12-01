@@ -1,0 +1,53 @@
+---
+// Visor de imágenes: cualquier <a data-visor="grupo" href="img.jpg"> se abre aquí, y se pasa con flechas dentro de su grupo.
+---
+<dialog id="visor" aria-label="Imagen ampliada">
+  <figure>
+    <img id="visorImg" alt="" />
+    <figcaption id="visorPie"></figcaption>
+  </figure>
+  <div class="visor-barra">
+    <button type="button" id="visorAnt" aria-label="Imagen anterior">←</button>
+    <span id="visorCuenta"></span>
+    <button type="button" id="visorSig" aria-label="Imagen siguiente">→</button>
+    <button type="button" id="visorCerrar">Cerrar</button>
+  </div>
+</dialog>
+<script>
+  const visor = document.getElementById('visor') as HTMLDialogElement;
+  const img = document.getElementById('visorImg') as HTMLImageElement;
+  let grupo: HTMLAnchorElement[] = [], idx = 0;
+  function mostrar(i: number) {
+    idx = (i + grupo.length) % grupo.length;
+    const a = grupo[idx];
+    img.src = a.href;
+    img.alt = a.querySelector('img')?.alt ?? '';
+    document.getElementById('visorPie')!.textContent = a.dataset.pie ?? '';
+    document.getElementById('visorCuenta')!.textContent = grupo.length > 1 ? `${idx + 1} / ${grupo.length}` : '';
+  }
+  export function abrirVisor(a: HTMLAnchorElement) {
+    grupo = [...document.querySelectorAll<HTMLAnchorElement>(`a[data-visor="${a.dataset.visor}"]`)];
+    mostrar(grupo.indexOf(a));
+    if (!visor.open) visor.showModal();
+  }
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest?.('a[data-visor]') as HTMLAnchorElement | null;
+    if (!a) return;
+    e.preventDefault();
+    abrirVisor(a);
+  });
+  document.getElementById('visorAnt')!.addEventListener('click', () => mostrar(idx - 1));
+  document.getElementById('visorSig')!.addEventListener('click', () => mostrar(idx + 1));
+  document.getElementById('visorCerrar')!.addEventListener('click', () => visor.close());
+  visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') mostrar(idx - 1); if (e.key === 'ArrowRight') mostrar(idx + 1); });
+</script>
+<style>
+  dialog { border: none; padding: 0; background: transparent; max-width: min(94vw, 1100px); max-height: 96vh; }
+  dialog::backdrop { background: rgba(253, 252, 249, .95); }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  img { max-width: 100%; max-height: 82vh; display: block; border-radius: 3px; box-shadow: 0 10px 36px rgba(61, 58, 53, .28); }
+  figcaption { font-family: var(--cursiva); font-style: italic; color: var(--grafito-suave); font-size: 16px; text-align: center; }
+  .visor-barra { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 10px; font-family: var(--display); }
+  .visor-barra button { font: 16px var(--display); background: var(--papel); border: 1px solid var(--linea); border-radius: 3px; padding: 4px 12px; cursor: pointer; color: var(--grafito); }
+</style>

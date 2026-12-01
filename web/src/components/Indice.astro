@@ -1,12 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 import { cabecera } from '../lib/datos';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 interface Props { coleccion: 'personajes' | 'razas' | 'sistemas' | 'lugares'; base: string }
 const { coleccion, base } = Astro.props;
 const entradas = (await getCollection(coleccion))
-  .map((e) => ({ id: e.id, ...cabecera(e.body) }))
+  .map((e) => ({ id: e.id, ...cabecera(e.body), retrato: coleccion === 'personajes' && existsSync(resolve('public/retratos', `${e.id}.jpg`)) ? `/retratos/${e.id}.jpg` : null }))
   .sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
 ---
 <div class="rejilla">
-  {entradas.map((e) => (<a class="tarjeta" href={`${base}/${e.id}`}><b>{e.titulo || e.id}</b><span>{e.lead}</span></a>))}
+  {entradas.map((e) => (<a class:list={['tarjeta', { 'con-retrato': e.retrato }]} href={`${base}/${e.id}`}>{e.retrato && <img src={e.retrato} alt="" loading="lazy" />}<b>{e.titulo || e.id}</b><span>{e.lead}</span></a>))}
 </div>
+<style>
+  .con-retrato { padding-top: 0; overflow: hidden; }
+  .con-retrato img { margin: 0 -18px 8px; width: calc(100% + 36px); max-width: none; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+</style>

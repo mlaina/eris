@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Documento from '../../components/Documento.astro';
+import Visor from '../../components/Visor.astro';
 import { getEntry } from 'astro:content';
 import { fichas, slug, simboloDe, vaugarDe, imagenWiki, TERRENO, type Ficha } from '../../lib/datos';
 import { silmaritas } from '../../lib/silmaritas';
@@ -15,22 +16,33 @@ const s = slug(f.nombre);
 const idCanon = f.archivo?.replace(/^canon\/lugares\//, '').replace(/\.md$/, '');
 const canon = idCanon ? await getEntry('lugares', idCanon) : undefined;
 const tieneSimbolo = existsSync(resolve('public', simboloDe(f).slice(1)));
-const vaugar = vaugarDe(f);
-const tieneVaugar = existsSync(resolve('public', vaugar.slice(1)));
+const vaugar = existsSync(resolve('public', vaugarDe(f).slice(1))) ? vaugarDe(f) : null;
 const silm = silmaritas.filter((x) => x.region === s);
+const wiki = f.imagenes.map(([ruta, w, h]) => ({ src: imagenWiki(ruta), w, h }));
+const pie = `${f.nombre}: Wiki Estados Anira`;
 ---
 <Base titulo={f.nombre}>
-  <p class="eyebrow"><a href="/regiones">Regiones</a> · {f.pos}</p>
-  <div class="cab">
-    {tieneSimbolo && <img class="simbolo" src={simboloDe(f)} alt={`Símbolo de ${f.nombre}`} width="96" height="96" />}
-    <h1>{f.nombre}</h1>
-  </div>
-  <p class="lead">{f.lead}</p>
-  {f.aviso && <p class="aviso">{f.aviso} Pendiente de decidir cuál manda.</p>}
-  <p><a href={`/mapa#${s}`}>Ver en el mapa →</a></p>
+  <header class:list={['portada', { 'sin-imagen': !vaugar }]}>
+    {vaugar && (
+      <a class="fondo" href={vaugar} data-visor="region" data-pie={`${f.nombre}: referencia de vaugar (2022)`}>
+        <img src={vaugar} alt={`Imagen de referencia de ${f.nombre}`} />
+      </a>
+    )}
+    <div class="rotulo">
+      <p class="eyebrow"><a href="/regiones">Regiones</a> · {f.pos}</p>
+      <div class="cab">
+        {tieneSimbolo && <img class="simbolo" src={simboloDe(f)} alt={`Símbolo de ${f.nombre}`} width="84" height="84" />}
+        <h1>{f.nombre}</h1>
+      </div>
+    </div>
+  </header>
 
-  <div class="dos">
-    <div class="prosa">
+  <div class:list={['cuerpo', { 'con-imagenes': wiki.length > 0 }]}>
+    <div class="texto prosa">
+      <p class="lead">{f.lead}</p>
+      {f.aviso && <p class="aviso">{f.aviso} Pendiente de decidir cuál manda.</p>}
+      <p><a href={`/#${s}`}>Ver en el mapa →</a></p>
+
       {f.puntos.length > 0 && (<><h2>Lo esencial</h2><ul>{f.puntos.map((p) => <li>{p}</li>)}</ul></>)}
       {silm.length > 0 && (
         <><h2>Silmarita</h2>{silm.map((x) => <p><a href={`/silmaritas#${x.retrato ?? x.nombre.toLowerCase()}`}><b>{x.nombre}</b></a>, {x.titulo.toLowerCase()}. {x.texto}</p>)}</>
@@ -47,42 +59,57 @@ const silm = silmaritas.filter((x) => x.region === s);
       )}
       <h2>Vecinos</h2>
       <ul class="chips">{f.vecinos.map((v) => <li><a href={`/regiones/${slug(v)}`}>{v}</a></li>)}</ul>
+
+      {canon && (
+        <section class="canon">
+          <div class="filete" aria-hidden="true">◆</div>
+          <Documento entrada={canon} ruta={f.archivo!} />
+        </section>
+      )}
     </div>
-    {tieneVaugar && (
-      <figure class="vaugar">
-        <img src={vaugar} alt={`Imagen de referencia de ${f.nombre}`} loading="lazy" />
-        <figcaption class="nota">Referencia de vaugar (2022), no canon.</figcaption>
-      </figure>
+    {wiki.length > 0 && (
+      <aside class="imagenes" aria-label={`Imágenes de ${f.nombre}`}>
+        <p class="eyebrow">Imágenes de la wiki</p>
+        <div class="mosaico">
+          {wiki.map((im, i) => (
+            <a href={im.src} data-visor="region" data-pie={pie}><img src={im.src} width={im.w} height={im.h} loading="lazy" alt={`${f.nombre}, imagen ${i + 1} de la wiki`} /></a>
+          ))}
+        </div>
+      </aside>
     )}
   </div>
-
-  {f.imagenes.length > 0 && (
-    <section>
-      <h2>Imágenes de la wiki</h2>
-      <div class="galeria">
-        {f.imagenes.map(([ruta, w, h]) => (
-          <a href={imagenWiki(ruta)} target="_blank" rel="noopener"><img src={imagenWiki(ruta)} width={w} height={h} loading="lazy" alt="" /></a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  {canon && (
-    <section>
-      <div class="filete" aria-hidden="true">◆</div>
-      <Documento entrada={canon} ruta={f.archivo!} />
-    </section>
-  )}
+  <Visor />
 </Base>
+
+
 <style>
-  .cab { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  .simbolo { width: 96px; height: 96px; opacity: .85; }
-  .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 40px; align-items: start; }
-  @media (max-width: 860px) { .dos { grid-template-columns: 1fr; } }
-  .vaugar { margin: 28px 0 0; }
-  .vaugar img { width: 100%; border-radius: 3px; filter: grayscale(.25); }
+  .portada { position: relative; margin: -40px calc(50% - 50vw) 0; height: clamp(260px, 42vh, 440px); overflow: hidden; display: flex; align-items: flex-end; }
+  .portada.sin-imagen { height: auto; margin-top: 0; }
+  .fondo { position: absolute; inset: 0; cursor: zoom-in; }
+  .fondo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.25) contrast(1.02); }
+  .fondo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(253,252,249,0) 30%, rgba(253,252,249,.75) 72%, var(--papel) 100%); pointer-events: none; }
+  .rotulo { position: relative; width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 18px max(20px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+  .rotulo a { pointer-events: auto; }
+  .cab { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .simbolo { width: 84px; height: 84px; filter: drop-shadow(0 0 6px var(--papel)) drop-shadow(0 0 2px var(--papel)); }
+  h1 { text-shadow: 0 0 12px var(--papel), 0 0 4px var(--papel); }
+  .cuerpo { margin-top: 18px; }
+  .cuerpo.con-imagenes { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .texto { max-width: none; min-width: 0; }
   .terreno { padding-left: 1.1em; }
   .ze { color: var(--violeta); font-weight: 500; }
-  .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-  .galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; display: block; }
+  .imagenes { min-width: 0; }
+  .mosaico { columns: 2 200px; column-gap: 12px; }
+  .mosaico a { display: block; margin-bottom: 12px; break-inside: avoid; border-radius: 3px; overflow: hidden; }
+  .mosaico img { width: 100%; height: auto; display: block; transition: transform .3s; }
+  .mosaico a:hover img { transform: scale(1.03); }
+  @media (max-width: 900px) {
+    .cuerpo.con-imagenes { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mosaico img { transition: none; } }
+  :global(a[data-visor]) { cursor: zoom-in; }
+  @media (max-width: 640px) {
+    .texto :global(figure.ilustracion) { float: none; width: 100%; margin: 10px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .texto :global(figure.ilustracion img) { transition: none; } }
 </style>

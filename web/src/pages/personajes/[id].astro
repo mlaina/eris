@@ -1,15 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Documento from '../../components/Documento.astro';
+import Visor from '../../components/Visor.astro';
 import { getCollection } from 'astro:content';
 import { cabecera } from '../../lib/datos';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 export async function getStaticPaths() {
   return (await getCollection('personajes')).map((entrada) => ({ params: { id: entrada.id }, props: { entrada } }));
 }
 const { entrada } = Astro.props;
 const { titulo } = cabecera(entrada.body);
+const retrato = existsSync(resolve('public/retratos', `${entrada.id}.jpg`)) ? `/retratos/${entrada.id}.jpg` : null;
 ---
 <Base titulo={titulo || entrada.id}>
   <p class="eyebrow"><a href="/personajes">Personajes</a></p>
-  <Documento entrada={entrada} ruta={`canon/personajes/${entrada.id}.md`} />
+  <div class:list={['ficha', { 'con-retrato': retrato }]}>
+    <Documento entrada={entrada} ruta={`canon/personajes/${entrada.id}.md`} />
+    {retrato && (
+      <figure class="retrato">
+        <a href={retrato} data-visor="personaje" data-pie={titulo}><img src={retrato} alt={`Retrato de ${titulo}`} width="720" height="900" /></a>
+      </figure>
+    )}
+  </div>
+  <Visor />
 </Base>
+<style>
+  .ficha.con-retrato { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .retrato { position: sticky; top: 76px; margin: 0; }
+  .retrato img { width: 100%; height: auto; max-height: calc(100dvh - 100px); object-fit: contain; display: block; border-radius: 3px; box-shadow: 0 6px 24px rgba(61, 58, 53, .18); }
+  @media (max-width: 900px) { .ficha.con-retrato { grid-template-columns: 1fr; } .retrato { position: static; order: -1; } }
+</style>
