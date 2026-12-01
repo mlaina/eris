@@ -107,8 +107,7 @@ r("Caedras", "Suroeste interior", "Gris oliva",
   "Enormes llanuras de jinetes con monturas de seis patas. No hay gobierno central: cada ciudad va por su cuenta.",
   ["Los zoocantes Úrenor pasan a menudo por la zona y conviven en paz.",
    "Canon previo: la raza de los Maos, con monturas Dereks y Vulks."],
-  None,
-  "La wiki pone Caedras al norte de Dúrdurein; en el mapa está al sur.")
+  None)
 
 r("Neidimia", "Costa suroeste, con islas", "Azul medio",
   ["Kelios", "Geoda", "Kaurün", "Sountor", "Asnare", "Caedras"],

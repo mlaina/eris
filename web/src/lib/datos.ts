@@ -1,4 +1,5 @@
 import fichasJson from '../../../draft/artifact-mapa-deengar/_fichas.json';
+import aniradleJson from '../../../draft/referencias-marcos/aniradle/personajes.json';
 
 export type Ficha = {
   nombre: string; pos: string; color: string; vecinos: string[]; lead: string; puntos: string[];
@@ -36,3 +37,15 @@ export function cabecera(body: string | undefined) {
   const lead = lineas.find((l) => /^\*\*[^*]+\*\*/.test(l.trim()))?.replace(/\*\*/g, '').trim() ?? '';
   return { titulo, lead };
 }
+
+// Personajes del juego Aniradle (de Javo, 2026): retratos pequeños (160 px) y datos de juego. No es canon.
+export type Figura = { n: string; p: string; r: string; s: string; k: string; a: string[]; slug: string };
+const REGION_ANIRADLE: Record<string, string> = {
+  Kovax: 'Liga Kovax', Nurn: 'Imperio Nurn', 'Olok Tei': 'Olok-Tei', Tundenor: 'Túnderor', Durdurein: 'Dúrdurein',
+  Kaurun: 'Kaurün', Saebal: 'Saébal',
+};
+export const figuras = (aniradleJson as Figura[]).map((x) => ({ ...x, region: REGION_ANIRADLE[x.p] ?? x.p }));
+export const figurasDe = (f: Ficha) => figuras.filter((x) => x.region === f.nombre);
+export const retratoFigura = (x: { slug: string }) => `/figuras/${x.slug}.jpg`;
+// fichas de canon/personajes con retrato en Aniradle (Velerian aparece allí como «Veelirean»)
+export const FIGURA_DE_PERSONAJE: Record<string, string> = { theim: 'theim', maelor: 'maelor', girastar: 'girastar', velerian: 'veelirean' };

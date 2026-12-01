@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Aniradle" descripcion="Aniradle: adivina el héroe de La conquista. Juego de Javo.">
+  <p class="eyebrow">Juego · de Javo</p>
+  <h1>Aniradle</h1>
+  <p class="lead">Adivina el héroe de La conquista. Cada ficha te dice qué características coinciden con el héroe oculto.</p>
+  <iframe id="juego" src="/aniradle/juego.html" title="Aniradle, juego de adivinar personajes" loading="eager"></iframe>
+  <p class="nota">Aniradle es un juego de Javo. Sus personajes y datos no son canon de <i>Eris</i>.</p>
+</Base>
+<script>
+  // El juego vive en un iframe de la misma web: se ajusta a la altura de su contenido para que no haya doble scroll.
+  const f = document.getElementById('juego') as HTMLIFrameElement;
+  const ajustar = () => {
+    const d = f.contentDocument?.documentElement;
+    if (d) f.style.height = d.scrollHeight + 'px';
+  };
+  f.addEventListener('load', () => {
+    ajustar();
+    const d = f.contentDocument;
+    if (d) new ResizeObserver(ajustar).observe(d.body);
+  });
+</script>
+<style>
+  iframe { display: block; width: 100%; min-height: 600px; border: 0; margin-top: 24px; background: var(--papel); }
+</style>

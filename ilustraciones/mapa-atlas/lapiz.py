@@ -310,6 +310,8 @@ def main():
     blanco_d = G.costa(blanco)
 
     o = [f'''<defs>
+<filter id="luzArteria" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter>
+<filter id="luzSuave" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".7"/></filter>
 <filter id="grano" x="0" y="0" width="100%" height="100%">
   <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3"/>
   <feColorMatrix type="matrix" values="0 0 0 0 .24  0 0 0 0 .22  0 0 0 0 .2  0 0 0 -1.2 .9"/>
@@ -376,8 +378,14 @@ def main():
     ze.append('</g>')
     o.append('\n'.join(ze))
     # Arterias: trazo fino discontinuo
-    o.append('<g id="capa-arterias" fill="none" stroke="#2a5d78" stroke-width=".5" stroke-dasharray="4 2" stroke-opacity=".7">'
-             + ''.join(f'<path d="M{f(a[0])} {f(a[1])}L{f(b[0])} {f(b[1])}"/>' for a, b in G.arterias()) + '</g>')
+    # Arterias de luz: rectas, con halo azul suave, trazo discontinuo y un nodo en cada extremo
+    art = G.arterias()
+    lineas = ''.join(f'M{f(a[0])} {f(a[1])}L{f(b[0])} {f(b[1])}' for a, b in art)
+    nodos = ''.join(f'<circle cx="{f(p[0])}" cy="{f(p[1])}" r="2.3"/>' for a, b in art for p in (a, b))
+    o.append('<g id="capa-arterias" fill="none" stroke-linecap="round">'
+             f'<path d="{lineas}" stroke="#5fb0d6" stroke-opacity=".28" stroke-width="3.6"/>'
+             f'<path d="{lineas}" stroke="#1f5f80" stroke-opacity=".9" stroke-width="1" stroke-dasharray="5 2.5"/>'
+             f'<g fill="#fdfcf9" stroke="#1f5f80" stroke-width=".8">{nodos}</g></g>')
     # símbolos y nombres
     sprite = open(os.path.join(G.RAIZ, 'ilustraciones/simbolos-regiones/simbolos.svg')).read()
     sprite = sprite.replace('<svg xmlns="http://www.w3.org/2000/svg" style="display:none">', '<defs>').replace('</svg>', '</defs>')

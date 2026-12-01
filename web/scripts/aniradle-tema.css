@@ -1,0 +1,17 @@
+/* Capa de estilo de la web Aniradnam sobre el juego Aniradle (de Javo). No toca su código: solo variables y fuentes. */
+:root, :root[data-theme=dark], :root[data-theme=light] {
+  color-scheme: light;
+  --bg: #fdfcf9; --panel: #f6f3ec; --ink: #3d3a35; --mute: #6f6a62; --line: #d9d4ca;
+  --ok: #4f7a3f; --part: #b07a2a; --no: #8c2f22; --acc: #8c2f22;
+}
+body { font-family: "EB Garamond", Georgia, serif !important; background: var(--bg) !important; }
+h1, h2, .fin h3, .marco .q { font-family: "IM Fell English SC", Georgia, serif !important; font-weight: 400 !important; color: #8c2f22; letter-spacing: .08em; }
+.marco .q { color: #ffffff40; }
+.modos button, .buscar input, .btn, .btn2, .fila, .sug { font-family: "EB Garamond", Georgia, serif !important; }
+.modos button[aria-pressed=true] { background: #3d3a35 !important; color: #fdfcf9 !important; }
+.marco { background: linear-gradient(160deg, #6f6a62, #3d3a35) !important; }
+/* dentro de la web va sin cabecera propia ni márgenes grandes */
+header.band { padding: 0 0 14px !important; justify-content: flex-end !important; }
+header.band > div:first-child { display: none !important; }
+main.band { padding-top: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+.wrap { max-width: none !important; }

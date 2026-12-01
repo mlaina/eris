@@ -1,0 +1,32 @@
+---
+// Personajes de una región, con su retrato del juego Aniradle (de Javo). No es canon.
+import { retratoFigura, type Figura } from '../lib/datos';
+import { conNombre, enlaceFigura } from '../lib/figuras';
+const conFicha = new Set(conNombre.map((x) => x.slug));
+interface Props { lista: (Figura & { region: string })[] }
+const { lista } = Astro.props;
+---
+{lista.length > 0 && (
+  <section class="figuras">
+    <h2>Figuras</h2>
+    <ul>
+      {lista.map((x) => (
+        <li>
+          <img src={retratoFigura(x)} alt={`Retrato de ${x.n}`} width="160" height="160" loading="lazy" />
+          <b>{conFicha.has(x.slug) ? <a href={enlaceFigura(x)}>{x.n}</a> : x.n}</b>
+          <span>{[x.r, x.k, ...x.a].filter(Boolean).join(' · ')}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="nota">Retratos y datos del juego Aniradle, de Javo. No son canon.</p>
+  </section>
+)}
+<style>
+  .figuras ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+  .figuras li { display: flex; flex-direction: column; gap: 3px; }
+  .figuras img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; display: block; filter: grayscale(.2); }
+  .figuras b { font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--rojo); letter-spacing: .04em; margin-top: 4px; }
+  .figuras b a { color: inherit; text-decoration: none; }
+  .figuras b a:hover { text-decoration: underline; }
+  .figuras span { font-size: 14px; color: var(--grafito-suave); line-height: 1.35; }
+</style>

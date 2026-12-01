@@ -3,7 +3,7 @@ import '../styles/global.css';
 interface Props { titulo: string; descripcion?: string; ancho?: boolean; app?: boolean }
 const { titulo, descripcion = 'Biblia del mundo de Anira (Aniradnam), privada.', ancho = false, app = false } = Astro.props;
 const secciones = [
-  ['/', 'Mapa'], ['/silmaritas', 'Silmaritas'], ['/regiones', 'Regiones'], ['/razas', 'Razas'], ['/personajes', 'Personajes'], ['/sistemas', 'Sistemas'],
+  ['/', 'Mapa'], ['/silmaritas', 'Silmaritas'], ['/regiones', 'Regiones'], ['/razas', 'Razas'], ['/personajes', 'Personajes'], ['/sistemas', 'Sistemas'], ['/aniradle', 'Aniradle'],
 ];
 const ruta = Astro.url.pathname;
 ---

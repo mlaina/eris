@@ -1,8 +1,13 @@
 // Silmaritas con nombre en canon/sistemas/silmaritas.md (tabla «Silmaritas relevantes para Eris»).
 // Los retratos son las imágenes de vaugar (2022): referencia de ambiente, no canon.
 export type Silmarita = {
-  nombre: string; titulo: string; ambito: string; region?: string; retrato?: string; texto: string; ligados?: string;
+  nombre: string; titulo: string; ambito: string; region?: string; retrato?: string; figura?: string; generado?: string; texto: string; ligados?: string;
 };
+
+// Retrato: imagen de vaugar (2022) si la hay; si no, el retrato pequeño del juego Aniradle (figura).
+// orden: retrato generado para la web (ilustraciones/silmaritas), retrato de vaugar, retrato pequeño de Aniradle
+export const retratoSilmarita = (s: Silmarita) => s.generado ? `/retratos-silmaritas/${s.generado}.jpg` : s.retrato ? `/vaugar/silmaritas/${s.retrato}.jpg` : s.figura ? `/figuras/${s.figura}.jpg` : null;
+export const anclaSilmarita = (s: Silmarita) => s.nombre.toLowerCase();
 
 export const silmaritas: Silmarita[] = [
   { nombre: 'Tyrus', titulo: 'Silmarita de la Sangre', ambito: 'Sangre, violencia ritual', region: 'imperio-nurn', retrato: 'tyrus',
@@ -18,15 +23,15 @@ export const silmaritas: Silmarita[] = [
     ligados: 'Dérula, líder de los Ochoas, su aliada' },
   { nombre: 'Hel', titulo: 'Silmarita del Agua', ambito: 'Agua', region: 'kelios', retrato: 'hel',
     texto: 'Humana. Vive en Kelios y respira bajo el agua. Es muy respetada y no se mete en el gobierno.' },
-  { nombre: 'Elkorn', titulo: 'Silmarita de la Caza', ambito: 'Caza, cazadores', region: 'tunderor',
+  { nombre: 'Elkorn', titulo: 'Silmarita de la Caza', ambito: 'Caza, cazadores', region: 'tunderor', figura: 'elkorn', generado: 'elkorn',
     texto: 'Düregar blanco de Túnderor. Recluta Úrenor para atacar el bosque de Irithin.' },
-  { nombre: 'Sesset', titulo: 'Silmarita de las Ssilvaris', ambito: 'Ssilvaris', region: 'siphias',
+  { nombre: 'Sesset', titulo: 'Silmarita de las Ssilvaris', ambito: 'Ssilvaris', region: 'siphias', figura: 'sseset', generado: 'sesset',
     texto: 'Hembra alfa de Siphias. Unifica las tribus para una invasión masiva hacia Fireon y Anfiros. Su estirpe tiende a ser más fuerte que el resto.' },
   { nombre: 'Valarox', titulo: 'Silmarita del Viento', ambito: 'Viento', retrato: 'valarox',
     texto: 'Casi no se manifiesta en política. Turia, la Quintar de Theris, se formó como élite en un templo perdido suyo.',
     ligados: 'Turia, élite de su poder' },
-  { nombre: 'Zear', titulo: 'Silmarita de la Muerte', ambito: 'Muerte, lugares extasiados', retrato: 'zear',
-    texto: 'Posible conexión con el tritón. Sin desarrollar. Su retrato es de la época en que la Silmarita de la Muerte se llamaba Eris.' },
+  { nombre: 'Zear', titulo: 'Silmarita de la Muerte', ambito: 'Muerte, lugares extasiados', retrato: 'zear', generado: 'zear',
+    texto: 'Posible conexión con el tritón. Sin desarrollar. Su retrato parte del antiguo de vaugar, de cuando la Silmarita de la Muerte se llamaba Eris.' },
 ];
 
 // Todos los retratos de vaugar ya tienen dueño (el antiguo «eris» es Zear).

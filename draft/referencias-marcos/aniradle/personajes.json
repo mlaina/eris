@@ -1,0 +1,881 @@
+[
+ {
+  "n": "Derula",
+  "p": "Aret",
+  "r": "Humano",
+  "s": "Femenino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 50,
+  "d": [
+   "amarillo",
+   "amarillo",
+   "rojo",
+   "rojo",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "derula",
+  "retrato": "retratos/derula.jpg"
+ },
+ {
+  "n": "Taux",
+  "p": "Aret",
+  "r": "Duregar",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 11,
+  "m": 3,
+  "d": [
+   "amarillo",
+   "amarillo"
+  ],
+  "a": [
+   "Silmaritas"
+  ],
+  "slug": "taux",
+  "retrato": "retratos/taux.jpg"
+ },
+ {
+  "n": "Vyrie",
+  "p": "Asnare",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Tropa",
+  "v": 8,
+  "m": 5,
+  "d": [
+   "amarillo",
+   "amarillo"
+  ],
+  "a": [
+   "La Jauría"
+  ],
+  "slug": "vyrie",
+  "retrato": "retratos/vyrie.jpg"
+ },
+ {
+  "n": "Zero",
+  "p": "Asnare",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Tropa",
+  "v": 11,
+  "m": 4,
+  "d": [
+   "amarillo",
+   "amarillo"
+  ],
+  "a": [],
+  "slug": "zero",
+  "retrato": "retratos/zero.jpg"
+ },
+ {
+  "n": "Galir",
+  "p": "Caedras",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 10,
+  "m": 4,
+  "d": [
+   "verde",
+   "verde",
+   "azul"
+  ],
+  "a": [
+   "La Jauría"
+  ],
+  "slug": "galir",
+  "retrato": "retratos/galir.jpg"
+ },
+ {
+  "n": "Jefa Caedras",
+  "p": "Caedras",
+  "r": "Humano",
+  "s": "Femenino",
+  "k": "Tropa",
+  "v": 11,
+  "m": 5,
+  "d": [
+   "amarillo",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "jefa-caedras",
+  "retrato": "retratos/jefa-caedras.jpg"
+ },
+ {
+  "n": "Elliot",
+  "p": "Coria",
+  "r": "Naggar",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 10,
+  "m": 4,
+  "d": [
+   "amarillo",
+   "amarillo"
+  ],
+  "a": [],
+  "slug": "elliot",
+  "retrato": "retratos/elliot.jpg"
+ },
+ {
+  "n": "Theim",
+  "p": "Coria",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 10,
+  "m": 5,
+  "d": [
+   "azul",
+   "amarillo",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "theim",
+  "retrato": "retratos/theim.jpg"
+ },
+ {
+  "n": "Nibhala",
+  "p": "Daarigath",
+  "r": "Duregar",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 7,
+  "m": 5,
+  "d": [],
+  "a": [
+   "La Jauría"
+  ],
+  "slug": "nibhala",
+  "retrato": "retratos/nibhala.jpg"
+ },
+ {
+  "n": "Rey Duregar",
+  "p": "Daarigath",
+  "r": "Duregar",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 7,
+  "m": 5,
+  "d": [],
+  "a": [],
+  "slug": "rey-duregar",
+  "retrato": "retratos/rey-duregar.jpg"
+ },
+ {
+  "n": "Nat'nei",
+  "p": "Deengar",
+  "r": "Yll",
+  "s": "Femenino",
+  "k": "Héroe",
+  "v": 9,
+  "m": 4,
+  "d": [
+   "azul",
+   "rojo"
+  ],
+  "a": [
+   "Amaroth"
+  ],
+  "slug": "nat-nei",
+  "retrato": "retratos/nat-nei.jpg"
+ },
+ {
+  "n": "Prian",
+  "p": "Deengar",
+  "r": "Yll",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 4,
+  "d": [
+   "verde",
+   "amarillo"
+  ],
+  "a": [],
+  "slug": "prian",
+  "retrato": "retratos/prian.jpg"
+ },
+ {
+  "n": "Killum",
+  "p": "Durdurein",
+  "r": "Urenor",
+  "s": "Femenino",
+  "k": "Héroe",
+  "v": 10,
+  "m": 4,
+  "d": [
+   "azul",
+   "amarillo",
+   "rojo"
+  ],
+  "a": [
+   "La Jauría"
+  ],
+  "slug": "killum",
+  "retrato": "retratos/killum.jpg"
+ },
+ {
+  "n": "Toruk",
+  "p": "Durdurein",
+  "r": "Urenor",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 4,
+  "d": [
+   "verde",
+   "rojo",
+   "rojo"
+  ],
+  "a": [
+   "La Jauría"
+  ],
+  "slug": "toruk",
+  "retrato": "retratos/toruk.jpg"
+ },
+ {
+  "n": "Girastar",
+  "p": "Fireon",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 8,
+  "m": 5,
+  "d": [
+   "amarillo",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "girastar",
+  "retrato": "retratos/girastar.jpg"
+ },
+ {
+  "n": "Preonis",
+  "p": "Fireon",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 10,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "preonis",
+  "retrato": "retratos/preonis.jpg"
+ },
+ {
+  "n": "Greor",
+  "p": "Geoda",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "greor",
+  "retrato": "retratos/greor.jpg"
+ },
+ {
+  "n": "Koan",
+  "p": "Geoda",
+  "r": "Enano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 15,
+  "m": 3,
+  "d": [
+   "amarillo",
+   "rojo"
+  ],
+  "a": [
+   "Silmaritas"
+  ],
+  "slug": "koan",
+  "retrato": "retratos/koan.jpg"
+ },
+ {
+  "n": "Conde de Gabara",
+  "p": "Itsu",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 1,
+  "m": 5,
+  "d": [],
+  "a": [],
+  "slug": "conde-de-gabara",
+  "retrato": "retratos/conde-de-gabara.jpg"
+ },
+ {
+  "n": "Go'Etsu",
+  "p": "Itsu",
+  "r": "Naggar",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 1,
+  "m": 5,
+  "d": [],
+  "a": [],
+  "slug": "go-etsu",
+  "retrato": "retratos/go-etsu.jpg"
+ },
+ {
+  "n": "Kareth",
+  "p": "Kaurun",
+  "r": "Urenor",
+  "s": "Femenino",
+  "k": "Héroe",
+  "v": 1,
+  "m": 5,
+  "d": [],
+  "a": [],
+  "slug": "kareth",
+  "retrato": "retratos/kareth.jpg"
+ },
+ {
+  "n": "Piel de Lobo",
+  "p": "Kaurun",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 7,
+  "m": 5,
+  "d": [],
+  "a": [],
+  "slug": "piel-de-lobo",
+  "retrato": "retratos/piel-de-lobo.jpg"
+ },
+ {
+  "n": "Campeon Valagost",
+  "p": "Kelios",
+  "r": "Valagost",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "campeon-valagost",
+  "retrato": "retratos/campeon-valagost.jpg"
+ },
+ {
+  "n": "Hel",
+  "p": "Kelios",
+  "r": "Humano",
+  "s": "Femenino",
+  "k": "Héroe",
+  "v": 11,
+  "m": 3,
+  "d": [
+   "amarillo",
+   "amarillo"
+  ],
+  "a": [
+   "Silmaritas"
+  ],
+  "slug": "hel",
+  "retrato": "retratos/hel.jpg"
+ },
+ {
+  "n": "Chaman",
+  "p": "Klivian",
+  "r": "Moruntyr",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 11,
+  "m": 4,
+  "d": [
+   "amarillo",
+   "amarillo"
+  ],
+  "a": [],
+  "slug": "chaman",
+  "retrato": "retratos/chaman.jpg"
+ },
+ {
+  "n": "Jefe Moruntyr",
+  "p": "Klivian",
+  "r": "Moruntyr",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 13,
+  "m": 4,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "jefe-moruntyr",
+  "retrato": "retratos/jefe-moruntyr.jpg"
+ },
+ {
+  "n": "Naxos",
+  "p": "Kovax",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Tropa",
+  "v": 11,
+  "m": 4,
+  "d": [
+   "amarillo",
+   "amarillo"
+  ],
+  "a": [
+   "Amaroth"
+  ],
+  "slug": "naxos",
+  "retrato": "retratos/naxos.jpg"
+ },
+ {
+  "n": "Rolnyr",
+  "p": "Kovax",
+  "r": "Naggar",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 10,
+  "m": 4,
+  "d": [
+   "verde",
+   "azul",
+   "amarillo"
+  ],
+  "a": [
+   "Amaroth"
+  ],
+  "slug": "rolnyr",
+  "retrato": "retratos/rolnyr.jpg"
+ },
+ {
+  "n": "Ceuril",
+  "p": "Neidimia",
+  "r": "Naggar",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 10,
+  "m": 4,
+  "d": [
+   "azul",
+   "amarillo",
+   "rojo"
+  ],
+  "a": [
+   "Amaroth"
+  ],
+  "slug": "ceuril",
+  "retrato": "retratos/ceuril.jpg"
+ },
+ {
+  "n": "Mafioso oscuro",
+  "p": "Neidimia",
+  "r": "Naggar",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "mafioso-oscuro",
+  "retrato": "retratos/mafioso-oscuro.jpg"
+ },
+ {
+  "n": "Maelor",
+  "p": "Nurn",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [
+   "Amaroth"
+  ],
+  "slug": "maelor",
+  "retrato": "retratos/maelor.jpg"
+ },
+ {
+  "n": "Tyrus",
+  "p": "Nurn",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 11,
+  "m": 3,
+  "d": [
+   "amarillo",
+   "amarillo"
+  ],
+  "a": [
+   "Silmaritas"
+  ],
+  "slug": "tyrus",
+  "retrato": "retratos/tyrus.jpg",
+  "nota": "En Aniradle se llama Ursa; es Tyrus (Marcos, 2026-12-01)."
+ },
+ {
+  "n": "Olik",
+  "p": "Olok Tei",
+  "r": "Enano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 4,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [
+   "La Jauría"
+  ],
+  "slug": "olik",
+  "retrato": "retratos/olik.jpg"
+ },
+ {
+  "n": "Rey Enano",
+  "p": "Olok Tei",
+  "r": "Enano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 11,
+  "m": 5,
+  "d": [
+   "amarillo",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "rey-enano",
+  "retrato": "retratos/rey-enano.jpg"
+ },
+ {
+  "n": "Jefe Ssilvaris",
+  "p": "Sacrio",
+  "r": "Ssilvaris",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 11,
+  "m": 5,
+  "d": [
+   "verde",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "jefe-ssilvaris",
+  "retrato": "retratos/jefe-ssilvaris.jpg"
+ },
+ {
+  "n": "Sakkar",
+  "p": "Sacrio",
+  "r": "Ssilvaris",
+  "s": "Femenino",
+  "k": "Héroe",
+  "v": 1,
+  "m": 5,
+  "d": [],
+  "a": [
+   "La Jauría"
+  ],
+  "slug": "sakkar",
+  "retrato": "retratos/sakkar.jpg"
+ },
+ {
+  "n": "Eris",
+  "p": "Saebal",
+  "r": "Humano",
+  "s": "Femenino",
+  "k": "Héroe",
+  "v": 10,
+  "m": 4,
+  "d": [
+   "rojo",
+   "rojo"
+  ],
+  "a": [
+   "Amaroth"
+  ],
+  "slug": "eris",
+  "retrato": "retratos/eris.jpg"
+ },
+ {
+  "n": "Mae",
+  "p": "Saebal",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [
+   "Amaroth"
+  ],
+  "slug": "mae",
+  "retrato": "retratos/mae.jpg"
+ },
+ {
+  "n": "Sseset",
+  "p": "Siphias",
+  "r": "Ssilvaris",
+  "s": "Femenino",
+  "k": "Héroe",
+  "v": 10,
+  "m": 4,
+  "d": [
+   "verde",
+   "amarillo",
+   "rojo"
+  ],
+  "a": [
+   "Silmaritas"
+  ],
+  "slug": "sseset",
+  "retrato": "retratos/sseset.jpg"
+ },
+ {
+  "n": "Kesshoth",
+  "p": "Siphias",
+  "r": "Ssilvaris",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 14,
+  "m": 3,
+  "d": [
+   "verde",
+   "rojo",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "kesshoth",
+  "retrato": "retratos/kesshoth.jpg"
+ },
+ {
+  "n": "Gorthak",
+  "p": "Sountor",
+  "r": "Tulgur",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 1,
+  "m": 5,
+  "d": [],
+  "a": [
+   "Silmaritas"
+  ],
+  "slug": "gorthak",
+  "retrato": "retratos/gorthak.jpg"
+ },
+ {
+  "n": "Jinete Tulgur",
+  "p": "Sountor",
+  "r": "Tulgur",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 1,
+  "m": 5,
+  "d": [],
+  "a": [],
+  "slug": "jinete-tulgur",
+  "retrato": "retratos/jinete-tulgur.jpg"
+ },
+ {
+  "n": "Alia",
+  "p": "Theris",
+  "r": "Humano",
+  "s": "Femenino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "alia",
+  "retrato": "retratos/alia.jpg"
+ },
+ {
+  "n": "Turia",
+  "p": "Theris",
+  "r": "Humano",
+  "s": "Femenino",
+  "k": "Héroe",
+  "v": 11,
+  "m": 5,
+  "d": [
+   "verde",
+   "amarillo",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "turia",
+  "retrato": "retratos/turia.jpg"
+ },
+ {
+  "n": "Ilnadir",
+  "p": "Thuay",
+  "r": "Yll",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 15,
+  "m": 6,
+  "d": [],
+  "a": [
+   "Amaroth"
+  ],
+  "slug": "ilnadir",
+  "retrato": "retratos/ilnadir.jpg"
+ },
+ {
+  "n": "Veelirean",
+  "p": "Thuay",
+  "r": "Yll",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [
+   "La Jauría"
+  ],
+  "slug": "veelirean",
+  "retrato": "retratos/veelirean.jpg"
+ },
+ {
+  "n": "Kurt",
+  "p": "Trei",
+  "r": "Anvur",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [
+   "Amaroth"
+  ],
+  "slug": "kurt",
+  "retrato": "retratos/kurt.jpg"
+ },
+ {
+  "n": "Kyle",
+  "p": "Trei",
+  "r": "Anvur",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [
+   "Amaroth"
+  ],
+  "slug": "kyle",
+  "retrato": "retratos/kyle.jpg"
+ },
+ {
+  "n": "Elkorn",
+  "p": "Tundenor",
+  "r": "Duregar",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 10,
+  "m": 4,
+  "d": [
+   "verde",
+   "verde",
+   "rojo"
+  ],
+  "a": [
+   "Silmaritas"
+  ],
+  "slug": "elkorn",
+  "retrato": "retratos/elkorn.jpg"
+ },
+ {
+  "n": "Mallor",
+  "p": "Tundenor",
+  "r": "Duregar",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 11,
+  "m": 4,
+  "d": [
+   "rojo",
+   "rojo"
+  ],
+  "a": [],
+  "slug": "mallor",
+  "retrato": "retratos/mallor.jpg"
+ },
+ {
+  "n": "Barbagris",
+  "p": "Ygoran",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 12,
+  "m": 5,
+  "d": [
+   "verde",
+   "verde",
+   "amarillo"
+  ],
+  "a": [],
+  "slug": "barbagris",
+  "retrato": "retratos/barbagris.jpg"
+ },
+ {
+  "n": "Kraken",
+  "p": "Ygoran",
+  "r": "Humano",
+  "s": "Masculino",
+  "k": "Héroe",
+  "v": 11,
+  "m": 4,
+  "d": [
+   "amarillo",
+   "amarillo"
+  ],
+  "a": [],
+  "slug": "kraken",
+  "retrato": "retratos/kraken.jpg"
+ }
+]

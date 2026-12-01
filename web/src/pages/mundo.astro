@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { silmaritas } from '../lib/silmaritas';
+import { silmaritas, retratoSilmarita, anclaSilmarita } from '../lib/silmaritas';
 import { fichas } from '../lib/datos';
-const retratos = silmaritas.filter((s) => s.retrato);
+const retratos = silmaritas.filter((s) => s.retrato || s.generado);
 const secciones = [
   ['/', 'Mapa', 'El atlas a lápiz por capas: terreno, ríos, Zonas Extasiadas, Arterias y la ficha de cada región.'],
   ['/silmaritas', 'Silmaritas', 'Dioses encarnados que caminan entre los mortales, con sus retratos.'],
@@ -30,8 +30,8 @@ const secciones = [
     <h2>Silmaritas</h2>
     <div class="retratos">
       {retratos.map((s) => (
-        <a href={`/silmaritas#${s.retrato}`}>
-          <img src={`/vaugar/silmaritas/${s.retrato}.jpg`} alt={`${s.nombre}, ${s.titulo}`} width="512" height="768" loading="lazy" />
+        <a href={`/silmaritas#${anclaSilmarita(s)}`}>
+          <img src={retratoSilmarita(s)!} alt={`${s.nombre}, ${s.titulo}`} width="512" height="768" loading="lazy" />
           <span>{s.nombre}</span>
         </a>
       ))}

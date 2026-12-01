@@ -38,7 +38,7 @@ Términos propios del mundo. Orden alfabético. Para cada entrada, referencia al
 ## E
 
 - **Eldara** — élite militar de Coria. Eris es comandante. Se coordinan mediante Nexalita, entrenamiento, señales y voz. Los tatuajes de manos y antebrazos descritos pertenecen a Eris y Muoro; no son comunes a todo el cuerpo (Marcos, 2026-09-08).
-- **Elkorn** — Silmarita de la Caza, albino, en Túnderor. Amenaza Deengar.
+- **Elkorn** — Silmarita de la Caza, albino, en Túnderor. **Ojos rojos** (Marcos, 2026-12-01). Amenaza Deengar.
 - **Enorian** — antigua unificación imperial onírica (lore histórico).
 - **Erion** — niño humano, ~10 años, único Mirisar nacido con el puente abierto al Poisé. Tutelado por Lirae en la Sandrie. Controla las seis formas naturalmente. Rubio, ojos azul profundo cristalino (azul de nacimiento, distinto del azul Haiz saturado). Ver `canon/personajes/nino-prodigio.md`.
 

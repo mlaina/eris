@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { conNombre, type FiguraConNombre } from '../../lib/figuras';
+import { retratoFigura, fichas, slug as slugR } from '../../lib/datos';
+export function getStaticPaths() {
+  return conNombre.filter((x) => !x.ficha).map((x) => ({ params: { slug: x.slug }, props: { x } }));
+}
+const { x } = Astro.props as { x: FiguraConNombre };
+const region = fichas.find((f) => f.nombre === x.region);
+const DADOS: Record<string, string> = { verde: '#4f7a3f', azul: '#2f5f80', amarillo: '#b8922a', rojo: '#8c2f22' };
+---
+<Base titulo={x.n}>
+  <p class="eyebrow"><a href="/personajes">Personajes</a> · figura de Aniradle</p>
+  <div class="ficha">
+    <div class="texto">
+      <h1>{x.n}</h1>
+      <dl>
+        <dt>Región</dt><dd>{region ? <a href={`/regiones/${slugR(region.nombre)}`}>{region.nombre}</a> : x.region}</dd>
+        <dt>Raza</dt><dd>{x.r}</dd>
+        <dt>Sexo</dt><dd>{x.s}</dd>
+        <dt>Tipo</dt><dd>{x.k}</dd>
+        {x.a.length > 0 && <><dt>Afiliación</dt><dd>{x.a.join(', ')}</dd></>}
+        <dt>Velocidad</dt><dd>{x.v}</dd>
+        {x.d.length > 0 && <><dt>Dados</dt><dd class="dados">{x.d.map((c: string) => <span style={`background:${DADOS[c] ?? '#6f6a62'}`} title={c}></span>)}</dd></>}
+      </dl>
+      {x.canon && (<section><h2>En el canon</h2><p>{x.canon}</p><p class="nota">De <code>canon/glosario.md</code>.</p></section>)}
+      {x.otras && (<section><h2>En fuentes antiguas</h2><p>{x.otras}</p><p class="nota">No validado.</p></section>)}
+      {!x.canon && !x.otras && <p class="nota">El canon todavía no dice nada de {x.n}.</p>}
+      <p class="nota">Retrato y datos del juego Aniradle, de Javo. No son canon.</p>
+    </div>
+    <img class="retrato" src={retratoFigura(x)} alt={`Retrato de ${x.n}`} width="160" height="160" />
+  </div>
+</Base>
+<style>
+  .ficha { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: start; }
+  .retrato { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 6px 24px rgba(61, 58, 53, .18); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 18px 0; font-size: 18px; }
+  dt { font-family: var(--display); color: var(--grafito-suave); letter-spacing: .06em; }
+  dd { margin: 0; }
+  .dados { display: flex; gap: 6px; align-items: center; }
+  .dados span { width: 16px; height: 16px; border-radius: 3px; display: inline-block; }
+  section p { max-width: 68ch; }
+  @media (max-width: 700px) { .ficha { grid-template-columns: 1fr; } .retrato { max-width: 220px; order: -1; } }
+</style>

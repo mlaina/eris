@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getEntry, render } from 'astro:content';
-import { silmaritas, sinIdentificar } from '../lib/silmaritas';
+import { silmaritas, sinIdentificar, retratoSilmarita, anclaSilmarita } from '../lib/silmaritas';
 import { fichaPorSlug } from '../lib/datos';
 const doc = await getEntry('sistemas', 'silmaritas');
 const { Content } = doc ? await render(doc) : { Content: null };
@@ -13,9 +13,9 @@ const { Content } = doc ? await render(doc) : { Content: null };
 
   <section class="lista">
     {silmaritas.map((s) => (
-      <article class="silm" id={s.retrato ?? s.nombre.toLowerCase()}>
-        {s.retrato
-          ? <img src={`/vaugar/silmaritas/${s.retrato}.jpg`} alt={`Retrato de ${s.nombre}`} width="512" height="768" loading="lazy" />
+      <article class="silm" id={anclaSilmarita(s)}>
+        {retratoSilmarita(s)
+          ? <img class:list={{ pequeno: !s.retrato && !s.generado }} src={retratoSilmarita(s)} alt={`Retrato de ${s.nombre}`} width="512" height="768" loading="lazy" />
           : <div class="sin-retrato" aria-hidden="true"><img src="/simbolos/aniradnam.svg" alt="" /></div>}
         <div class="cuerpo">
           <p class="eyebrow">{s.titulo}</p>
@@ -46,13 +46,14 @@ const { Content } = doc ? await render(doc) : { Content: null };
     <p class="eyebrow">canon/sistemas/silmaritas.md</p>
     {Content && <Content />}
   </section>
-  <p class="nota">Los retratos son imágenes de referencia de vaugar (2022), no ilustraciones canónicas.</p>
+  <p class="nota">Los retratos son imágenes de referencia de vaugar (2022). Los de Sesset, Elkorn y Zear se generaron para esta web (Replicate, a partir de los de vaugar, Aniradle y el canon). No son ilustraciones canónicas.</p>
 </Base>
 <style>
   .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 28px; margin-top: 30px; }
   .silm { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: start; scroll-margin-top: 90px; }
   .silm > img, .sin-retrato { width: 170px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; }
   .sin-retrato { border: 1px dashed var(--linea); display: grid; place-items: center; }
+  .silm > img.pequeno { image-rendering: auto; filter: saturate(.9); }
   .sin-retrato img { width: 56px; opacity: .25; }
   .silm h2 { margin: 2px 0 6px; }
   .silm p { margin: 0 0 10px; font-size: 17px; }

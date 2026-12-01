@@ -75,7 +75,7 @@ Ordenadas de mayor a menor superficie. "Color" es el que se ve en `mapa.png`. "V
 | **Fireon** | Centro-sur, entre Kovax, Nurn y Siphias | Morado | Deengar, Kovax, Nurn, Siphias, Olok-Tei |
 | **Dúrdurein** | Centro-oeste, franja norte-sur entre Geoda y Deengar | Burdeos | Thuay, Geoda, Kovax, Deengar, Sacrio, Ygoran, Caedras |
 | **Sountor** | Suroeste | Rojo teja | Neidimia, Geoda (pieza suroeste), Kaurün, Itsu, Daarigath, Caedras |
-| **Caedras** | Suroeste interior | Gris oliva | Dúrdurein, Deengar, Kovax, Olok-Tei, Asnare, Ygoran, Sacrio, Neidimia, Kaurün, Sountor |
+| **Caedras** | Suroeste interior, **al sur de Dúrdurein** (confirmado) | Gris oliva | Dúrdurein, Deengar, Kovax, Olok-Tei, Asnare, Ygoran, Sacrio, Neidimia, Kaurün, Sountor |
 | **Neidimia** | Costa suroeste, con islas | Azul medio | Kelios, Geoda, Kaurün, Sountor, Asnare, Caedras |
 | **Kelios** | Costa oeste, archipiélago | Azul intenso | Thuay, Saébal, Neidimia, Geoda |
 | **Deengar** | Centro-sur interior | Verde bosque | Kovax, Fireon, Klivian, Dúrdurein, Olok-Tei, Sacrio, Caedras |
@@ -115,7 +115,7 @@ Pendiente de Marcos: decidir si manda el mapa o la wiki en cada contradicción. 
 
 ## Vecindades deducidas de la wiki
 
-- ~~**Dúrdurein** limita con **Caedras** al norte y **Kaurün** al sur~~ → en el mapa, Caedras está al **sur** de Dúrdurein y Kaurün no lo toca.
+- ~~**Dúrdurein** limita con **Caedras** al norte y **Kaurün** al sur~~ → **Confirmado por Marcos (2026-12-01): Caedras está al sur de Dúrdurein**, como en el mapa. Kaurün no toca Dúrdurein.
 - **Ochoas** al norte de Theris (el mapa no los nombra; Aret ocupa la punta norte).
 - **Saébal** pequeño y costero ✓ (pero en el oeste, no en el sur).
 - **Vail** se asienta en una **isla al norte de Saébal**.

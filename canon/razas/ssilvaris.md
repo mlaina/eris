@@ -2,6 +2,11 @@
 
 **Raza reptiliana matriarcal.** Agresiva, escamosa, guerrera. Amenaza geopolítica mayor.
 
+## Aspecto (Marcos, 2026-12-01)
+
+- Cabeza de reptil con **hocico largo y ganchudo, casi en pico**, y una **cresta de púas** que va hacia atrás; cuello de escamas en crestas. Referencia de forma (no de color): `draft/referencias-marcos/ssilvaris-referencia-raza.png`.
+- Sesset, su Silmarita, tiene escamas casi negras con reflejos verdes y turquesa y ojos ámbar (retrato en `ilustraciones/silmaritas/sesset.jpg`).
+
 ## Rasgos físicos
 
 - **Hombres-lagarto** — escamas, anatomía claramente no-humana.
