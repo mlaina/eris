@@ -229,11 +229,12 @@ const capasUI = [
   .panel :global(.galeria) { columns: 2 150px; column-gap: 8px; margin-bottom: 8px; }
   .panel :global(.galeria a) { margin-bottom: 8px; break-inside: avoid; }
   .panel :global(.galeria img) { width: 100%; height: auto; display: block; }
-  .mosaico-regiones { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 10px 0; }
-  .mosaico-regiones button { position: relative; padding: 0; border: 1px solid var(--linea); border-radius: 3px; overflow: hidden; cursor: pointer; background: var(--papel); aspect-ratio: 4 / 5; }
-  .mosaico-regiones img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.3); transition: filter .2s, transform .3s; }
-  .mosaico-regiones button:hover img { filter: none; transform: scale(1.04); }
-  .mosaico-regiones span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font: 15px var(--display); letter-spacing: .08em; color: var(--rojo); background: linear-gradient(to bottom, transparent, var(--papel) 70%); text-align: left; }
+  .mosaico-regiones { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 18px 12px; margin: 12px 0; }
+  .mosaico-regiones button { display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; text-align: center; }
+  .mosaico-regiones img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 3px; filter: grayscale(.3); transition: filter .2s, transform .3s; }
+  .mosaico-regiones button:hover img { filter: none; transform: translateY(-2px); }
+  .mosaico-regiones span { font: 15px var(--display); letter-spacing: .12em; color: var(--grafito); border-top: 1px solid var(--linea); padding-top: 5px; }
+  .mosaico-regiones button:hover span { color: var(--rojo); border-top-color: var(--rojo); }
   @media (prefers-reduced-motion: reduce) { .mosaico-regiones img { transition: none; } }
   @media (prefers-reduced-motion: reduce) { .mapa :global(.reg) { transition: none; } }
 </style>
