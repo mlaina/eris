@@ -37,7 +37,7 @@ const pie = `${f.nombre}: Wiki Estados Anira`;
     </div>
   </header>
 
-  <div class:list={['cuerpo', { 'con-imagenes': wiki.length > 0 }]}>
+  <div class:list={['cuerpo', { 'con-imagenes': wiki.length > 0 || vaugar }]}>
     <div class="texto prosa">
       <p class="lead">{f.lead}</p>
       {f.aviso && <p class="aviso">{f.aviso} Pendiente de decidir cuál manda.</p>}
@@ -67,14 +67,24 @@ const pie = `${f.nombre}: Wiki Estados Anira`;
         </section>
       )}
     </div>
-    {wiki.length > 0 && (
+    {(wiki.length > 0 || vaugar) && (
       <aside class="imagenes" aria-label={`Imágenes de ${f.nombre}`}>
-        <p class="eyebrow">Imágenes de la wiki</p>
-        <div class="mosaico">
-          {wiki.map((im, i) => (
-            <a href={im.src} data-visor="region" data-pie={pie}><img src={im.src} width={im.w} height={im.h} loading="lazy" alt={`${f.nombre}, imagen ${i + 1} de la wiki`} /></a>
-          ))}
-        </div>
+        {wiki.length > 0 && (
+          <>
+            <p class="eyebrow">Imágenes de la wiki</p>
+            <div class="mosaico">
+              {wiki.map((im, i) => (
+                <a href={im.src} data-visor="region" data-pie={pie}><img src={im.src} width={im.w} height={im.h} loading="lazy" alt={`${f.nombre}, imagen ${i + 1} de la wiki`} /></a>
+              ))}
+            </div>
+          </>
+        )}
+        {vaugar && (
+          <figure class="vaugar">
+            <a href={vaugar} data-visor="region" data-pie={`${f.nombre}: referencia de vaugar (2022)`}><img src={vaugar} alt={`Imagen de referencia de ${f.nombre}`} loading="lazy" /></a>
+            <figcaption class="nota">Referencia de vaugar (2022), no canon.</figcaption>
+          </figure>
+        )}
       </aside>
     )}
   </div>
@@ -100,6 +110,10 @@ const pie = `${f.nombre}: Wiki Estados Anira`;
   .ze { color: var(--violeta); font-weight: 500; }
   .imagenes { min-width: 0; }
   .mosaico { columns: 2 200px; column-gap: 12px; }
+  .vaugar { margin: 8px 0 0; }
+  .vaugar a { display: block; border-radius: 3px; overflow: hidden; }
+  .vaugar img { width: 100%; height: auto; display: block; transition: transform .3s; }
+  .vaugar a:hover img { transform: scale(1.02); }
   .mosaico a { display: block; margin-bottom: 12px; break-inside: avoid; border-radius: 3px; overflow: hidden; }
   .mosaico img { width: 100%; height: auto; display: block; transition: transform .3s; }
   .mosaico a:hover img { transform: scale(1.03); }
