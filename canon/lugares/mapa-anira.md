@@ -2,19 +2,22 @@
 
 **Archivo fuente**: `mapa.svg` en la raíz del proyecto (Inkscape, viewBox 10000x6000).
 **Render**: `canon/lugares/mapa.png` (2500 px ancho, fondo oscuro).
+**Render con nombres**: `canon/lugares/mapa-nombres.png` (recorte del continente, nombres dibujados desde el SVG).
 
-El mapa no tiene etiquetas textuales: está formado por regiones de color. Esta ficha identifica las regiones mediante la wiki, el canon narrativo y la lógica geopolítica.
+El PNG no lleva texto, pero **el SVG sí nombra las regiones**: cada una es un trazado con id `<nombre>Resaltado` (p. ej. `coriaResaltado`, `deengarResaltado`) en la capa `resaltado`, y hay una capa `politico` con algunas más (`coriaPolitico`, `fireonPolitico`…). Las posiciones de esta ficha salen de esos ids (comprobado el 2026-11-26); ya no son hipótesis por color.
 
 ## Descripción general del continente
 
 - **Continente central / oeste de Aniradnam** — escenario de la novela.
 - Forma vertical, eje norte-sur. Norte arriba, sur abajo.
-- Costa oeste (izquierda del mapa) con un **archipiélago/islas** en azul intenso — probablemente **Kelios** con **Indra**.
+- Costa oeste (izquierda del mapa) con un **archipiélago/islas** en azul intenso: **Kelios** (confirmado por el SVG).
 - Costa este (derecha del mapa) con regiones grandes.
 - **Subcontinente blanco al sur**, separado por mar (negro) — probablemente zona helada / antártica / frontera austral del mundo conocido.
 - El **mar abierto** se representa en negro; el interior del continente con colores de paleta amplia (30+ tonos).
 
-## Ubicaciones confirmadas por la wiki
+## Lo que dice la wiki (texto, no mapa)
+
+Ubicaciones tal como las describe la wiki. Donde chocan con el SVG, ver *Contradicciones wiki ↔ mapa*.
 
 ### Norte y noreste
 
@@ -55,28 +58,53 @@ El mapa no tiene etiquetas textuales: está formado por regiones de color. Esta 
 - **Klivian**: Moruntyr, piel gris, Tyr azul, dragón Dulon.
 - **Kaurün**: ciudad al pie de montañas, abastecida por Moruntyr con sabia azul (Tyr).
 
-## Correspondencia con el mapa visual (hipótesis)
+## Regiones del mapa (fuente: ids de `mapa.svg`)
 
-Leyendo colores de norte a sur:
+Ordenadas de mayor a menor superficie. "Color" es el que se ve en `mapa.png`. "Vecinos" son las regiones del SVG con las que comparte frontera (cálculo automático; con regiones de varias piezas puede incluir algún contacto por islas).
 
-| Zona en mapa | Color predominante | Hipótesis |
-|---|---|---|
-| Punta norte (arriba) | Verde azulado oscuro | Ochoas / Aret norte |
-| Noroeste | Marrón claro | Theris o Aret |
-| Norte-centro | Verde claro ancho | Coria (dominante, noreste) |
-| Oeste archipiélago | Azul intenso | **Kelios / Indra** |
-| Centro-oeste | Rojo oscuro/burdeos | Nurn o Thuay |
-| Centro | Cian/turquesa | ¿Nurn central? |
-| Centro-este grande | Rojo | Imperio Nurn |
-| Centro-sur oeste | Ocre/gris oliva | Itsu (desierto) |
-| Centro-sur | Morado oscuro | Geoda |
-| Centro-sur este | Verde azulado | ¿Deengar / Ssilvaris? |
-| Suroeste | Verde claro | Liga Kovax |
-| Sur | Naranja | Fireon |
-| Sur-sur | Rojo burdeos | Saébal / Neidimia |
-| Subcontinente blanco | Blanco | Zona austral/Untor/frontera helada |
+| Región | Posición | Color en mapa.png | Vecinos |
+|---|---|---|---|
+| **Imperio Nurn** | Centro-este, la mayor región | Rojo | Coria, Liga Kovax, Fireon, Siphias |
+| **Coria** | Noreste | Verde grisáceo | Geoda, Liga Kovax, Nurn, Theris, Túnderor |
+| **Liga Kovax** | Centro, con un lago interior al este: es el **lago blanco** (Marcos, 2026-12-01) | Cian | Coria, Geoda, Nurn, Fireon, Deengar, Dúrdurein, Sacrio, Caedras |
+| **Geoda** | Franja ancha del centro-norte, de costa oeste a Coria; **más una pieza separada al suroeste** (posible Baja Geoda) | Verde claro | Theris, Trei, Coria, Kovax, Dúrdurein, Thuay, Kelios; la pieza suroeste toca Neidimia, Kaurün y Sountor |
+| **Theris** | Norte-oeste, bajo Aret | Marrón claro | Aret, Túnderor, Coria, Geoda, Trei |
+| **Itsu** | Sur, gran región que linda con la tierra blanca austral | Naranja | Sountor, Daarigath, Siphias |
+| **Siphias** | Sureste | Verde agua | Itsu, Nurn, Fireon |
+| **Aret** | Punta norte | Verde azulado oscuro | Theris, Túnderor |
+| **Fireon** | Centro-sur, entre Kovax, Nurn y Siphias | Morado | Deengar, Kovax, Nurn, Siphias, Olok-Tei |
+| **Dúrdurein** | Centro-oeste, franja norte-sur entre Geoda y Deengar | Burdeos | Thuay, Geoda, Kovax, Deengar, Sacrio, Ygoran, Caedras |
+| **Sountor** | Suroeste | Rojo teja | Neidimia, Geoda (pieza suroeste), Kaurün, Itsu, Daarigath, Caedras |
+| **Caedras** | Suroeste interior | Gris oliva | Dúrdurein, Deengar, Kovax, Olok-Tei, Asnare, Ygoran, Sacrio, Neidimia, Kaurün, Sountor |
+| **Neidimia** | Costa suroeste, con islas | Azul medio | Kelios, Geoda, Kaurün, Sountor, Asnare, Caedras |
+| **Kelios** | Costa oeste, archipiélago | Azul intenso | Thuay, Saébal, Neidimia, Geoda |
+| **Deengar** | Centro-sur interior | Verde bosque | Kovax, Fireon, Klivian, Dúrdurein, Olok-Tei, Sacrio, Caedras |
+| **Kaurün** | Suroeste | Verde pizarra | Neidimia, Geoda (pieza suroeste), Sountor, Caedras |
+| **Thuay** | Costa oeste, junto a Kelios | Malva | Kelios, Geoda, Dúrdurein, Sacrio |
+| **Túnderor** | Norte, entre Aret, Theris y Coria | Granate oscuro | Coria, Theris, Aret |
+| **Olok-Tei** | Sur interior, entre Deengar, Caedras y Fireon | Gris oscuro | Deengar, Fireon, Caedras |
+| **Asnare** | Costa suroeste | Violeta | Neidimia, Ygoran, Caedras |
+| **Sacrio** | Costa oeste, bajo Thuay | Melocotón | Thuay, Dúrdurein, Kovax, Ygoran, Deengar, Caedras |
+| **Daarigath** | Sur-suroeste, pequeña | Rosa viejo | Sountor, Itsu |
+| **Trei** | Norte, enclave entre Theris y Geoda | Morado oscuro | Geoda, Theris |
+| **Ygoran** | Costa centro-oeste, franja estrecha | Morado muy oscuro | Dúrdurein, Asnare, Sacrio, Caedras |
+| **Saébal** | Costa oeste, frente a Kelios | Gris verdoso | Kelios |
+| **Klivian** | Dentro de Deengar, como un lago | Azul oscuro | Deengar |
 
-⚠️ **Precaución**: las correspondencias visuales son **hipótesis**. Sin etiquetas explícitas no hay forma de verificar. Cuando Marcos confirme una o varias, se actualiza.
+**Formas sin nombre en el SVG**: la pieza rosada junto a Kelios, la franja azul marino al sur de Caedras, la región azul de la costa sur bajo Sountor, la pequeña pieza verde y roja al oeste de Sountor, la franja cian bajo Coria (probablemente parte de Kovax) y el **subcontinente blanco** del sur.
+
+**Nombres del canon que no están en el SVG**: Zenit, Turtei, Taorun, Valdara, Úntor, Ochoas, Anfiros, Amaroth (ciudad).
+
+## Contradicciones wiki ↔ mapa
+
+- **Saébal**: la wiki la pone "al sur"; en el mapa es una franja costera del oeste, frente a Kelios. Afecta a "Vail se asienta en una isla al norte de Saébal".
+- **Túnderor**: la wiki la agrupa en el este/sureste; en el mapa está en el norte, entre Aret, Theris y Coria.
+- **Dúrdurein, Caedras, Kaurün, Klivian, Deengar**: la wiki los agrupa en el este/sureste; en el mapa están en el centro y el suroeste. Klivian es una región pequeña dentro de Deengar.
+- **Liga Kovax**: la wiki la sitúa en el sur/suroeste; en el mapa ocupa el centro, entre Geoda, Coria y Nurn.
+- **Itsu**: la wiki dice "desierto en el interior"; en el mapa es la gran región del sur, en contacto con la tierra blanca austral.
+- Coinciden: Coria (noreste), Aret (norte), Theris (con montañas al sur hacia Geoda y Trei), Kelios y Thuay (costa oeste, juntas), Ygoran y Sacrio (costa oeste, vecinas), Neidimia (suroeste), Nurn (centro-este), Siphias (sureste, vecina de Fireon).
+
+Pendiente de Marcos: decidir si manda el mapa o la wiki en cada contradicción. Hasta entonces, para escenas de geografía concreta, el mapa (`mapa.svg`) es la referencia visual y la wiki la narrativa.
 
 ## Rutas de Arteria conocidas
 
@@ -87,14 +115,14 @@ Leyendo colores de norte a sur:
 
 ## Vecindades deducidas de la wiki
 
-- **Dúrdurein** limita con **Caedras** al norte y **Kaurün** al sur.
-- **Ochoas** al norte de Theris.
-- **Saébal** pequeño, costero.
+- ~~**Dúrdurein** limita con **Caedras** al norte y **Kaurün** al sur~~ → en el mapa, Caedras está al **sur** de Dúrdurein y Kaurün no lo toca.
+- **Ochoas** al norte de Theris (el mapa no los nombra; Aret ocupa la punta norte).
+- **Saébal** pequeño y costero ✓ (pero en el oeste, no en el sur).
 - **Vail** se asienta en una **isla al norte de Saébal**.
-- **Theris** tiene montañas al sur hacia Geoda y Anvur.
-- **Trei** (Anvur): con acceso hacia el sur por montañas.
-- **Geoda** y **Coria**: alianza sólida, probablemente vecinos o cercanas.
-- **Kelios** ↔ **Thuay**: costas próximas (el prólogo asume travesía rápida en barco).
+- **Theris** tiene montañas al sur hacia Geoda y Anvur ✓ (Trei, de los Anvur, es un enclave entre Theris y Geoda).
+- **Trei** (Anvur): con acceso hacia el sur por montañas ✓.
+- **Geoda** y **Coria**: vecinas ✓ (frontera directa en el mapa).
+- **Kelios** ↔ **Thuay**: costas próximas ✓ (vecinas en el mapa).
 
 ## Pendiente de confirmar
 
@@ -102,6 +130,8 @@ Leyendo colores de norte a sur:
 - Ubicación de **Lorin**, **Norel**, **Orio**, **Kiral Ree**: todos dentro de Elis.
 - Ubicación de **La Grieta** en el mapa (cascadas en la fractura del planeta — borde occidental u oriental dependiendo del mapa). Ubicación de **Taorun** (archipiélago cerca de la Grieta).
 - Posición del **Mar Menor** usado en la Arteria Thuay–Kovax.
+- Qué son las **formas sin nombre** del SVG (ver *Regiones del mapa*) y si la pieza suroeste de Geoda es **Baja Geoda**.
+- Cuál manda en cada **contradicción wiki ↔ mapa**.
 - Qué subcontinente blanco es al sur (¿Untor/luna negra cayó allí? ¿zona polar? ¿continente austral?).
 
 Marcos puede ir confirmando a medida que se mencione cada lugar en la narrativa.
