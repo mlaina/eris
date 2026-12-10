@@ -42,7 +42,7 @@ Había dos salas. La de delante, dos mesas pequeñas. Un cliente solo terminaba 
 
 Un hombre salió por esa puerta con un trapo al hombro.
 
-Humano de unos cuarenta años, complexión media, manos grandes, una cicatriz fina atravesándole la ceja izquierda. Vestía blanco — no el blanco inmaculado del Larien, sino el blanco gastado de quien pasa doce horas al día sobre una cocina. Las manos, en cambio, impecables.
+Humano joven, de unos treinta años, complexión media, manos grandes, una cicatriz fina atravesándole la ceja izquierda. Vestía blanco — no el blanco inmaculado del Larien, sino el blanco gastado de quien pasa doce horas al día sobre una cocina. Las manos, en cambio, impecables.
 
 La miró una vez.
 

@@ -7,6 +7,7 @@
 - **Cuatro brazos** — anatomía distintiva, brazos superiores más largos o más fuertes, pares complementarios.
 - **Altura**: ~2.20 m.
 - Cuerpo robusto adaptado a combate y trabajo pesado.
+- Referencias de forma (Marcos, 2026-12-10), sin cerrar: cuerpo macizo de piel curtida gris-beige y sin vello en `draft/referencias-marcos/anvur/cuerpo-1.jpg` y `cuerpo-2.jpg`; cabeza no humana inspirada en `cabeza.jpg` (Trei). Retrato preferido de Marcos: `ilustraciones/images/Kroma.webp` (cráneo calvo con tres marcas en la frente, ojos azul pálido hundidos, cara no humana pero expresiva, orejas finas en punta, piel agrietada como piedra; cuatro brazos).
 
 ## Cultura
 

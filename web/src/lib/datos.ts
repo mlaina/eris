@@ -1,5 +1,7 @@
 import fichasJson from '../../../draft/artifact-mapa-deengar/_fichas.json';
 import aniradleJson from '../../../draft/referencias-marcos/aniradle/personajes.json';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 export type Ficha = {
   nombre: string; pos: string; color: string; vecinos: string[]; lead: string; puntos: string[];
@@ -52,5 +54,7 @@ export const figuras = (aniradleJson as Figura[]).map((x) => ({ ...x, region: RE
 // la Eris de Aniradle es la versión antigua (otra persona): no se muestra como figura
 export const figurasDe = (f: Ficha) => figuras.filter((x) => x.region === f.nombre && x.slug !== 'eris');
 export const retratoFigura = (x: { slug: string }) => `/figuras/${x.slug}.jpg`;
+// retrato grande propio (web/public/retratos/<slug>.jpg) cuando lo hay; si no, null
+export const retratoGrande = (slug: string) => existsSync(resolve('public/retratos', `${slug}.jpg`)) ? `/retratos/${slug}.jpg` : null;
 // fichas de canon/personajes con retrato en Aniradle (Velerian aparece allí como «Veelirean»)
 export const FIGURA_DE_PERSONAJE: Record<string, string> = { theim: 'theim', maelor: 'maelor', girastar: 'girastar', velerian: 'veelirean' };

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Indice from '../../components/Indice.astro';
 import { conNombre, enlaceFigura } from '../../lib/figuras';
-import { retratoFigura } from '../../lib/datos';
+import { retratoFigura, retratoGrande } from '../../lib/datos';
 ---
 <Base titulo="Personajes">
   <h1>Personajes</h1>
@@ -12,13 +12,13 @@ import { retratoFigura } from '../../lib/datos';
   <p class="nota">Personajes con nombre propio del juego Aniradle, de Javo, con lo que dice de ellos el canon cuando lo hay. Retratos y datos del juego, no canon.</p>
   <ul class="figuras">
     {conNombre.map((x) => (
-      <li><a href={enlaceFigura(x)}><img src={retratoFigura(x)} alt="" width="160" height="160" loading="lazy" /><b>{x.n}</b><span>{x.region} · {x.r}</span></a></li>
+      <li><a href={enlaceFigura(x)}><img src={retratoGrande(x.slug) ?? retratoFigura(x)} alt="" width="160" height="160" loading="lazy" /><b>{x.n}</b><span>{x.region} · {x.r}</span></a></li>
     ))}
   </ul>
 <style>
   .figuras { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 18px; }
   .figuras a { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: var(--grafito); }
-  .figuras img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; filter: grayscale(.2); transition: filter .2s; }
+  .figuras img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 3px; filter: grayscale(.2); transition: filter .2s; }
   .figuras a:hover img { filter: none; }
   .figuras b { font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--rojo); letter-spacing: .04em; margin-top: 4px; }
   .figuras span { font-size: 14px; color: var(--grafito-suave); }

@@ -29,7 +29,7 @@
 
 ## Arma
 
-- **Gran espada curva / hoz de hueso**. Hoja larga y encorvada, lo suficiente como para que muchos la llamen *gran hoz*. Mango **fino y alargado** —permite reposar las dos manos sobre él— tallado en el hueso de una criatura desconocida, **lleno de vendas** y marcas de combates viejos (Marcos, 2026-12-10). Arma ceremonial/ritual además de funcional. Asociada al Silmarita de la Sangre (Tyrus). En tránsito la lleva colgada de la cadera derecha o cruzada al torso; en audiencia formal la apoya en el suelo como bastón delante de sí, las dos manos sobre el mango.
+- **Gran espada curva / hoz de hueso**, de corte tipo jopesh: mango largo y curvo, hoja que se abre en gancho al final. **Toda de hueso y enorme**: en un retrato de cintura arriba casi solo se ve el mango. Referencia de forma (Marcos, 2026-12-10): `draft/referencias-marcos/theim-hoz-referencia.png`. Hoja larga y encorvada, lo suficiente como para que muchos la llamen *gran hoz*. Mango **fino y alargado** —permite reposar las dos manos sobre él— tallado en el hueso de una criatura desconocida, **lleno de vendas** y marcas de combates viejos (Marcos, 2026-12-10). Arma ceremonial/ritual además de funcional. Asociada al Silmarita de la Sangre (Tyrus). En tránsito la lleva colgada de la cadera derecha o cruzada al torso; en audiencia formal la apoya en el suelo como bastón delante de sí, las dos manos sobre el mango.
 
 ## Función narrativa
 

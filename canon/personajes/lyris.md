@@ -21,7 +21,7 @@ Como todo Mirisar graduado (ver `canon/sistemas/mirisar.md`), **Lyris cruzó el 
 ## Rasgos físicos
 
 - Refinada, porte impecable.
-- **Ojos azulados**, brillo suave, activos cuando canaliza luz.
+- **Ojos azules brillantes** (Marcos, 2026-12-10), más todavía cuando canaliza luz.
 - **Dos pequeñas esferas de luz blanca** giran habitualmente en órbita a su alrededor cuando está en función ceremonial. Dejan estelas finas que se disuelven. Son su firma visible.
 
 ## Rasgos de carácter

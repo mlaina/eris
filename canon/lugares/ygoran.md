@@ -12,6 +12,14 @@
 - **Fuera del control político de Coria** — pero no libre: gobernada por facciones internas, contrabandistas, redes clandestinas.
 - **Libertad mayor, pero inestable** — la libertad no es paraíso.
 
+## Pesca de leviatanes (de la wiki original, Marcos 2026-12-10)
+
+- Ygoran vive de la pesca: **mayor exportador de pescado del mundo**, gracias a una Arteria cercana que lleva a la Liga Kovax y al Imperio Nurn. Región **muy rica** y, por eso mismo, con mucha piratería y criminalidad.
+- **Pescadores de leviatanes**: las grandes piezas, bestias gigantescas cazadas a kilómetros de la costa, se encadenan a **balizas hechas con semillas de Igies** (vainas verdes enormes que flotan). Desde la costa, **dos Zoocantes cedidos por los Úrenor** tiran de las cadenas largas y arrastran las piezas hasta tierra.
+- Las **espinas** de las grandes piezas las tallan y decoran los artesanos de Ygoran y se venden a Coria y al Imperio Nurn para exhibirlas en sus palacios.
+- Los Valagost de Ygoran llevan **marcas y tatuajes rojos** que los distinguen de los de Kelios y Táos. Conviven humanos, Valagost y Naggar; el gobierno y casi todos los capitanes son Valagost.
+- De Ygoran depende también **Apnio**, ciudad de trueque y contrabando dentro de un Igie hueco (tronco rojizo), con puerto y astillero.
+
 ## Rol político
 
 - Base de la resistencia liderada por **Nyree**.

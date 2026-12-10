@@ -11,6 +11,8 @@
 
 ## Rasgos
 
+- **Aspecto (cap 19)**: piel azul cenicienta; marcas rojas de Ygoran en el cuello y en el antebrazo izquierdo (dos espirales y una línea quebrada); pelo oscuro recogido con un cordón; túnica de tela gruesa azul marino, botas altas, dos dagas cruzadas en el cinturón y espada corta a la espalda.
+- **Guapa** (Marcos, 2026-12-10): belleza que no se cuida para nadie; la dureza está en la mirada, no en la cara.
 - Carismática, pragmática, dura.
 - Idealista con filo — no es una ingenua.
 - Sabe que su red es **insuficiente** contra Coria, pero es lo que hay.

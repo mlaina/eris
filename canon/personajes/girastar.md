@@ -28,6 +28,7 @@
 
 ## Apariencia
 
+- **Calvo** (Marcos, 2026-12-10).
 - **Armadura carmesí ajustada al cuerpo, que no es de metal** (vista por Marta). En la batalla de Kalí: armadura distinta a la del resto, más ceñida, **con pinturas rojas**; de **cuero ligero**.
 - Lucha **sin yelmo**.
 
