@@ -262,7 +262,7 @@ No le dio tiempo a decidir.
 
 Del fondo del corredor — la oscuridad ya casi completa del tercer piso al final del atardecer — salió Theim.
 
-Llevaba la hoz cruzada al torso. La túnica blanca sin mangas, los brazos tatuados a la vista. Los ojos rojos destellando un grado más de lo que Eris les había visto nunca.
+Llevaba la hoz cruzada al torso. La túnica negra sin mangas, los brazos tatuados a la vista. Los ojos rojos destellando un grado más de lo que Eris les había visto nunca.
 
 Detrás de Theim, una figura más.
 

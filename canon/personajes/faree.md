@@ -7,7 +7,7 @@
 - **Raza**: Naggar.
 - **Dinastía**: Numari.
 - **Edad**: más de mil años.
-- **Apariencia**: joven (efecto del tritón).
+- **Apariencia**: un hombre en plena madurez, de unos **45-50 años** a la vista (Marcos, 2026-12-10). Es efecto del tritón: sin él, la cara de un Naggar muy viejo (ver cap 13). Pelo completamente blanco sobre los hombros, complexión media, ni delgado ni corpulento, rasgos finos, orejas apuntadas discretas.
 - **Título**: Rey de Coria.
 - **Hermanos**: dos, ambos menores. Ninguno es Mano de Coria — cada uno gobierna un reino Numari independiente, hermanado a Coria por linaje pero soberano.
   - **Turtei Numari**, hermano mediano — rey de **Neidimia**, reino vecino independiente. Reside en Gistar (ciudad de las dos caras).

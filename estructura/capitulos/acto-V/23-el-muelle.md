@@ -70,7 +70,7 @@ Lentos. Por primera vez Eris los oyó.
 
 Se dio la vuelta despacio. *Tum tum.*
 
-Theim caminaba por el muelle desde el extremo este. Hoz cruzada al torso. Túnica blanca sin mangas. Brazos tatuados — las espirales del antebrazo izquierdo, las mismas que Eris había visto, ampliadas, en el suelo de la cámara del tritón debajo del palacio de Elis —. Pasos largos, sin prisa.
+Theim caminaba por el muelle desde el extremo este. Hoz cruzada al torso. Túnica negra sin mangas. Brazos tatuados — las espirales del antebrazo izquierdo, las mismas que Eris había visto, ampliadas, en el suelo de la cámara del tritón debajo del palacio de Elis —. Pasos largos, sin prisa.
 
 La sonrisa de loco. Igual que en el tejado.
 

@@ -10,7 +10,7 @@
 - **Orejas puntiagudas** (rasgo compartido con todas las razas élvicas: Yll, Valagost).
 - Apariencia humanoide refinada.
 - **Longevidad extrema** — siglos, incluso milenios (Faree supera los 1000 años).
-- Pueden **envejecer lentamente**, aunque Faree permanece joven gracias al tritón.
+- Pueden **envejecer lentamente**, aunque Faree se mantiene en la madurez (aparenta 45-50) gracias al tritón.
 - Presencia elegante, rasgos finos (por fijar detalles concretos durante escritura).
 
 ## Estética y combate

@@ -11,7 +11,7 @@
 ## Rasgos
 
 - Imponente, letal, severo.
-- **Desprende odio** como emanación del cuerpo — constante, independiente de la ocasión, un olor que no se va con la túnica blanca. El odio está siempre. La diferencia entre sus momentos no es si odia o no, sino si el odio tiene objeto concreto donde posarse.
+- **Desprende odio** como emanación del cuerpo — constante, independiente de la ocasión, un olor que la túnica negra no tapa. El odio está siempre. La diferencia entre sus momentos no es si odia o no, sino si el odio tiene objeto concreto donde posarse.
 - **Inmortal o casi inmortal**, y **aburrido por la inmortalidad**. Ha visto demasiado. Solo lo que requiere maestría lo despierta.
 - **Sádico brutal en la ejecución** — no verbalmente, no psicológicamente en el sentido de discursos: el sadismo está en el combate mismo, en la precisión gozada, en la muerte limpia. Disfruta el trabajo bien hecho en carne ajena.
 - **Perfeccionista del combate hasta el extremo**. Cuatro siglos de ajustarse. No le queda nada humano por aprender como guerrero.
@@ -21,15 +21,15 @@
 
 ## Apariencia
 
-- Cuerpo alto, musculatura densa.
-- **Túnica blanca sin mangas**, ceñida al torso y al talle — en otro cuerpo parecería vestimenta de templo; en Theim es armadura también.
+- **Estatura media**, no corpulento: cuerpo enjuto y **muy fibroso**, músculo seco y nervudo, venas marcadas, nada de volumen (Marcos, 2026-12-10).
+- **Túnica negra sin mangas** (Marcos, 2026-12-10; antes blanca), ceñida al torso y al talle — en otro cuerpo parecería luto; en Theim es armadura también.
 - **Brazos al descubierto**: cubiertos de cicatrices finas y gruesas del muñeco al hombro, mezcladas con **tatuajes del juramento** — símbolos en rojo apagado del pacto con Tyrus que ningún foráneo ha conseguido descifrar.
 - **Sin capa**.
 - Rostro marcado por una severa violencia contenida. Ojos intensos — cuando canaliza algo dentro, los iris le destellan con un **rojo leve**.
 
 ## Arma
 
-- **Gran espada curva / hoz de hueso**. Hoja larga y encorvada, lo suficiente como para que muchos la llamen *gran hoz*. Mango extenso —permite reposar las dos manos sobre él— tallado en el hueso de una criatura desconocida, cubierto de marcas y vendas de combates viejos. Arma ceremonial/ritual además de funcional. Asociada al Silmarita de la Sangre (Tyrus). En tránsito la lleva colgada de la cadera derecha o cruzada al torso; en audiencia formal la apoya en el suelo como bastón delante de sí, las dos manos sobre el mango.
+- **Gran espada curva / hoz de hueso**. Hoja larga y encorvada, lo suficiente como para que muchos la llamen *gran hoz*. Mango **fino y alargado** —permite reposar las dos manos sobre él— tallado en el hueso de una criatura desconocida, **lleno de vendas** y marcas de combates viejos (Marcos, 2026-12-10). Arma ceremonial/ritual además de funcional. Asociada al Silmarita de la Sangre (Tyrus). En tránsito la lleva colgada de la cadera derecha o cruzada al torso; en audiencia formal la apoya en el suelo como bastón delante de sí, las dos manos sobre el mango.
 
 ## Función narrativa
 

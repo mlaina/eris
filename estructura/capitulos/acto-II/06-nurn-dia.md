@@ -316,7 +316,7 @@ A esa hora era un mercado pequeño de oficios de coliseo: apostadores contando m
 
 Theim no se metió en el corredor. Salió a la plaza.
 
-Se plantó a cinco pasos de la puerta baja, de cara a ella. La hoz colgada al costado. La túnica blanca visible a la luz rasa del sol poniente. Los brazos tatuados al aire, a la vista del primer mirón que quisiera mirarlos.
+Se plantó a cinco pasos de la puerta baja, de cara a ella. La hoz colgada al costado. La túnica negra recortada contra la luz rasa del sol poniente. Los brazos tatuados al aire, a la vista del primer mirón que quisiera mirarlos.
 
 La gente lo reconoció en segundos. No todos — pocos Naggar llegaban a Nerath y menos Theim —, pero los suficientes. El nombre corrió por boca entre los apostadores. El silencio se organizó en un semicírculo de doce pasos alrededor de él. Los vendedores dejaron las bandejas. Los mozos se quedaron con el cuero a medio lavar.
 
@@ -336,7 +336,7 @@ Esperó. El silencio de la plaza se tensó al segundo. Theim se tomaba la palabr
 
 —Por fin. Alguien digno. El segundo al suelo en dos respiraciones. El tercero con la mano izquierda. Llevo siglos esperándote sin saber tu cara. Pelea conmigo.
 
-Lo dijo grave, seco, sin urgencia. La voz le llegó limpia hasta la segunda fila de apostadores, que era lo que Theim quería. El juramentado del rey de Coria — túnica blanca, brazos tatuados, hoz de hueso al costado — retando al campeón del coliseo delante de Nerath entera.
+Lo dijo grave, seco, sin urgencia. La voz le llegó limpia hasta la segunda fila de apostadores, que era lo que Theim quería. El juramentado del rey de Coria — túnica negra, brazos tatuados, hoz de hueso al costado — retando al campeón del coliseo delante de Nerath entera.
 
 Maelor no se detuvo al principio. A tres pasos, frenó. Un frenado mínimo, el de quien encuentra una piedra en el camino y calcula si la pisa o la esquiva.
 
@@ -432,7 +432,7 @@ Pensó primero en los tres hombres de la arena. No en cómo habían caído — e
 
 Pensó después en Theim.
 
-En los ojos rojos más abiertos que nunca, en las venas del antebrazo marcadas en relieve, en la gota de sangre por el dorso de la mano izquierda, en el odio limpio y frío con el que la había mirado a ella cuando no podía mirar al rey que había detrás. Theim desprendía odio siempre — era una emanación del cuerpo, independiente de la ocasión, un olor que no se iba con la túnica blanca —. El odio estaba. Había estado cuatro siglos. Lo distinto de hoy era que, por primera vez desde que Eris lo conocía, ese odio había encontrado un nombre donde posarse. Un objeto concreto. Un humano con una espada corta y una hoja oscura con veta clara. Theim había salido del coliseo con un nombre que antes no tenía.
+En los ojos rojos más abiertos que nunca, en las venas del antebrazo marcadas en relieve, en la gota de sangre por el dorso de la mano izquierda, en el odio limpio y frío con el que la había mirado a ella cuando no podía mirar al rey que había detrás. Theim desprendía odio siempre — era una emanación del cuerpo, independiente de la ocasión, un olor que la túnica negra no tapaba —. El odio estaba. Había estado cuatro siglos. Lo distinto de hoy era que, por primera vez desde que Eris lo conocía, ese odio había encontrado un nombre donde posarse. Un objeto concreto. Un humano con una espada corta y una hoja oscura con veta clara. Theim había salido del coliseo con un nombre que antes no tenía.
 
 Theim iba a buscarlo. No iba a buscarlo al día siguiente; era probable que no fuera a buscarlo ese mes. Pero Theim se había acordado del nombre y se lo había guardado. Eris sabía cómo funcionaba eso. Ella también se había guardado nombres alguna vez.
 

@@ -14,7 +14,7 @@
 
 ## Corte de Coria
 
-- [[faree]] — Rey de Coria, dinastía Numari. 1000+ años, joven por el tritón. Inteligencia seductora del poder.
+- [[faree]] — Rey de Coria, dinastía Numari. 1000+ años, aparenta 45-50 por el tritón. Inteligencia seductora del poder.
 - [[lyris]] — Mayordoma Real (**Kirala**). Mirisar lumínica retirada. 400+ años. Aliada ambigua.
 - [[manos-de-coria]] — Las 9 Manos: Eris, Lyris, Muoro, Lirae, Virim, Iralen, Telaia, Aluren, Daerin Numari.
 - [[elerian]] — Cocinero humano de [[../lugares/nurn|Nurn]]. Cocina emociones. Faree lo incorpora a palacio.
