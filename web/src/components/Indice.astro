@@ -13,6 +13,8 @@ const entradas = (await getCollection(coleccion))
   {entradas.map((e) => (<a class:list={['tarjeta', { 'con-retrato': e.retrato }]} href={`${base}/${e.id}`}>{e.retrato && <img src={e.retrato} alt="" loading="lazy" />}<b>{e.titulo || e.id}</b><span>{e.lead}</span></a>))}
 </div>
 <style>
+  .rejilla { align-items: start; }
   .con-retrato { padding-top: 0; overflow: hidden; }
-  .con-retrato img { margin: 0 -18px 8px; width: calc(100% + 36px); max-width: none; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+  /* el retrato entero, sin recortar */
+  .con-retrato img { margin: 0 -18px 8px; width: calc(100% + 36px); max-width: none; height: auto; display: block; }
 </style>
