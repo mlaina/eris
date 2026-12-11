@@ -5,13 +5,14 @@
 ## Identidad
 
 - **Raza**: humano.
+- **Amaroth**: uno de los **cuatro maestros** de Amaroth, con Rolnyr, Ceuril e Ilnadir (wiki de personajes; confirmado por Marcos, 2026-12-11). Ver [[../organizaciones]].
 - **Origen**: incierto (probablemente zona fronteriza del imperio Nurn).
 - **Apodo público**: *el Kretus* — por su ferocidad y su silencio animal en combate.
 - **Rasgo físico**: piel negra, rastas blancas largas atadas hacia atrás, altura **media humana** (no destaca por estatura; ocupa espacio por la manera de moverse).
 - **Ojos**: grises. Ocasionalmente, en combate o cuando la marca del Kretus se le activa, le destellan **violeta** un instante — el mismo violeta que tienen los Kretus cuando rastrean dentro de la cabeza de la presa.
 - **Rostro**: tranquilo. Violencia implícita en la mirada.
 - **Armadura**: placas segmentadas de metal negro (estilo gladiador), pectoral ceñido, pauldrones, faldón de cuero con tiras de metal. **En el pectoral, el símbolo del lobo grabado al relieve**: registro del Kretus al que mató, no trofeo.
-- **Armamento**: una sola **espada corta**, pero singular — hoja más corta que un antebrazo, gruesa, de metal oscuro con una veta clara corriendo por el lomo. Un arma que ningún herrero conocido sabría forjar; nadie sabe de dónde salió. Sin maza, sin escudo, sin capa. Todo lo resuelve con esa hoja.
+- **Armamento**: sin fijar (Marcos, 2026-12-11).
 
 ## Carácter
 
