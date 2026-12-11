@@ -56,6 +56,14 @@ export const figuras = (aniradleJson as Figura[]).map((x) => ({ ...x, region: RE
 export const figurasDe = (f: Ficha) => figuras.filter((x) => x.region === f.nombre && x.slug !== 'eris');
 export const retratoFigura = (x: { slug: string }) => `/figuras/${x.slug}.jpg`;
 // retrato grande propio (web/public/retratos/<slug>.jpg) cuando lo hay; si no, null
+// galerías de retratos para fichas de grupo: [nombre, id del retrato, ficha propia si la tiene]
+const MANOS: [string, string, string | null][] = [
+  ['Eris', 'eris', 'eris'], ['Lyris', 'lyris', 'lyris'], ['Muoro', 'muoro', 'muoro'], ['Lirae', 'lirae', 'lirae'],
+  ['Virim', 'virim', null], ['Iralen', 'iralen', null], ['Telaia', 'telaia', null], ['Aluren', 'aluren', null], ['Daerin Numari', 'daerin', null],
+];
+export const galeria = (id: string) => (id === 'manos-de-coria' ? MANOS : [])
+  .map(([n, r, ficha]) => ({ n, src: retratoGrande(r), href: ficha ? `/personajes/${ficha}` : null }))
+  .filter((x) => x.src);
 export const retratoGrande = (slug: string) => existsSync(resolve('public/retratos', `${slug}.jpg`)) ? `/retratos/${slug}.jpg` : null;
 // figura de Aniradle: retrato grande propio, o el de su Silmarita (Elkorn, Sesset, Tyrus, Koan, Hel...); si no, null
 const nombreSimple = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
