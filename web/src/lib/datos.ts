@@ -2,6 +2,7 @@ import fichasJson from '../../../draft/artifact-mapa-deengar/_fichas.json';
 import aniradleJson from '../../../draft/referencias-marcos/aniradle/personajes.json';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { silmaritas, retratoSilmarita } from './silmaritas';
 
 export type Ficha = {
   nombre: string; pos: string; color: string; vecinos: string[]; lead: string; puntos: string[];
@@ -56,5 +57,14 @@ export const figurasDe = (f: Ficha) => figuras.filter((x) => x.region === f.nomb
 export const retratoFigura = (x: { slug: string }) => `/figuras/${x.slug}.jpg`;
 // retrato grande propio (web/public/retratos/<slug>.jpg) cuando lo hay; si no, null
 export const retratoGrande = (slug: string) => existsSync(resolve('public/retratos', `${slug}.jpg`)) ? `/retratos/${slug}.jpg` : null;
+// figura de Aniradle: retrato grande propio, o el de su Silmarita (Elkorn, Sesset, Tyrus, Koan, Hel...); si no, null
+const nombreSimple = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+export const retratoGrandeFigura = (x: { slug: string; n: string }) => {
+  const propio = retratoGrande(x.slug);
+  if (propio) return propio;
+  const s = silmaritas.find((s) => s.figura === x.slug || nombreSimple(s.nombre) === nombreSimple(x.n));
+  const r = s ? retratoSilmarita(s) : null;
+  return r && !r.startsWith('/figuras/') ? r : null;
+};
 // fichas de canon/personajes con retrato en Aniradle (Velerian aparece allí como «Veelirean»)
 export const FIGURA_DE_PERSONAJE: Record<string, string> = { theim: 'theim', maelor: 'maelor', girastar: 'girastar', velerian: 'veelirean' };

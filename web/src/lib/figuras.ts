@@ -8,7 +8,6 @@ import { sinTrama } from './spoilers.mjs';
 const SIN_NOMBRE = new Set([
   'vyrie', 'jefa-caedras', 'rey-duregar', 'campeon-valagost', 'chaman', 'jefe-moruntyr', 'mafioso-oscuro',
   'rey-enano', 'jefe-ssilvaris', 'jinete-tulgur', 'kraken',
-  'mallor', // es un título (el representante de los Düregar de Túnderor), no un nombre
   'eris',   // la Eris del juego es la versión antigua; la de la novela tiene su ficha de canon
 ]);
 // personajes que ya tienen ficha en canon/personajes

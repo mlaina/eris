@@ -1,14 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { conNombre, type FiguraConNombre } from '../../lib/figuras';
-import { retratoFigura, retratoGrande, fichas, slug as slugR } from '../../lib/datos';
+import { retratoFigura, retratoGrandeFigura, fichas, slug as slugR } from '../../lib/datos';
 import Visor from '../../components/Visor.astro';
 export function getStaticPaths() {
   return conNombre.filter((x) => !x.ficha).map((x) => ({ params: { slug: x.slug }, props: { x } }));
 }
 const { x } = Astro.props as { x: FiguraConNombre };
 const region = fichas.find((f) => f.nombre === x.region);
-const grande = retratoGrande(x.slug);
+const grande = retratoGrandeFigura(x);
 const DADOS: Record<string, string> = { verde: '#4f7a3f', azul: '#2f5f80', amarillo: '#b8922a', rojo: '#8c2f22' };
 ---
 <Base titulo={x.n}>
