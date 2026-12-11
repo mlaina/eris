@@ -61,7 +61,10 @@ const MANOS: [string, string, string | null][] = [
   ['Eris', 'eris', 'eris'], ['Lyris', 'lyris', 'lyris'], ['Muoro', 'muoro', 'muoro'], ['Lirae', 'lirae', 'lirae'],
   ['Virim', 'virim', null], ['Iralen', 'iralen', null], ['Telaia', 'telaia', null], ['Aluren', 'aluren', null], ['Daerin Numari', 'daerin', null],
 ];
-export const galeria = (id: string) => (id === 'manos-de-coria' ? MANOS : [])
+// hermanos de Faree, en su ficha
+const HERMANOS: [string, string, string | null][] = [['Iren Numari, rey de Zenit', 'iren', null], ['Turtei Numari, rey de Neidimia', 'turtei', null]];
+const GALERIAS: Record<string, [string, string, string | null][]> = { 'manos-de-coria': MANOS, faree: HERMANOS };
+export const galeria = (id: string) => (GALERIAS[id] ?? [])
   .map(([n, r, ficha]) => ({ n, src: retratoGrande(r), href: ficha ? `/personajes/${ficha}` : null }))
   .filter((x) => x.src);
 export const retratoGrande = (slug: string) => existsSync(resolve('public/retratos', `${slug}.jpg`)) ? `/retratos/${slug}.jpg` : null;
