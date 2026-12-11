@@ -56,16 +56,13 @@ export const figuras = (aniradleJson as Figura[]).map((x) => ({ ...x, region: RE
 export const figurasDe = (f: Ficha) => figuras.filter((x) => x.region === f.nombre && x.slug !== 'eris');
 export const retratoFigura = (x: { slug: string }) => `/figuras/${x.slug}.jpg`;
 // retrato grande propio (web/public/retratos/<slug>.jpg) cuando lo hay; si no, null
-// Erion (el niño prodigio): su ficha de canon es trama; en la web, solo una página propia sin spoilers
-export const ERION = { id: 'erion', titulo: 'Erion', lead: 'El niño prodigio de la Sandrie.', retrato: '/retratos/erion.jpg' };
-
 // galerías de retratos para fichas de grupo: [nombre, id del retrato, ficha propia si la tiene]
 const MANOS: [string, string, string | null][] = [
   ['Eris', 'eris', 'eris'], ['Lyris', 'lyris', 'lyris'], ['Muoro', 'muoro', 'muoro'], ['Lirae', 'lirae', 'lirae'],
-  ['Virim', 'virim', null], ['Iralen', 'iralen', null], ['Telaia', 'telaia', null], ['Aluren', 'aluren', null], ['Daerin Numari', 'daerin', null],
+  ['Virim', 'virim', null], ['Iralen', 'iralen', 'iralen'], ['Telaia', 'telaia', 'telaia'], ['Aluren', 'aluren', 'aluren'], ['Daerin Numari', 'daerin', 'daerin'],
 ];
 // hermanos de Faree, en su ficha
-const HERMANOS: [string, string, string | null][] = [['Iren Numari, rey de Zenit', 'iren', null], ['Turtei Numari, rey de Neidimia', 'turtei', null]];
+const HERMANOS: [string, string, string | null][] = [['Iren Numari, rey de Zenit', 'iren', 'iren'], ['Turtei Numari, rey de Neidimia', 'turtei', 'turtei']];
 const GALERIAS: Record<string, [string, string, string | null][]> = { 'manos-de-coria': MANOS, faree: HERMANOS };
 export const galeria = (id: string) => (GALERIAS[id] ?? [])
   .map(([n, r, ficha]) => ({ n, src: retratoGrande(r), href: ficha ? `/personajes/${ficha}` : null }))

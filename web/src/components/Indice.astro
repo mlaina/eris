@@ -1,13 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
-import { cabecera, FIGURA_DE_PERSONAJE, ERION } from '../lib/datos';
+import { cabecera, FIGURA_DE_PERSONAJE } from '../lib/datos';
+import { PERSONAJES_WEB } from '../lib/personajes-web';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 interface Props { coleccion: 'personajes' | 'razas' | 'sistemas' | 'lugares'; base: string }
 const { coleccion, base } = Astro.props;
 const entradas = (await getCollection(coleccion))
   .map((e) => ({ id: e.id, ...cabecera(e.body), retrato: coleccion !== 'personajes' ? null : existsSync(resolve('public/retratos', `${e.id}.jpg`)) ? `/retratos/${e.id}.jpg` : FIGURA_DE_PERSONAJE[e.id] ? `/figuras/${FIGURA_DE_PERSONAJE[e.id]}.jpg` : null }))
-  .concat(coleccion === 'personajes' ? [{ id: ERION.id, titulo: ERION.titulo, lead: ERION.lead, retrato: ERION.retrato }] : [])
+  .concat(coleccion === 'personajes' ? PERSONAJES_WEB.map((p) => ({ id: p.id, titulo: p.titulo, lead: p.lead, retrato: existsSync(resolve('public/retratos', `${p.id}.jpg`)) ? `/retratos/${p.id}.jpg` : null })) : [])
   .sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
 ---
 <div class="rejilla">
