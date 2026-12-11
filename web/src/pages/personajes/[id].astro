@@ -20,7 +20,7 @@ const fig = FIGURA_DE_PERSONAJE[entrada.id];
 const retrato = grande ?? (fig ? `/figuras/${fig}.jpg` : null);
 const pequeno = !grande && !!fig;
 // segunda versión del retrato (public/retratos/<id>-2.jpg), debajo de la primera
-const segundo = grande && existsSync(resolve('public/retratos', `${entrada.id}-2.jpg`)) ? `/retratos/${entrada.id}-2.jpg` : null;
+const otros = grande ? [2, 3, 4, 5].map((n) => `${entrada.id}-${n}.jpg`).filter((f) => existsSync(resolve('public/retratos', f))).map((f) => `/retratos/${f}`) : [];
 const fotos = galeria(entrada.id);
 ---
 <Base titulo={titulo || entrada.id}>
@@ -32,7 +32,7 @@ const fotos = galeria(entrada.id);
     {retrato && (
       <figure class:list={['retrato', { pequeno }]}>
         <a href={retrato} data-visor="personaje" data-pie={titulo}><img src={retrato} alt={`Retrato de ${titulo}`} width="720" height="900" /></a>
-        {segundo && <a class="segundo" href={segundo} data-visor="personaje" data-pie={titulo}><img src={segundo} alt={`Otro retrato de ${titulo}`} width="720" height="1080" loading="lazy" /></a>}
+        {otros.map((src) => <a class="segundo" href={src} data-visor="personaje" data-pie={titulo}><img src={src} alt={`Otro retrato de ${titulo}`} width="720" height="1080" loading="lazy" /></a>)}
         {pequeno && <figcaption class="nota">Retrato del juego Aniradle, de Javo.</figcaption>}
       </figure>
     )}

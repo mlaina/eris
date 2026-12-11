@@ -11,7 +11,7 @@ const SIN_NOMBRE = new Set([
   'eris',   // la Eris del juego es la versión antigua; la de la novela tiene su ficha de canon
 ]);
 // personajes que ya tienen ficha en canon/personajes
-export const FICHA_CANON: Record<string, string> = { theim: 'theim', maelor: 'maelor', girastar: 'girastar', veelirean: 'velerian' };
+export const FICHA_CANON: Record<string, string> = { theim: 'theim', maelor: 'maelor', girastar: 'girastar', veelirean: 'velerian', ilnadir: 'ilnadir', rolnyr: 'rolnyr', ceuril: 'ceuril' };
 // cómo se llaman en el glosario cuando el juego los escribe distinto
 const EN_GLOSARIO: Record<string, string> = { sseset: 'Sesset', kyle: 'Kyle y Kurt', kurt: 'Kyle y Kurt', 'go-etsu': 'GoEtsu', derula: 'Dérula' };
 // lo que dicen de ellos otras fuentes antiguas (no canon)

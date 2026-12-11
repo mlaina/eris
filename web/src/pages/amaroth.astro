@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+// Sección especial: los cuatro maestros de Amaroth (canon/organizaciones.md, wiki de personajes)
+const MAESTROS = [
+  { id: 'rolnyr', n: 'Rolnyr', d: 'Mago. Medio Naggar, medio humano; nunca parece sorprenderse y habla por el plano onírico.' },
+  { id: 'ceuril', n: 'Ceuril', d: 'Arquero. Naggar de Neidimia, con contactos entre las bandas de su tierra.' },
+  { id: 'maelor', n: 'Maelor', d: 'Humano. Campeón del coliseo de Nurn, marcado por un Kretus.' },
+  { id: 'ilnadir', n: 'Ilnadir', d: 'Yll de Thuay, albino, gemelo de Velerian. Lucha con una lanza de madera blanca.' },
+];
+---
+<Base titulo="Los cuatro maestros de Amaroth">
+  <h1>Los cuatro maestros de Amaroth</h1>
+  <p class="lead">Amaroth es la federación de observadores y mediadores de conflictos con sede en la <a href="/lugares/liga-kovax">Liga Kovax</a>. No responde a ningún soberano. Su élite, los guerreros Kretus, pasa por ser la mejor del mundo, y por encima de ellos están sus cuatro maestros.</p>
+  <ul class="maestros">
+    {MAESTROS.map((m) => (
+      <li><a href={`/personajes/${m.id}`}><img src={`/retratos/${m.id}.jpg`} alt={`Retrato de ${m.n}`} width="720" height="1080" loading="lazy" /><b>{m.n}</b><span>{m.d}</span></a></li>
+    ))}
+  </ul>
+<style>
+  .maestros { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 26px; align-items: start; }
+  .maestros a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--grafito); }
+  .maestros img { width: 100%; height: auto; display: block; border-radius: 3px; box-shadow: 0 6px 24px rgba(61, 58, 53, .18); filter: grayscale(.15); transition: filter .2s; }
+  .maestros a:hover img { filter: none; }
+  .maestros b { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--rojo); letter-spacing: .05em; margin-top: 8px; }
+  .maestros span { font-size: 15px; line-height: 1.45; color: var(--grafito-suave); }
+</style>
+</Base>

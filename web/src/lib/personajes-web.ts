@@ -3,6 +3,7 @@
 // y Erion (su ficha, nino-prodigio.md, es toda trama). El texto resume el canon sin spoilers.
 export type PersonajeWeb = { id: string; titulo: string; lead: string; parrafos: string[]; fuente: string };
 
+const AMAROTH = 'Amaroth es la federación de observadores y mediadores de conflictos con sede en la <a href="/lugares/liga-kovax">Liga Kovax</a>. Sus <a href="/amaroth">cuatro maestros</a> son <a href="/personajes/rolnyr">Rolnyr</a>, <a href="/personajes/ceuril">Ceuril</a>, <a href="/personajes/maelor">Maelor</a> e <a href="/personajes/ilnadir">Ilnadir</a>.';
 const MANO = 'Es una de las <a href="/personajes/manos-de-coria">Manos de Coria</a>.';
 
 export const PERSONAJES_WEB: PersonajeWeb[] = [
@@ -15,10 +16,26 @@ export const PERSONAJES_WEB: PersonajeWeb[] = [
     ],
   },
   {
-    id: 'ilnadir', titulo: 'Ilnadir', lead: 'Gemelo de Velerian y uno de los cuatro grandes de Amaroth.', fuente: 'canon/organizaciones.md',
+    id: 'ilnadir', titulo: 'Ilnadir', lead: 'Gemelo de Velerian y uno de los cuatro maestros de Amaroth.', fuente: 'canon/organizaciones.md',
     parrafos: [
       'Yll de Thuay, sin las marcas de su pueblo, como su hermano <a href="/personajes/velerian">Velerian</a>, y en todo lo demás su contrario: albino, de pelo largo y blanco, siempre sonriente. Aparenta juventud.',
-      'Pertenece a Amaroth, donde lo cuentan entre sus cuatro grandes. No lleva armadura: tiene algo de monje marcial y lucha con una lanza de madera blanca.',
+      'No lleva armadura: tiene algo de monje marcial y lucha con una lanza de madera blanca.',
+      AMAROTH,
+    ],
+  },
+  {
+    id: 'rolnyr', titulo: 'Rolnyr', lead: 'Mago de Amaroth y uno de sus cuatro maestros.', fuente: 'canon/organizaciones.md',
+    parrafos: [
+      'Mestizo, medio Naggar y medio humano. Pelo negro, algo de barba e iris de un azul brillante. Nunca lleva la armadura de Amaroth: viste ropajes distinguidos.',
+      'Es un mago muy poderoso y nunca parece sorprenderse. Se comunica por el plano onírico y su montura se llama Kazzi.',
+      AMAROTH,
+    ],
+  },
+  {
+    id: 'ceuril', titulo: 'Ceuril', lead: 'Arquero de Amaroth y uno de sus cuatro maestros.', fuente: 'canon/organizaciones.md',
+    parrafos: [
+      'Naggar, natural de Neidimia, el reino de <a href="/personajes/turtei">Turtei Numari</a>. Conserva muchos contactos entre las bandas de su tierra.',
+      AMAROTH,
     ],
   },
   {
