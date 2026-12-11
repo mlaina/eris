@@ -15,6 +15,13 @@ export const PERSONAJES_WEB: PersonajeWeb[] = [
     ],
   },
   {
+    id: 'ilnadir', titulo: 'Ilnadir', lead: 'Gemelo de Velerian y uno de los cuatro grandes de Amaroth.', fuente: 'canon/organizaciones.md',
+    parrafos: [
+      'Yll de Thuay, sin las marcas de su pueblo, como su hermano <a href="/personajes/velerian">Velerian</a>, y en todo lo demás su contrario: albino, de pelo largo y blanco, siempre sonriente. Aparenta juventud.',
+      'Pertenece a Amaroth, donde lo cuentan entre sus cuatro grandes. No lleva armadura: tiene algo de monje marcial y lucha con una lanza de madera blanca.',
+    ],
+  },
+  {
     id: 'iralen', titulo: 'Iralen', lead: 'Magnate comercial de Coria.', fuente: 'canon/personajes/manos-de-coria.md',
     parrafos: [
       'Naggar, de más de seiscientos años. Nunca fue militar: su autoridad viene del dinero y de los siglos. Dirige una red de casas de banca, rutas de caravana del interior, participaciones en los astilleros de <a href="/lugares/valdara">Valdara</a> y tratos con <a href="/lugares/trei">Trei</a> y con las casas vyries de <a href="/lugares/itsu">Itsu</a>.',
